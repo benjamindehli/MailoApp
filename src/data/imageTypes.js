@@ -6,5 +6,9 @@ const imageTypes = [
     {
         type: "kommune",
         title: "Kommunevåpen"
+    },
+    {
+        type: "politisk-parti",
+        title: "Politisk parti"
     }
 ]

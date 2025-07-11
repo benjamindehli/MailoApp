@@ -2230,5 +2230,209 @@ const images = [
         title: "Åsnes",
         type: "kommune",
         fileExtension: "svg"
+    },
+    {
+        key: "alliansen",
+        title: "Alliansen",
+        type: "politisk-parti",
+        fileExtension: "png"
+    },
+    {
+        key: "arbeiderpartiet",
+        title: "Arbeiderpartiet",
+        type: "politisk-parti",
+        fileExtension: "svg"
+    },
+    {
+        key: "bergenslisten",
+        title: "Bergenslisten",
+        type: "politisk-parti",
+        fileExtension: "png"
+    },
+    {
+        key: "ensomhetspartiet",
+        title: "Ensomhetspartiet",
+        type: "politisk-parti",
+        fileExtension: "png"
+    },
+    {
+        key: "feministisk-initiativ",
+        title: "Feministisk Initiativ",
+        type: "politisk-parti",
+        fileExtension: "svg"
+    },
+    {
+        key: "folkets-parti",
+        title: "Folkets Parti",
+        type: "politisk-parti",
+        fileExtension: "png"
+    },
+    {
+        key: "fred-og-rettferdighet",
+        title: "Fred og Rettferdighet",
+        type: "politisk-parti",
+        fileExtension: "png"
+    },
+    {
+        key: "fremskrittspartiet",
+        title: "Fremskrittspartiet",
+        type: "politisk-parti",
+        fileExtension: "svg"
+    },
+    {
+        key: "generasjonspartiet",
+        title: "Generasjonspartiet",
+        type: "politisk-parti",
+        fileExtension: "png"
+    },
+    {
+        key: "hoeyre",
+        title: "Høyre",
+        type: "politisk-parti",
+        fileExtension: "svg"
+    },
+    {
+        key: "industri-og-naeringspartiet",
+        title: "Industri- og Næringspartiet",
+        type: "politisk-parti",
+        fileExtension: "png"
+    },
+    {
+        key: "kleppelista",
+        title: "Kleppelista",
+        type: "politisk-parti",
+        fileExtension: "png"
+    },
+    {
+        key: "kristelig-folkeparti",
+        title: "Kristelig Folkeparti",
+        type: "politisk-parti",
+        fileExtension: "svg"
+    },
+    {
+        key: "konservativt",
+        title: "Konservativt",
+        type: "politisk-parti",
+        fileExtension: "png"
+    },
+    {
+        key: "liberalistene",
+        title: "Liberalistene",
+        type: "politisk-parti",
+        fileExtension: "png"
+    },
+    {
+        key: "miljoepartiet-de-groenne",
+        title: "Miljøpartiet De Grønne",
+        type: "politisk-parti",
+        fileExtension: "svg"
+    },
+    {
+        key: "nordkalottfolket",
+        title: "Nordkalottfolket",
+        type: "politisk-parti",
+        fileExtension: "svg"
+    },
+    {
+        key: "norexit",
+        title: "NOREXIT",
+        type: "politisk-parti",
+        fileExtension: "png"
+    },
+    {
+        key: "norges-kommunistiske-parti",
+        title: "Norges Kommunistiske Parti",
+        type: "politisk-parti",
+        fileExtension: "svg"
+    },
+    {
+        key: "norgesdemokratene",
+        title: "Norgesdemokratene",
+        type: "politisk-parti",
+        fileExtension: "png"
+    },
+    {
+        key: "nordmoerslista",
+        title: "Nordmørslista",
+        type: "politisk-parti",
+        fileExtension: "png"
+    },
+    {
+        key: "norske-samers-riksforbund",
+        title: "Norske Samers Riksforbund",
+        type: "politisk-parti",
+        fileExtension: "svg"
+    },
+    {
+        key: "partiet-de-kristne",
+        title: "Partiet De Kristne",
+        type: "politisk-parti",
+        fileExtension: "svg"
+    },
+    {
+        key: "partiet-dni",
+        title: "Partiet DNI",
+        type: "politisk-parti",
+        fileExtension: "svg"
+    },
+    {
+        key: "partiet-sentrum",
+        title: "Partiet Sentrum",
+        type: "politisk-parti",
+        fileExtension: "svg"
+    },
+    {
+        key: "pensjonistpartiet",
+        title: "Pensjonistpartiet",
+        type: "politisk-parti",
+        fileExtension: "svg"
+    },
+    {
+        key: "piratpartiet",
+        title: "Piratpartiet",
+        type: "politisk-parti",
+        fileExtension: "svg"
+    },
+    {
+        key: "roedt",
+        title: "Rødt",
+        type: "politisk-parti",
+        fileExtension: "svg"
+    },
+    {
+        key: "samefolkets-parti",
+        title: "Samefolkets Parti",
+        type: "politisk-parti",
+        fileExtension: "png"
+    },
+    {
+        key: "samelista",
+        title: "Samelista",
+        type: "politisk-parti",
+        fileExtension: "png"
+    },
+    {
+        key: "senterpartiet",
+        title: "Senterpartiet",
+        type: "politisk-parti",
+        fileExtension: "svg"
+    },
+    {
+        key: "sosialistisk-venstreparti",
+        title: "Sosialistisk Venstreparti",
+        type: "politisk-parti",
+        fileExtension: "svg"
+    },
+    {
+        key: "velferd-og-innovasjonspartiet",
+        title: "Velferd og Innovasjonspartiet",
+        type: "politisk-parti",
+        fileExtension: "png"
+    },
+    {
+        key: "venstre",
+        title: "Venstre",
+        type: "politisk-parti",
+        fileExtension: "svg"
     }
 ];
