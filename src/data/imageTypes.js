@@ -9,6 +9,6 @@ const imageTypes = [
     },
     {
         type: "politisk-parti",
-        title: "Politisk parti"
+        title: "Politiske partier"
     }
 ]
