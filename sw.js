@@ -383,10 +383,10 @@ const scriptsAsset = [
 ];
 const stylesAsset = ["src/styles/fonts.css", "src/styles/main.css"];
 const fontsAsset = [
-    "src/assets/fonts/400-latin-ext.ttf",
-    "src/assets/fonts/400-latin.ttf",
-    "src/assets/fonts/700-latin-ext.ttf",
-    "src/assets/fonts/700-latin.ttf"
+    "src/assets/fonts/400-latin-ext.woff2",
+    "src/assets/fonts/400-latin.woff2",
+    "src/assets/fonts/700-latin-ext.woff2",
+    "src/assets/fonts/700-latin.woff2"
 ];
 const iconsAsset = [
     "src/assets/icons/arrow_left.svg",
