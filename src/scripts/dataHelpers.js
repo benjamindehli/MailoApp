@@ -51,7 +51,3 @@ function getImageTypeUrl(imageType) {
     const imageTypeFileName = getImageTypeFileName(imageType);
     return `${imageTypePath}${imageTypeFileName}`;
 }
-
-function getRandomValueFromArray(array) {
-    return array[Math.floor(Math.random() * array.length)];
-}

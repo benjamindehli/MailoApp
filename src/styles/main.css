@@ -1,6 +1,30 @@
+@keyframes gradient {
+    0% {
+        background-position: 0% 20%;
+    }
+    50% {
+        background-position: 100% 50%;
+    }
+    100% {
+        background-position: 0% 20%;
+    }
+}
+
+@keyframes blurAndbrightness {
+    0% {
+        backdrop-filter: blur(110px) brightness(1.45);
+    }
+    50% {
+        backdrop-filter: blur(90px) brightness(0.85);
+    }
+    100% {
+        backdrop-filter: blur(110px) brightness(1.45);
+    }
+}
+
 :root {
     --text-white: #e8eaed;
-    --navigation-bg: linear-gradient(0deg, rgba(209, 225, 255, 0.08), rgba(209, 225, 255, 0.08)), #1f1f1f;
+    --navigation-bg: linear-gradient(0deg, rgba(209, 225, 255, 0.08), rgba(209, 225, 255, 0.08)), rgba(0, 0, 0, .75);
     --navigation-hover-bg: rgba(255, 255, 255, 0.08);
     --navigation-active-bg: rgba(255, 255, 255, 0.16);
     --transition-bg: background-color 150ms cubic-bezier(0.4, 0, 0.2, 1) 0ms;
@@ -10,9 +34,26 @@ body {
     font-family: var(--font-default);
     margin: 0;
     padding: 0;
-    background: linear-gradient(45deg, #007a75, #2d003f);
-    background: linear-gradient(45deg, #16343a, #366478);
     touch-action: none;
+    background: repeating-linear-gradient(
+        48deg,
+        #f4c702,
+        #bf2218,
+        #0c2665,
+        #0fe172,
+        #246da3,
+        #007a75,
+        #2d003f,
+        #16343a,
+        #366478,
+        #250654,
+        #8d0018,
+        #bf2218,
+        #f4c702,
+        #bf2218
+    );
+    background-size: 200% 105%;
+    animation: gradient 20s ease-in-out infinite;
 }
 
 * {
@@ -28,6 +69,7 @@ button {
     justify-content: center;
     align-content: center;
     height: 100dvh;
+    animation: blurAndbrightness 12s ease-in-out infinite;
     .image-types-menu {
         gap: 8px;
         background: var(--navigation-bg);
@@ -84,6 +126,7 @@ button {
     align-items: center;
     background-color: rgb(25, 118, 210);
     background: var(--navigation-bg);
+    backdrop-filter: blur(160px);
     color: var(--text-white);
     text-align: center;
     height: 64px;
@@ -158,6 +201,7 @@ button {
     display: flex;
     height: calc(100dvh - 64px - 64px);
     padding: 16px;
+    animation: blurAndbrightness 12s ease-in-out infinite;
     .image-preview {
         width: 100%;
         height: 100%;
@@ -170,6 +214,7 @@ button {
     justify-content: space-between;
     align-items: center;
     background: var(--navigation-bg);
+    backdrop-filter: blur(160px);
     color: var(--text-white);
     text-align: center;
     box-shadow: rgba(0, 0, 0, 0.2) 0px 2px 4px -1px, rgba(0, 0, 0, 0.14) 0px 4px 5px 0px,
@@ -219,6 +264,7 @@ button {
 .image-list-preview-container {
     height: calc(100dvh - 64px);
     overflow: auto;
+    animation: blurAndbrightness 12s ease-in-out infinite;
     .image-list-preview {
         padding: 16px;
         display: flex;
@@ -251,6 +297,7 @@ button {
                 color: var(--text-white);
                 text-shadow: 0.5px 0.5px 2px black;
                 align-self: flex-end;
+                hyphens: auto;
             }
         }
     }

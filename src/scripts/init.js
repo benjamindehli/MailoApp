@@ -8,7 +8,6 @@ if ("serviceWorker" in navigator) {
 }
 
 document.addEventListener("DOMContentLoaded", function () {
-    initBody(backgroundColors);
     const appState = new AppState();
     populateImageTypesMenu(imageTypes, appState);
     initShowImageTypesMenuScreen(appState);

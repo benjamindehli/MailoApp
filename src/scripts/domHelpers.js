@@ -190,14 +190,6 @@ function updateToggleSwitch(checked, element) {
     checked ? element.classList.add("checked") : element.classList.remove("checked");
 }
 
-function getRandomBackgroundColor(backgroundColors) {
-    return getRandomValueFromArray(backgroundColors);
-}
-
-function initBody(backgroundColors) {
-    document.body.style.background = getRandomBackgroundColor(backgroundColors);
-}
-
 function toggleDisplayImageTitle(appState) {
     const imageTitleElement = getImageTitleElement();
     const imageListPreviewElement = getImageListPreviewElement();
