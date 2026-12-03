@@ -1,4 +1,4 @@
-const cacheName = "Mailo App v8";
+const cacheName = "Mailo App v9";
 
 // Load the logo data, so the list of logos to cache is built from images.js and imageTypes.js.
 // Adding a logo to images.js is enough to have it cached for offline use.
@@ -36,41 +36,77 @@ const iconsAsset = [
     "src/assets/icons/visibility_on.svg"
 ];
 const dataAsset = ["src/data/imageTypes.js", "src/data/images.js"];
-const cacheAsset = ["index.html"].concat(imagesAsset, scriptsAsset, stylesAsset, fontsAsset, iconsAsset, dataAsset); //this is the asset that we want to cache
+const cacheAsset = ["index.html"].concat(imagesAsset, scriptsAsset, stylesAsset, fontsAsset, iconsAsset, dataAsset);
 
-self.addEventListener("install", (e) => {
-    console.log("service worker installed");
-    e.waitUntil(
+self.addEventListener("install", (event) => {
+    event.waitUntil(
         caches
             .open(cacheName)
-            .then((cache) => {
-                console.log("service worker: caching files");
-                return cache.addAll(cacheAsset);
-            })
+            .then((cache) => cache.addAll(cacheAsset))
             .then(() => self.skipWaiting())
     );
 });
 
-self.addEventListener("activate", (e) => {
-    console.log("service worker activated");
-
-    //removing unwanted caches
-    e.waitUntil(
-        caches.keys().then((cacheNames) => {
-            return Promise.all(
-                cacheNames.map((cache) => {
-                    if (cache !== cacheName) {
-                        console.log("Service worker: clear old caches");
-                        return caches.delete(cache);
-                    }
-                })
-            );
-        })
+self.addEventListener("activate", (event) => {
+    // Remove caches from older versions of the app
+    event.waitUntil(
+        caches
+            .keys()
+            .then((cacheNames) =>
+                Promise.all(cacheNames.filter((name) => name !== cacheName).map((name) => caches.delete(name)))
+            )
     );
 });
 
-self.addEventListener("fetch", (e) => {
-    console.log("service worker: fetching");
-    //checking if the live site is avaialble and if not, responsd with the cache site
-    e.respondWith(fetch(e.request).catch(() => caches.match(e.request)));
+// Logos, icons, fonts and background rarely change, so they are served from the cache without waiting for the network.
+// If one of these files is replaced with the same file name, bump cacheName to make sure it is fetched again.
+const cacheFirstPaths = ["/src/data/images/", "/src/data/imageTypes/", "/src/assets/"];
+
+async function cacheFirst(request) {
+    const cachedResponse = await caches.match(request);
+    if (cachedResponse) {
+        return cachedResponse;
+    }
+    const response = await fetch(request);
+    if (response.ok) {
+        const cache = await caches.open(cacheName);
+        cache.put(request, response.clone());
+    }
+    return response;
+}
+
+// Everything else (index.html, scripts, styles, data) is fetched from the network first so updates show up right away.
+// The fresh copy is stored, so the app works offline with the latest version it has seen.
+async function networkFirst(request) {
+    try {
+        const response = await fetch(request);
+        if (response.ok) {
+            const cache = await caches.open(cacheName);
+            cache.put(request, response.clone());
+        }
+        return response;
+    } catch (error) {
+        const cachedResponse = await caches.match(request);
+        if (cachedResponse) {
+            return cachedResponse;
+        }
+        // Opening the app offline from e.g. /MailoApp/ instead of /MailoApp/index.html
+        if (request.mode === "navigate") {
+            const cachedIndex = await caches.match("index.html");
+            if (cachedIndex) {
+                return cachedIndex;
+            }
+        }
+        throw error;
+    }
+}
+
+self.addEventListener("fetch", (event) => {
+    const request = event.request;
+    const url = new URL(request.url);
+    if (request.method !== "GET" || url.origin !== self.location.origin) {
+        return;
+    }
+    const isCacheFirst = cacheFirstPaths.some((path) => url.pathname.includes(path));
+    event.respondWith(isCacheFirst ? cacheFirst(request) : networkFirst(request));
 });
