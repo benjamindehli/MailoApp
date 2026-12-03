@@ -1,4 +1,4 @@
-const cacheName = "Mailo App v2";
+const cacheName = "Mailo App v3";
 const imagesAsset = [
     "src/data/images/fylke_agder.svg",
     "src/data/images/fylke_akershus.svg",
@@ -394,7 +394,7 @@ const imagesAsset = [
     "src/data/images/politisk-parti_norges-kommunistiske-parti.svg",
     "src/data/images/politisk-parti_norgesdemokratene.png",
     "src/data/images/politisk-parti_norske-samers-riksforbund.svg",
-    "src/data/images/politisk-parti_partiet-de-krisne.svg",
+    "src/data/images/politisk-parti_partiet-de-kristne.svg",
     "src/data/images/politisk-parti_partiet-dni.svg",
     "src/data/images/politisk-parti_partiet-sentrum.svg",
     "src/data/images/politisk-parti_pensjonistpartiet.svg",
@@ -437,7 +437,7 @@ const iconsAsset = [
     "src/assets/icons/visibility_on.svg"
 ];
 const dataAsset = ["src/data/imageTypes.js", "src/data/images.js"];
-const cacheAsset = ["index.html"].concat(imagesAsset, scriptsAsset, stylesAsset, fontsAsset, dataAsset); //this is the asset that we want to cache
+const cacheAsset = ["index.html"].concat(imagesAsset, scriptsAsset, stylesAsset, fontsAsset, iconsAsset, dataAsset); //this is the asset that we want to cache
 
 self.addEventListener("install", (e) => {
     console.log("service worker installed");
@@ -446,7 +446,7 @@ self.addEventListener("install", (e) => {
             .open(cacheName)
             .then((cache) => {
                 console.log("service worker: caching files");
-                cache.addAll(cacheAsset);
+                return cache.addAll(cacheAsset);
             })
             .then(() => self.skipWaiting())
     );
@@ -457,9 +457,9 @@ self.addEventListener("activate", (e) => {
 
     //removing unwanted caches
     e.waitUntil(
-        caches.keys().then((cacheName) => {
+        caches.keys().then((cacheNames) => {
             return Promise.all(
-                cacheName.map((cache) => {
+                cacheNames.map((cache) => {
                     if (cache !== cacheName) {
                         console.log("Service worker: clear old caches");
                         return caches.delete(cache);
