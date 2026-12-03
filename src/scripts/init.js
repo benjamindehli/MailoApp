@@ -14,7 +14,7 @@ document.addEventListener("DOMContentLoaded", function () {
     initModeSwitch(appState);
     initEffectButtons();
     initGame(appState);
-    initCollectionScreen();
+    initCollectionScreen(appState);
     initShowImageTypesMenuScreen(appState);
     initImagePreview(appState);
     initToggleImageOrderOnChange(appState);

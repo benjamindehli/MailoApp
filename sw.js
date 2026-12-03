@@ -1,4 +1,4 @@
-const cacheName = "Mailo App v9";
+const cacheName = "Mailo App v10";
 
 // Load the logo data, so the list of logos to cache is built from images.js and imageTypes.js.
 // Adding a logo to images.js is enough to have it cached for offline use.
@@ -30,6 +30,7 @@ const iconsAsset = [
     "src/assets/icons/gallery.svg",
     "src/assets/icons/image.svg",
     "src/assets/icons/list.svg",
+    "src/assets/icons/reset.svg",
     "src/assets/icons/shuffle.svg",
     "src/assets/icons/sort_by_alpha.svg",
     "src/assets/icons/visibility_off.svg",

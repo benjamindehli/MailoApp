@@ -1,11 +1,18 @@
 // The "Samling" screen: an album per category. Collected logos are shown with their name,
 // the rest as dark silhouettes.
 
+let collectionScreenType = null;
+
 function getCollectionScreenElement() {
     return document.getElementById("collection-screen");
 }
 
+function getResetDialogElement() {
+    return document.getElementById("reset-dialog");
+}
+
 function showCollectionScreen(type) {
+    collectionScreenType = type;
     const imageType = imageTypes.find((imageTypeItem) => imageTypeItem.type === type);
     document.getElementById("collection-title").textContent = imageType.title;
     document.getElementById("collection-screen-progress").textContent = getCollectionProgressText(type);
@@ -37,9 +44,36 @@ function showCollectionScreen(type) {
     document.getElementById("collection-grid-container").scrollTop = 0;
 }
 
-function initCollectionScreen() {
+function openResetDialog() {
+    const imageType = imageTypes.find((imageTypeItem) => imageTypeItem.type === collectionScreenType);
+    document.getElementById("reset-dialog-title").textContent = `Nullstille ${imageType.title}?`;
+    getResetDialogElement().classList.remove("hidden");
+    // Focus the safe choice
+    document.getElementById("reset-dialog-cancel-button").focus();
+}
+
+function closeResetDialog() {
+    getResetDialogElement().classList.add("hidden");
+    document.getElementById("collection-reset-button").focus();
+}
+
+function initCollectionScreen(appState) {
     document.getElementById("collection-show-image-types-menu-screen").addEventListener("click", () => {
+        getResetDialogElement().classList.add("hidden");
         getCollectionScreenElement().classList.add("hidden");
+        updateImageTypesMenuRecords(appState);
         showImageTypesMenuScreen();
+    });
+    document.getElementById("collection-reset-button").addEventListener("click", openResetDialog);
+    document.getElementById("reset-dialog-cancel-button").addEventListener("click", closeResetDialog);
+    document.getElementById("reset-dialog-confirm-button").addEventListener("click", () => {
+        resetCategoryProgress(collectionScreenType);
+        closeResetDialog();
+        showCollectionScreen(collectionScreenType);
+    });
+    getResetDialogElement().addEventListener("keydown", (event) => {
+        if (event.key === "Escape") {
+            closeResetDialog();
+        }
     });
 }

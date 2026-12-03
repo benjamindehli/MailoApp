@@ -95,12 +95,33 @@ function addToCollection(image) {
         return false;
     }
     collection.add(id);
+    saveCollection(collection);
+    return true;
+}
+
+function saveCollection(collection) {
     try {
         localStorage.setItem(COLLECTION_STORAGE_KEY, JSON.stringify([...collection]));
     } catch {
         // Ignore, see saveStoredScores
     }
-    return true;
+}
+
+// Deletes records (for all game variants) and collected logos for one category
+function resetCategoryProgress(type) {
+    const allScores = getAllStoredScores();
+    [GAME_VARIANT_GUESS_NAME, GAME_VARIANT_GUESS_LOGO].forEach((variant) => {
+        delete allScores[getScoresKey(type, variant)];
+    });
+    try {
+        localStorage.setItem(SCORES_STORAGE_KEY, JSON.stringify(allScores));
+    } catch {
+        // Ignore, see saveStoredScores
+    }
+
+    const collection = getCollection();
+    filterByType(images, type).forEach((image) => collection.delete(getCollectionId(image)));
+    saveCollection(collection);
 }
 
 function getCollectionProgress(type) {

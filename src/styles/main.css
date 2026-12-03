@@ -384,7 +384,61 @@ button {
     }
 }
 
+/* Dialog box on top of a screen, used for "Ferdig!" and "Nullstill" */
+.dialog {
+    position: absolute;
+    inset: 0;
+    z-index: 10;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 16px;
+    background: rgba(0, 0, 0, 0.6);
+    .dialog-card {
+        width: 100%;
+        max-width: 420px;
+        padding: 24px;
+        border-radius: 8px;
+        background: var(--navigation-bg);
+        color: var(--text-white);
+        text-align: center;
+    }
+    .dialog-title {
+        margin: 0 0 8px;
+        font-size: 36px;
+    }
+    .dialog-text {
+        margin: 16px 0 24px;
+        font-size: 20px;
+        line-height: 1.4;
+    }
+    .dialog-buttons {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+    }
+    .dialog-button {
+        padding: 14px;
+        font-size: 20px;
+        color: var(--text-white);
+        border: 2px solid rgba(255, 255, 255, 0.3);
+        border-radius: 8px;
+        background: transparent;
+        cursor: pointer;
+        &.primary {
+            background-color: var(--text-white);
+            color: #000;
+            font-weight: 700;
+        }
+        &.danger {
+            border-color: #f28b82;
+            color: #f28b82;
+        }
+    }
+}
+
 .collection-screen {
+    position: relative;
     display: flex;
     flex-direction: column;
     height: 100dvh;
@@ -588,26 +642,6 @@ button {
         }
     }
     .game-over {
-        position: absolute;
-        inset: 0;
-        display: flex;
-        justify-content: center;
-        align-items: center;
-        padding: 16px;
-        background: rgba(0, 0, 0, 0.6);
-        .game-over-card {
-            width: 100%;
-            max-width: 420px;
-            padding: 24px;
-            border-radius: 8px;
-            background: var(--navigation-bg);
-            color: var(--text-white);
-            text-align: center;
-        }
-        .game-over-title {
-            margin: 0 0 8px;
-            font-size: 36px;
-        }
         .game-over-new-record {
             margin-bottom: 8px;
             font-size: 26px;
@@ -626,25 +660,6 @@ button {
                 margin: 0;
                 font-weight: 700;
                 text-align: right;
-            }
-        }
-        .game-over-buttons {
-            display: flex;
-            flex-direction: column;
-            gap: 8px;
-        }
-        .game-over-button {
-            padding: 14px;
-            font-size: 20px;
-            color: var(--text-white);
-            border: 2px solid rgba(255, 255, 255, 0.3);
-            border-radius: 8px;
-            background: transparent;
-            cursor: pointer;
-            &.primary {
-                background-color: var(--text-white);
-                color: #000;
-                font-weight: 700;
             }
         }
     }
