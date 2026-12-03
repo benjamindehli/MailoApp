@@ -437,6 +437,19 @@ button {
     }
 }
 
+/* In the game and album, the navigation labels are short enough to show on small screens too */
+.game-screen,
+.collection-screen {
+    .main-navigation-bar .label-text {
+        display: block;
+        width: 100%;
+        font-size: 12px;
+        @media screen and (min-width: 350px) {
+            font-size: 14px;
+        }
+    }
+}
+
 .collection-screen {
     position: relative;
     display: flex;
@@ -444,18 +457,30 @@ button {
     height: 100dvh;
     .main-navigation-bar button {
         flex: 0 0 auto;
-        padding: 12px 20px;
+        padding: 12px;
     }
     .collection-header {
         flex: 1;
+        /* Allow the header to shrink on narrow screens instead of pushing the buttons off screen */
+        min-width: 0;
         display: flex;
         flex-direction: column;
         align-items: flex-start;
-        padding: 0 12px;
+        padding: 0 4px;
         text-align: left;
+        .collection-title,
+        .collection-screen-progress {
+            max-width: 100%;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
         .collection-title {
-            font-size: 20px;
+            font-size: 17px;
             font-weight: 700;
+            @media screen and (min-width: 350px) {
+                font-size: 20px;
+            }
         }
         .collection-screen-progress {
             font-size: 14px;
@@ -469,7 +494,7 @@ button {
     }
     .collection-grid {
         display: grid;
-        grid-template-columns: repeat(auto-fill, minmax(96px, 1fr));
+        grid-template-columns: repeat(auto-fill, minmax(86px, 1fr));
         gap: 24px 10px;
         padding: 16px;
         .collection-item {
@@ -523,14 +548,6 @@ button {
             font-size: 22px;
             font-weight: 700;
         }
-        .label-text {
-            display: none;
-            @media screen and (min-width: 350px) {
-                display: block;
-                font-size: 14px;
-                width: 100%;
-            }
-        }
     }
     .game-heart {
         color: #ff5a6e;
@@ -556,6 +573,10 @@ button {
         gap: 8px;
         padding: 8px;
         background: var(--navigation-bg);
+        @media screen and (max-height: 700px) {
+            gap: 6px;
+            padding: 6px;
+        }
         @media screen and (min-width: 500px) {
             grid-template-columns: 1fr 1fr;
         }
@@ -591,6 +612,11 @@ button {
             &.faded {
                 opacity: 0.35;
             }
+            @media screen and (max-height: 700px) {
+                min-height: 48px;
+                padding: 8px;
+                font-size: 20px;
+            }
             .new-in-collection-badge {
                 position: absolute;
                 top: -8px;
@@ -619,6 +645,10 @@ button {
             font-size: 32px;
             font-weight: 700;
             text-align: center;
+            @media screen and (max-height: 700px) {
+                padding: 12px 16px;
+                font-size: 26px;
+            }
             color: var(--text-white);
             text-shadow: 1px 1px 4px rgba(0, 0, 0, 0.6);
             hyphens: auto;
