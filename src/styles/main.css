@@ -1,24 +1,30 @@
-@keyframes gradient {
+/*
+ * Animated background, built to be cheap to render:
+ * the gradient and the dimming are separate layers that only animate transform and opacity,
+ * which the GPU can do without repainting anything.
+ */
+@keyframes background-slide {
     0% {
-        background-position: 0% 20%;
+        transform: translate3d(0, -1vh, 0);
     }
     50% {
-        background-position: 100% 50%;
+        transform: translate3d(-100vw, -2.5vh, 0);
     }
     100% {
-        background-position: 0% 20%;
+        transform: translate3d(0, -1vh, 0);
     }
 }
 
-@keyframes blurAndbrightness {
+/* Pulses brightness between 1.45 and 0.85 (the background image is pre-brightened by 1.45) */
+@keyframes background-dim {
     0% {
-        backdrop-filter: blur(110px) brightness(1.45);
+        opacity: 0;
     }
     50% {
-        backdrop-filter: blur(90px) brightness(0.85);
+        opacity: 0.414;
     }
     100% {
-        backdrop-filter: blur(110px) brightness(1.45);
+        opacity: 0;
     }
 }
 
@@ -35,25 +41,48 @@ body {
     margin: 0;
     padding: 0;
     touch-action: none;
-    background: repeating-linear-gradient(
-        48deg,
-        #f4c702,
-        #bf2218,
-        #0c2665,
-        #0fe172,
-        #246da3,
-        #007a75,
-        #2d003f,
-        #16343a,
-        #366478,
-        #250654,
-        #8d0018,
-        #bf2218,
-        #f4c702,
-        #bf2218
-    );
-    background-size: 200% 105%;
-    animation: gradient 20s ease-in-out infinite;
+    background-color: #000;
+}
+
+body::before,
+body::after {
+    content: "";
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: -1;
+    pointer-events: none;
+}
+
+body::before {
+    width: 200vw;
+    height: 105vh;
+    height: 105lvh;
+    /*
+     * Pre-rendered image of the gradient below, blurred (110px) and brightened (1.45) once,
+     * so the browser does not have to blur anything while animating:
+     * repeating-linear-gradient(48deg, #f4c702, #bf2218, #0c2665, #0fe172, #246da3, #007a75, #2d003f,
+     *     #16343a, #366478, #250654, #8d0018, #bf2218, #f4c702, #bf2218)
+     */
+    background: url("../assets/background.webp") 0 0 / 100% 100% no-repeat;
+    animation: background-slide 20s ease-in-out infinite;
+    will-change: transform;
+}
+
+body::after {
+    width: 100vw;
+    height: 100vh;
+    height: 100lvh;
+    background-color: #000;
+    animation: background-dim 12s ease-in-out infinite;
+    will-change: opacity;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    body::before,
+    body::after {
+        animation: none;
+    }
 }
 
 * {
@@ -69,7 +98,6 @@ button {
     justify-content: center;
     align-content: center;
     height: 100dvh;
-    animation: blurAndbrightness 12s ease-in-out infinite;
     .image-types-menu {
         gap: 8px;
         background: var(--navigation-bg);
@@ -183,7 +211,6 @@ button {
     align-items: center;
     background-color: rgb(25, 118, 210);
     background: var(--navigation-bg);
-    backdrop-filter: blur(160px);
     color: var(--text-white);
     text-align: center;
     height: 64px;
@@ -258,7 +285,6 @@ button {
     display: flex;
     height: calc(100dvh - 64px - 64px);
     padding: 16px;
-    animation: blurAndbrightness 12s ease-in-out infinite;
     .image-preview {
         width: 100%;
         height: 100%;
@@ -271,7 +297,6 @@ button {
     justify-content: space-between;
     align-items: center;
     background: var(--navigation-bg);
-    backdrop-filter: blur(160px);
     color: var(--text-white);
     text-align: center;
     box-shadow: rgba(0, 0, 0, 0.2) 0px 2px 4px -1px, rgba(0, 0, 0, 0.14) 0px 4px 5px 0px,
@@ -321,7 +346,6 @@ button {
 .image-list-preview-container {
     height: calc(100dvh - 64px);
     overflow: auto;
-    animation: blurAndbrightness 12s ease-in-out infinite;
     .image-list-preview {
         padding: 16px;
         display: flex;
@@ -388,7 +412,6 @@ button {
         flex: 1;
         min-height: 0;
         overflow: auto;
-        animation: blurAndbrightness 12s ease-in-out infinite;
     }
     .collection-grid {
         display: grid;
@@ -467,7 +490,6 @@ button {
         min-height: 0;
         display: flex;
         padding: 16px;
-        animation: blurAndbrightness 12s ease-in-out infinite;
         .game-image {
             width: 100%;
             height: 100%;
@@ -480,7 +502,6 @@ button {
         gap: 8px;
         padding: 8px;
         background: var(--navigation-bg);
-        backdrop-filter: blur(160px);
         @media screen and (min-width: 500px) {
             grid-template-columns: 1fr 1fr;
         }
@@ -554,7 +575,6 @@ button {
             grid-template-columns: 1fr 1fr;
             grid-template-rows: 1fr 1fr;
             background: none;
-            backdrop-filter: none;
             .game-answer-button {
                 min-height: 0;
                 padding: 12px;
@@ -581,7 +601,6 @@ button {
             padding: 24px;
             border-radius: 8px;
             background: var(--navigation-bg);
-            backdrop-filter: blur(160px);
             color: var(--text-white);
             text-align: center;
         }
