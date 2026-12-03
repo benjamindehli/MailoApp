@@ -1,0 +1,229 @@
+// Sounds (generated with the Web Audio API, no sound files needed) and confetti.
+// Both can be turned off from the category menu.
+
+const SOUND_STORAGE_KEY = "mailoapp-sound";
+const CONFETTI_STORAGE_KEY = "mailoapp-confetti";
+
+const effectSettings = {
+    sound: true,
+    confetti: true
+};
+
+function initEffectSettings() {
+    effectSettings.sound = getStoredSetting(SOUND_STORAGE_KEY, ["on", "off"]) === "on";
+    // Default to no confetti if the device asks for reduced motion
+    const prefersReducedMotion = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
+    const confettiValues = prefersReducedMotion ? ["off", "on"] : ["on", "off"];
+    effectSettings.confetti = getStoredSetting(CONFETTI_STORAGE_KEY, confettiValues) === "on";
+}
+
+function setEffectEnabled(effect, enabled) {
+    effectSettings[effect] = enabled;
+    saveStoredSetting(effect === "sound" ? SOUND_STORAGE_KEY : CONFETTI_STORAGE_KEY, enabled ? "on" : "off");
+}
+
+/* Sound */
+
+const NOTE = {
+    C4: 261.63,
+    E4: 329.63,
+    C5: 523.25,
+    E5: 659.25,
+    G5: 783.99,
+    C6: 1046.5,
+    E6: 1318.51
+};
+
+let audioContext = null;
+
+function getAudioContext() {
+    if (!audioContext) {
+        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+        if (!AudioContextClass) {
+            return null;
+        }
+        audioContext = new AudioContextClass();
+    }
+    if (audioContext.state === "suspended") {
+        audioContext.resume();
+    }
+    return audioContext;
+}
+
+// notes: list of [frequency, start offset in seconds, duration in seconds]
+function playNotes(notes, { type = "triangle", volume = 0.12 } = {}) {
+    if (!effectSettings.sound) {
+        return;
+    }
+    const context = getAudioContext();
+    if (!context) {
+        return;
+    }
+    const now = context.currentTime;
+    notes.forEach(([frequency, offset, duration]) => {
+        const start = now + offset;
+        const oscillator = context.createOscillator();
+        const gain = context.createGain();
+        oscillator.type = type;
+        oscillator.frequency.value = frequency;
+        gain.gain.setValueAtTime(0, start);
+        gain.gain.linearRampToValueAtTime(volume, start + 0.01);
+        gain.gain.exponentialRampToValueAtTime(0.0001, start + duration);
+        oscillator.connect(gain);
+        gain.connect(context.destination);
+        oscillator.start(start);
+        oscillator.stop(start + duration + 0.05);
+    });
+}
+
+function playCorrectSound() {
+    playNotes([
+        [NOTE.C5, 0, 0.15],
+        [NOTE.E5, 0.08, 0.15],
+        [NOTE.G5, 0.16, 0.3]
+    ]);
+}
+
+function playNewInCollectionSound() {
+    playNotes(
+        [
+            [NOTE.C6, 0.32, 0.15],
+            [NOTE.E6, 0.4, 0.3]
+        ],
+        { type: "sine", volume: 0.08 }
+    );
+}
+
+function playWrongSound() {
+    playNotes(
+        [
+            [NOTE.E4, 0, 0.2],
+            [NOTE.C4, 0.16, 0.35]
+        ],
+        { type: "sine", volume: 0.1 }
+    );
+}
+
+function playFanfareSound() {
+    playNotes([
+        [NOTE.C5, 0, 0.15],
+        [NOTE.E5, 0.12, 0.15],
+        [NOTE.G5, 0.24, 0.15],
+        [NOTE.C6, 0.36, 0.6]
+    ]);
+}
+
+/* Confetti */
+
+const CONFETTI_COLORS = ["#f4c702", "#fdd663", "#bf2218", "#ff5a6e", "#0fe172", "#81c995", "#246da3", "#8ab4f8"];
+const CONFETTI_GRAVITY = 0.25;
+const CONFETTI_DRAG = 0.985;
+
+let confettiCanvas = null;
+let confettiParticles = [];
+let confettiAnimationId = null;
+
+function getConfettiCanvas() {
+    if (!confettiCanvas) {
+        confettiCanvas = document.createElement("canvas");
+        confettiCanvas.classList.add("confetti-canvas");
+        confettiCanvas.setAttribute("aria-hidden", "true");
+        document.body.appendChild(confettiCanvas);
+    }
+    return confettiCanvas;
+}
+
+function resizeConfettiCanvas(canvas) {
+    const pixelRatio = window.devicePixelRatio || 1;
+    const width = Math.round(window.innerWidth * pixelRatio);
+    const height = Math.round(window.innerHeight * pixelRatio);
+    if (canvas.width !== width || canvas.height !== height) {
+        canvas.width = width;
+        canvas.height = height;
+    }
+    return pixelRatio;
+}
+
+// direction: angle in radians, -PI/2 is straight up
+function launchConfetti(x, y, count, { power = 10, spread = Math.PI / 2, direction = -Math.PI / 2 } = {}) {
+    if (!effectSettings.confetti) {
+        return;
+    }
+    for (let i = 0; i < count; i++) {
+        const angle = direction + (Math.random() - 0.5) * spread;
+        const speed = power * (0.5 + Math.random() * 0.7);
+        confettiParticles.push({
+            x,
+            y,
+            vx: Math.cos(angle) * speed,
+            vy: Math.sin(angle) * speed,
+            rotation: Math.random() * Math.PI * 2,
+            rotationSpeed: (Math.random() - 0.5) * 0.4,
+            width: 6 + Math.random() * 6,
+            height: 4 + Math.random() * 4,
+            color: CONFETTI_COLORS[Math.floor(Math.random() * CONFETTI_COLORS.length)],
+            life: 1
+        });
+    }
+    if (!confettiAnimationId) {
+        confettiAnimationId = requestAnimationFrame(animateConfetti);
+    }
+}
+
+function animateConfetti() {
+    const canvas = getConfettiCanvas();
+    const pixelRatio = resizeConfettiCanvas(canvas);
+    const context = canvas.getContext("2d");
+    context.setTransform(pixelRatio, 0, 0, pixelRatio, 0, 0);
+    context.clearRect(0, 0, window.innerWidth, window.innerHeight);
+
+    confettiParticles = confettiParticles.filter((particle) => {
+        particle.vx *= CONFETTI_DRAG;
+        particle.vy = particle.vy * CONFETTI_DRAG + CONFETTI_GRAVITY;
+        particle.x += particle.vx;
+        particle.y += particle.vy;
+        particle.rotation += particle.rotationSpeed;
+        particle.life -= 0.006;
+
+        context.save();
+        context.globalAlpha = Math.max(0, Math.min(1, particle.life * 2));
+        context.translate(particle.x, particle.y);
+        context.rotate(particle.rotation);
+        context.fillStyle = particle.color;
+        // Squash the width over time so the pieces look like they are tumbling
+        context.fillRect(
+            (-particle.width / 2) * Math.cos(particle.rotation * 2),
+            -particle.height / 2,
+            particle.width * Math.cos(particle.rotation * 2),
+            particle.height
+        );
+        context.restore();
+
+        return particle.life > 0 && particle.y < window.innerHeight + 20;
+    });
+
+    if (confettiParticles.length > 0) {
+        confettiAnimationId = requestAnimationFrame(animateConfetti);
+    } else {
+        context.clearRect(0, 0, window.innerWidth, window.innerHeight);
+        confettiAnimationId = null;
+    }
+}
+
+function confettiFromElement(element, count = 25) {
+    const rect = element.getBoundingClientRect();
+    launchConfetti(rect.left + rect.width / 2, rect.top + rect.height / 2, count, { power: 8 });
+}
+
+function confettiCelebration() {
+    const width = window.innerWidth;
+    const height = window.innerHeight;
+    launchConfetti(0, height, 70, { power: 18, spread: Math.PI / 3, direction: -Math.PI / 2 + 0.4 });
+    launchConfetti(width, height, 70, { power: 18, spread: Math.PI / 3, direction: -Math.PI / 2 - 0.4 });
+    setTimeout(() => launchConfetti(width / 2, height * 0.4, 60, { power: 12, spread: Math.PI * 1.5 }), 250);
+}
+
+function celebrate() {
+    playFanfareSound();
+    confettiCelebration();
+}

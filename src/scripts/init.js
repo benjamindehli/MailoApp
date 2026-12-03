@@ -10,7 +10,9 @@ if ("serviceWorker" in navigator) {
 document.addEventListener("DOMContentLoaded", function () {
     const appState = new AppState({ mode: getStoredMode(), gameVariant: getStoredGameVariant() });
     populateImageTypesMenu(imageTypes, appState);
+    initEffectSettings();
     initModeSwitch(appState);
+    initEffectButtons();
     initGame(appState);
     initShowImageTypesMenuScreen(appState);
     initImagePreview(appState);

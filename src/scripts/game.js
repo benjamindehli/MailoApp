@@ -189,11 +189,20 @@ function handleAnswer(state, title, answerButtonElement) {
 
     if (isCorrect) {
         answerButtonElement.classList.add("correct");
+        playCorrectSound();
+        confettiFromElement(answerButtonElement);
         if (addToCollection(state.currentImage)) {
             const newBadgeElement = document.createElement("span");
             newBadgeElement.classList.add("new-in-collection-badge");
             newBadgeElement.textContent = "★ Ny!";
             answerButtonElement.appendChild(newBadgeElement);
+            const { collected, total } = getCollectionProgress(state.type);
+            if (collected === total) {
+                // The whole category is collected
+                celebrate();
+            } else {
+                playNewInCollectionSound();
+            }
         }
         state.score++;
         state.streak++;
@@ -204,6 +213,7 @@ function handleAnswer(state, title, answerButtonElement) {
         }
     } else {
         answerButtonElement.classList.add("wrong");
+        playWrongSound();
         answerButtons.forEach((buttonElement) => {
             if (buttonElement.dataset.title === state.currentImage.title) {
                 buttonElement.classList.add("correct");
@@ -252,6 +262,7 @@ function showGameOver(state) {
     const newRecordElement = document.getElementById("game-over-new-record");
     if (isNewHighScore || isNewLongestStreak) {
         newRecordElement.classList.remove("hidden");
+        celebrate();
     } else {
         newRecordElement.classList.add("hidden");
     }
@@ -268,8 +279,11 @@ function showGameOver(state) {
 
 function showLastChanceOver(state) {
     const total = state.deck.length;
-    document.getElementById("last-chance-over-title").textContent =
-        state.score === total ? "Supert! Alle riktige!" : "Bra jobba!";
+    const allCorrect = state.score === total;
+    document.getElementById("last-chance-over-title").textContent = allCorrect ? "Supert! Alle riktige!" : "Bra jobba!";
+    if (allCorrect) {
+        celebrate();
+    }
     document.getElementById("last-chance-over-result").textContent = `Du klarte ${state.score} av ${total}`;
     getLastChanceOverElement().classList.remove("hidden");
 }

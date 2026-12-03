@@ -214,6 +214,7 @@ function updateModeSwitch(appState) {
     });
     getImageTypesMenuElement().classList.toggle("game-mode", mode === "game");
     document.getElementById("variant-switch").classList.toggle("hidden", mode !== "game");
+    document.getElementById("effects-switch").classList.toggle("hidden", mode !== "game");
 
     const variant = appState.getGameVariant();
     document.querySelectorAll(".variant-button").forEach((buttonElement) => {
@@ -240,6 +241,35 @@ function initModeSwitch(appState) {
         });
     });
     updateModeSwitch(appState);
+}
+
+function updateEffectButtons() {
+    document.querySelectorAll(".effect-button").forEach((buttonElement) => {
+        const effect = buttonElement.dataset.effect;
+        const enabled = effectSettings[effect];
+        const name = effect === "sound" ? "Lyd" : "Konfetti";
+        buttonElement.textContent = `${name}: ${enabled ? "På" : "Av"}`;
+        buttonElement.classList.toggle("selected", enabled);
+        buttonElement.setAttribute("aria-pressed", enabled);
+    });
+}
+
+function initEffectButtons() {
+    document.querySelectorAll(".effect-button").forEach((buttonElement) => {
+        buttonElement.addEventListener("click", () => {
+            const effect = buttonElement.dataset.effect;
+            const enabled = !effectSettings[effect];
+            setEffectEnabled(effect, enabled);
+            updateEffectButtons();
+            // Give a small preview when turned on
+            if (enabled && effect === "sound") {
+                playCorrectSound();
+            } else if (enabled && effect === "confetti") {
+                confettiFromElement(buttonElement);
+            }
+        });
+    });
+    updateEffectButtons();
 }
 
 function updateTotalImageNumber(appState) {
