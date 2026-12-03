@@ -18,12 +18,6 @@ function sortByTitle(array) {
     return sortByPropertyValue(array, "title");
 }
 
-function sortRandomly(array) {
-    return array.sort(() => {
-        return 0.5 - Math.random();
-    });
-}
-
 function getImagePath() {
     return "src/data/images/";
 }

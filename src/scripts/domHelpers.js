@@ -343,7 +343,7 @@ function toggleImageOrder(appState) {
     if (appState.getSortAlphabetically()) {
         appState.setImages(sortByTitle(images));
     } else {
-        appState.setImages(sortRandomly(images));
+        appState.setImages(shuffle(images));
     }
 }
 
