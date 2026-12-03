@@ -8,8 +8,10 @@ if ("serviceWorker" in navigator) {
 }
 
 document.addEventListener("DOMContentLoaded", function () {
-    const appState = new AppState();
+    const appState = new AppState({ mode: getStoredMode() });
     populateImageTypesMenu(imageTypes, appState);
+    initModeSwitch(appState);
+    initGame();
     initShowImageTypesMenuScreen(appState);
     initImagePreview(appState);
     initToggleImageOrderOnChange(appState);

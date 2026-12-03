@@ -146,10 +146,24 @@ function populateImageTypesMenu(imageTypes, appState) {
         imageTypeTitleElement.textContent = imageType.title;
         imageTypeTitleElement.classList.add("image-type-title");
 
+        const imageTypeRecordElement = document.createElement("span");
+        imageTypeRecordElement.classList.add("image-type-record");
+        imageTypeRecordElement.dataset.type = imageType.type;
+
+        const imageTypeTextElement = document.createElement("span");
+        imageTypeTextElement.classList.add("image-type-text");
+        imageTypeTextElement.appendChild(imageTypeTitleElement);
+        imageTypeTextElement.appendChild(imageTypeRecordElement);
+
         imageTypeButtonElement.appendChild(imageTypeIconElement);
-        imageTypeButtonElement.appendChild(imageTypeTitleElement);
+        imageTypeButtonElement.appendChild(imageTypeTextElement);
 
         imageTypeButtonElement.addEventListener("click", () => {
+            if (appState.getMode() === "game") {
+                hideImageTypesMenuScreen();
+                startGame(imageType.type);
+                return;
+            }
             appState.setSelectedType(imageType.type);
             appState.setImages(filterByType(images, imageType.type));
             appState.setCurrentImageIndex(0);
@@ -164,6 +178,35 @@ function populateImageTypesMenu(imageTypes, appState) {
         });
         imageTypesMenuElement.appendChild(imageTypeButtonElement);
     });
+    updateImageTypesMenuRecords();
+}
+
+function updateImageTypesMenuRecords() {
+    document.querySelectorAll(".image-type-record").forEach((recordElement) => {
+        const records = getStoredScores(recordElement.dataset.type);
+        recordElement.textContent = `Rekord: ${records.highScore} poeng · ${records.longestStreak} på rad`;
+    });
+}
+
+function updateModeSwitch(appState) {
+    const mode = appState.getMode();
+    document.querySelectorAll(".mode-button").forEach((buttonElement) => {
+        const isSelected = buttonElement.dataset.mode === mode;
+        buttonElement.classList.toggle("selected", isSelected);
+        buttonElement.setAttribute("aria-pressed", isSelected);
+    });
+    getImageTypesMenuElement().classList.toggle("game-mode", mode === "game");
+}
+
+function initModeSwitch(appState) {
+    document.querySelectorAll(".mode-button").forEach((buttonElement) => {
+        buttonElement.addEventListener("click", () => {
+            appState.setMode(buttonElement.dataset.mode);
+            saveStoredMode(buttonElement.dataset.mode);
+            updateModeSwitch(appState);
+        });
+    });
+    updateModeSwitch(appState);
 }
 
 function updateTotalImageNumber(appState) {

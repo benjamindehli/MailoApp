@@ -23,12 +23,20 @@
         <script src="src/scripts/dataHelpers.js"></script>
         <script src="src/scripts/domHelpers.js"></script>
         <script src="src/scripts/state.js"></script>
+        <script src="src/scripts/scoreStorage.js"></script>
+        <script src="src/scripts/game.js"></script>
         <script src="src/scripts/init.js"></script>
         <link rel="manifest" href="manifest.json" />
     </head>
     <body>
         <main id="image-types-menu-screen" class="image-types-menu-screen">
-            <nav id="image-types-menu" class="image-types-menu"></nav>
+            <div class="menu-container">
+                <div class="mode-switch" role="group" aria-label="Velg modus">
+                    <button class="mode-button" data-mode="training">Øve</button>
+                    <button class="mode-button" data-mode="game">Spill</button>
+                </div>
+                <nav id="image-types-menu" class="image-types-menu"></nav>
+            </div>
         </main>
         <main id="image-screen" class="hidden">
             <nav id="main-navigation-bar" class="main-navigation-bar">
@@ -79,6 +87,50 @@
             </nav>
             <div id="image-list-preview-container" class="image-list-preview-container hidden">
                 <div id="image-list-preview" class="image-list-preview"></div>
+            </div>
+        </main>
+        <main id="game-screen" class="game-screen hidden">
+            <nav class="main-navigation-bar">
+                <button id="game-show-image-types-menu-screen">
+                    <img src="src/assets/icons/list.svg" alt="" />
+                    <span class="label-text">Kategori</span>
+                </button>
+                <div class="game-stat">
+                    <span id="game-score" class="game-stat-value">0</span>
+                    <span class="label-text">Poeng</span>
+                </div>
+                <div class="game-stat">
+                    <span id="game-streak" class="game-stat-value">0</span>
+                    <span class="label-text">På rad</span>
+                </div>
+                <div class="game-stat">
+                    <span id="game-lives" class="game-stat-value game-lives"></span>
+                    <span class="label-text">Liv</span>
+                </div>
+            </nav>
+            <div class="game-image-container">
+                <img id="game-image" class="game-image" />
+            </div>
+            <div id="game-answers" class="game-answers"></div>
+            <div id="game-over" class="game-over hidden">
+                <div class="game-over-card">
+                    <h2 class="game-over-title">Ferdig!</h2>
+                    <div id="game-over-new-record" class="game-over-new-record hidden">🎉 Ny rekord! 🎉</div>
+                    <dl class="game-over-results">
+                        <dt>Poeng</dt>
+                        <dd id="game-over-score"></dd>
+                        <dt>Flest på rad</dt>
+                        <dd id="game-over-streak"></dd>
+                        <dt>Rekord poeng</dt>
+                        <dd id="game-over-high-score"></dd>
+                        <dt>Rekord på rad</dt>
+                        <dd id="game-over-longest-streak"></dd>
+                    </dl>
+                    <div class="game-over-buttons">
+                        <button id="game-over-play-again-button" class="game-over-button primary">Spill igjen</button>
+                        <button id="game-over-menu-button" class="game-over-button">Velg kategori</button>
+                    </div>
+                </div>
             </div>
         </main>
     </body>

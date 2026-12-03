@@ -1,4 +1,4 @@
-const cacheName = "Mailo App v1";
+const cacheName = "Mailo App v2";
 const imagesAsset = [
     "src/data/images/fylke_agder.svg",
     "src/data/images/fylke_akershus.svg",
@@ -414,7 +414,9 @@ const scriptsAsset = [
     "src/scripts/dataHelpers.js",
     "src/scripts/domHelpers.js",
     "src/scripts/init.js",
-    "src/scripts/state.js"
+    "src/scripts/state.js",
+    "src/scripts/scoreStorage.js",
+    "src/scripts/game.js"
 ];
 const stylesAsset = ["src/styles/fonts.css", "src/styles/main.css"];
 const fontsAsset = [
@@ -434,7 +436,7 @@ const iconsAsset = [
     "src/assets/icons/visibility_off.svg",
     "src/assets/icons/visibility_on.svg"
 ];
-const dataAsset = ["src/data/backgroundColors.js", "src/data/imageTypes.js", "src/data/images.js"];
+const dataAsset = ["src/data/imageTypes.js", "src/data/images.js"];
 const cacheAsset = ["index.html"].concat(imagesAsset, scriptsAsset, stylesAsset, fontsAsset, dataAsset); //this is the asset that we want to cache
 
 self.addEventListener("install", (e) => {

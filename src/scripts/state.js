@@ -6,6 +6,13 @@ class AppState {
         this.sortAlphabetically = props?.sortAlphabetically || false;
         this.displayImageTitle = props?.displayImageTitle || false;
         this.displayMultipleImages = props?.displayMultipleImages || false;
+        this.mode = props?.mode || "training";
+    }
+    getMode() {
+        return this.mode;
+    }
+    setMode(mode) {
+        this.mode = mode;
     }
     getSelectedType() {
         return this.selectedType;
