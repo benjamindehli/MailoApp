@@ -175,6 +175,12 @@ function handleAnswer(state, title, answerButtonElement) {
 
     if (isCorrect) {
         answerButtonElement.classList.add("correct");
+        if (addToCollection(state.currentImage)) {
+            const newBadgeElement = document.createElement("span");
+            newBadgeElement.classList.add("new-in-collection-badge");
+            newBadgeElement.textContent = "★ Ny!";
+            answerButtonElement.appendChild(newBadgeElement);
+        }
         state.score++;
         state.streak++;
         state.bestStreak = Math.max(state.bestStreak, state.streak);

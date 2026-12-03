@@ -126,6 +126,11 @@ button {
                 font-size: 14px;
                 opacity: 0.75;
             }
+            .image-type-collection {
+                margin-top: 2px;
+                font-size: 14px;
+                color: #fdd663;
+            }
         }
         &.game-mode .image-type-record {
             display: block;
@@ -310,6 +315,14 @@ button {
     height: calc(100dvh - 64px);
     overflow: auto;
     animation: blurAndbrightness 12s ease-in-out infinite;
+    .collection-progress {
+        padding: 16px 16px 0;
+        font-size: 20px;
+        font-weight: 700;
+        text-align: center;
+        color: #fdd663;
+        text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.7);
+    }
     .image-list-preview {
         padding: 16px;
         display: flex;
@@ -318,6 +331,7 @@ button {
         align-items: center;
         justify-content: space-evenly;
         .image-list-item {
+            position: relative;
             width: 92px;
             height: 150px;
             padding: 0;
@@ -333,6 +347,15 @@ button {
             }
             figcaption {
                 display: none;
+            }
+            .collected-star {
+                position: absolute;
+                top: -10px;
+                right: -6px;
+                font-size: 26px;
+                line-height: 1;
+                color: #fdd663;
+                text-shadow: 0 0 3px rgba(0, 0, 0, 0.9);
             }
         }
         &.show-title {
@@ -404,6 +427,7 @@ button {
             grid-template-columns: 1fr 1fr;
         }
         .game-answer-button {
+            position: relative;
             min-width: 0;
             min-height: 60px;
             padding: 12px;
@@ -433,6 +457,19 @@ button {
             }
             &.faded {
                 opacity: 0.35;
+            }
+            .new-in-collection-badge {
+                position: absolute;
+                top: -8px;
+                right: -4px;
+                padding: 2px 8px;
+                border-radius: 12px;
+                font-size: 16px;
+                font-weight: 700;
+                color: #000;
+                background-color: #fdd663;
+                box-shadow: 0 1px 4px rgba(0, 0, 0, 0.5);
+                animation: pop 600ms ease-out;
             }
         }
     }

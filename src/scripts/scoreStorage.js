@@ -68,3 +68,51 @@ function getStoredGameVariant() {
 function saveStoredGameVariant(variant) {
     saveStoredSetting(GAME_VARIANT_STORAGE_KEY, variant);
 }
+
+const COLLECTION_STORAGE_KEY = "mailoapp-collection";
+
+function getCollectionId(image) {
+    return `${image.type}_${image.key}`;
+}
+
+function getCollection() {
+    try {
+        return new Set(JSON.parse(localStorage.getItem(COLLECTION_STORAGE_KEY)) || []);
+    } catch {
+        return new Set();
+    }
+}
+
+function isCollected(image, collection = getCollection()) {
+    return collection.has(getCollectionId(image));
+}
+
+// Adds the logo to the collection. Returns true if it was not collected before.
+function addToCollection(image) {
+    const collection = getCollection();
+    const id = getCollectionId(image);
+    if (collection.has(id)) {
+        return false;
+    }
+    collection.add(id);
+    try {
+        localStorage.setItem(COLLECTION_STORAGE_KEY, JSON.stringify([...collection]));
+    } catch {
+        // Ignore, see saveStoredScores
+    }
+    return true;
+}
+
+function getCollectionProgress(type) {
+    const collection = getCollection();
+    const imagesOfType = filterByType(images, type);
+    return {
+        collected: imagesOfType.filter((image) => isCollected(image, collection)).length,
+        total: imagesOfType.length
+    };
+}
+
+function getCollectionProgressText(type) {
+    const { collected, total } = getCollectionProgress(type);
+    return collected === total ? `★ Alle ${total} samlet!` : `★ ${collected} av ${total} samlet`;
+}

@@ -106,9 +106,18 @@ function updateImageListPreview(appState) {
     const imageListElement = getImageListPreviewElement();
     imageListElement.innerHTML = "";
     const toggleMultipleImagesSwitchElement = getToggleMultipleImagesSwitchElement();
+    const collection = getCollection();
+    document.getElementById("collection-progress").textContent = getCollectionProgressText(appState.getSelectedType());
     images.forEach((image) => {
         const imageListItemElement = document.createElement("figure");
         imageListItemElement.classList.add("image-list-item");
+        if (isCollected(image, collection)) {
+            const collectedStarElement = document.createElement("span");
+            collectedStarElement.classList.add("collected-star");
+            collectedStarElement.textContent = "★";
+            collectedStarElement.setAttribute("aria-label", "Samlet");
+            imageListItemElement.appendChild(collectedStarElement);
+        }
         imageListItemElement.addEventListener("click", () => {
             appState.setCurrentImageIndex(images.indexOf(image));
             appState.setDisplayMultipleImages(false);
@@ -150,10 +159,15 @@ function populateImageTypesMenu(imageTypes, appState) {
         imageTypeRecordElement.classList.add("image-type-record");
         imageTypeRecordElement.dataset.type = imageType.type;
 
+        const imageTypeCollectionElement = document.createElement("span");
+        imageTypeCollectionElement.classList.add("image-type-collection");
+        imageTypeCollectionElement.dataset.type = imageType.type;
+
         const imageTypeTextElement = document.createElement("span");
         imageTypeTextElement.classList.add("image-type-text");
         imageTypeTextElement.appendChild(imageTypeTitleElement);
         imageTypeTextElement.appendChild(imageTypeRecordElement);
+        imageTypeTextElement.appendChild(imageTypeCollectionElement);
 
         imageTypeButtonElement.appendChild(imageTypeIconElement);
         imageTypeButtonElement.appendChild(imageTypeTextElement);
@@ -185,6 +199,9 @@ function updateImageTypesMenuRecords(appState) {
     document.querySelectorAll(".image-type-record").forEach((recordElement) => {
         const records = getStoredScores(recordElement.dataset.type, appState.getGameVariant());
         recordElement.textContent = `Rekord: ${records.highScore} poeng · ${records.longestStreak} på rad`;
+    });
+    document.querySelectorAll(".image-type-collection").forEach((collectionElement) => {
+        collectionElement.textContent = getCollectionProgressText(collectionElement.dataset.type);
     });
 }
 
