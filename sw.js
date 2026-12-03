@@ -1,4 +1,4 @@
-const cacheName = "Mailo App v3";
+const cacheName = "Mailo App v4";
 const imagesAsset = [
     "src/data/images/fylke_agder.svg",
     "src/data/images/fylke_akershus.svg",
@@ -416,7 +416,8 @@ const scriptsAsset = [
     "src/scripts/init.js",
     "src/scripts/state.js",
     "src/scripts/scoreStorage.js",
-    "src/scripts/game.js"
+    "src/scripts/game.js",
+    "src/scripts/similarity.js"
 ];
 const stylesAsset = ["src/styles/fonts.css", "src/styles/main.css"];
 const fontsAsset = [

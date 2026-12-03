@@ -2,6 +2,10 @@ const GAME_LIVES = 3;
 const GAME_ANSWER_COUNT = 4;
 const GAME_DELAY_AFTER_CORRECT_MS = 900;
 const GAME_DELAY_AFTER_WRONG_MS = 2200;
+// For every this many points, one more wrong answer is a look-alike logo instead of a random one
+const GAME_POINTS_PER_DIFFICULTY_STEP = 5;
+// Look-alikes are picked randomly among this many of the most similar logos, for variation
+const GAME_SIMILAR_POOL_SIZE = 6;
 
 class GameState {
     constructor(type, variant) {
@@ -66,18 +70,36 @@ function drawNextImage(state) {
     return image;
 }
 
+function getSimilarImageCount(state) {
+    return Math.min(GAME_ANSWER_COUNT - 1, Math.floor(state.score / GAME_POINTS_PER_DIFFICULTY_STEP));
+}
+
 function getAnswerOptions(state, correctImage) {
     const usedTitles = new Set([correctImage.title]);
     const wrongImages = [];
-    for (const image of shuffle(state.images)) {
-        if (wrongImages.length >= GAME_ANSWER_COUNT - 1) {
-            break;
+    const addWrongImages = (candidates, maxCount) => {
+        for (const image of candidates) {
+            if (wrongImages.length >= maxCount) {
+                break;
+            }
+            if (!usedTitles.has(image.title)) {
+                usedTitles.add(image.title);
+                wrongImages.push(image);
+            }
         }
-        if (!usedTitles.has(image.title)) {
-            usedTitles.add(image.title);
-            wrongImages.push(image);
-        }
+    };
+
+    const similarImageCount = getSimilarImageCount(state);
+    if (similarImageCount > 0) {
+        const otherImages = state.images.filter((image) => image.title !== correctImage.title);
+        const similarPool = getMostSimilarImages(correctImage, otherImages).slice(
+            0,
+            Math.max(GAME_SIMILAR_POOL_SIZE, similarImageCount * 2)
+        );
+        addWrongImages(shuffle(similarPool), similarImageCount);
     }
+    addWrongImages(shuffle(state.images), GAME_ANSWER_COUNT - 1);
+
     return shuffle([correctImage, ...wrongImages]);
 }
 
@@ -211,6 +233,8 @@ function startGame(type, variant) {
     stopGame();
     gameState = new GameState(type, variant);
     getGameOverElement().classList.add("hidden");
+    // Prepare look-alike detection in the background, in the order the logos will be shown
+    loadImageFeatures(gameState.deck);
     updateGameStats(gameState);
     showNextQuestion(gameState);
     showGameScreen();
