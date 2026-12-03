@@ -210,6 +210,17 @@ function animateConfetti() {
     }
 }
 
+function clearConfetti() {
+    confettiParticles = [];
+    if (confettiAnimationId) {
+        cancelAnimationFrame(confettiAnimationId);
+        confettiAnimationId = null;
+    }
+    if (confettiCanvas) {
+        confettiCanvas.getContext("2d").clearRect(0, 0, confettiCanvas.width, confettiCanvas.height);
+    }
+}
+
 function confettiFromElement(element, count = 25) {
     const rect = element.getBoundingClientRect();
     launchConfetti(rect.left + rect.width / 2, rect.top + rect.height / 2, count, { power: 8 });

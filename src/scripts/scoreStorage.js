@@ -54,7 +54,7 @@ function saveStoredSetting(key, value) {
 }
 
 function getStoredMode() {
-    return getStoredSetting(MODE_STORAGE_KEY, ["training", "game"]);
+    return getStoredSetting(MODE_STORAGE_KEY, ["training", "game", "collection"]);
 }
 
 function saveStoredMode(mode) {

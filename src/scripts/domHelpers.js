@@ -106,18 +106,9 @@ function updateImageListPreview(appState) {
     const imageListElement = getImageListPreviewElement();
     imageListElement.innerHTML = "";
     const toggleMultipleImagesSwitchElement = getToggleMultipleImagesSwitchElement();
-    const collection = getCollection();
-    document.getElementById("collection-progress").textContent = getCollectionProgressText(appState.getSelectedType());
     images.forEach((image) => {
         const imageListItemElement = document.createElement("figure");
         imageListItemElement.classList.add("image-list-item");
-        if (isCollected(image, collection)) {
-            const collectedStarElement = document.createElement("span");
-            collectedStarElement.classList.add("collected-star");
-            collectedStarElement.textContent = "★";
-            collectedStarElement.setAttribute("aria-label", "Samlet");
-            imageListItemElement.appendChild(collectedStarElement);
-        }
         imageListItemElement.addEventListener("click", () => {
             appState.setCurrentImageIndex(images.indexOf(image));
             appState.setDisplayMultipleImages(false);
@@ -178,6 +169,11 @@ function populateImageTypesMenu(imageTypes, appState) {
                 startGame(imageType.type, appState.getGameVariant());
                 return;
             }
+            if (appState.getMode() === "collection") {
+                hideImageTypesMenuScreen();
+                showCollectionScreen(imageType.type);
+                return;
+            }
             appState.setSelectedType(imageType.type);
             appState.setImages(filterByType(images, imageType.type));
             appState.setCurrentImageIndex(0);
@@ -213,6 +209,7 @@ function updateModeSwitch(appState) {
         buttonElement.setAttribute("aria-pressed", isSelected);
     });
     getImageTypesMenuElement().classList.toggle("game-mode", mode === "game");
+    getImageTypesMenuElement().classList.toggle("collection-mode", mode === "collection");
     document.getElementById("variant-switch").classList.toggle("hidden", mode !== "game");
     document.getElementById("effects-switch").classList.toggle("hidden", mode !== "game");
 
