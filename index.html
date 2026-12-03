@@ -101,15 +101,19 @@
                     <img src="src/assets/icons/list.svg" alt="" />
                     <span class="label-text">Kategori</span>
                 </button>
+                <div class="game-stat game-stat-progress">
+                    <span id="game-progress" class="game-stat-value"></span>
+                    <span class="label-text">Siste sjanse</span>
+                </div>
                 <div class="game-stat">
                     <span id="game-score" class="game-stat-value">0</span>
                     <span class="label-text">Poeng</span>
                 </div>
-                <div class="game-stat">
+                <div class="game-stat game-stat-streak">
                     <span id="game-streak" class="game-stat-value">0</span>
                     <span class="label-text">På rad</span>
                 </div>
-                <div class="game-stat">
+                <div class="game-stat game-stat-lives">
                     <span id="game-lives" class="game-stat-value game-lives"></span>
                     <span class="label-text">Liv</span>
                 </div>
@@ -134,8 +138,19 @@
                         <dd id="game-over-longest-streak"></dd>
                     </dl>
                     <div class="game-over-buttons">
+                        <button id="game-over-last-chance-button" class="game-over-button primary hidden"></button>
                         <button id="game-over-play-again-button" class="game-over-button primary">Spill igjen</button>
                         <button id="game-over-menu-button" class="game-over-button">Velg kategori</button>
+                    </div>
+                </div>
+            </div>
+            <div id="last-chance-over" class="game-over hidden">
+                <div class="game-over-card">
+                    <h2 id="last-chance-over-title" class="game-over-title"></h2>
+                    <p id="last-chance-over-result" class="game-over-result-text"></p>
+                    <div class="game-over-buttons">
+                        <button id="last-chance-over-play-again-button" class="game-over-button primary">Spill igjen</button>
+                        <button id="last-chance-over-menu-button" class="game-over-button">Velg kategori</button>
                     </div>
                 </div>
             </div>

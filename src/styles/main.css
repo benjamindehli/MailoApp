@@ -397,6 +397,18 @@ button {
             }
         }
     }
+    .main-navigation-bar .game-stat.game-stat-progress {
+        display: none;
+    }
+    &.last-chance .main-navigation-bar .game-stat {
+        &.game-stat-progress {
+            display: flex;
+        }
+        &.game-stat-streak,
+        &.game-stat-lives {
+            display: none;
+        }
+    }
     .game-heart {
         color: #ff5a6e;
         transition: opacity 300ms ease;
@@ -554,6 +566,10 @@ button {
                 text-align: right;
             }
         }
+        .game-over-result-text {
+            margin: 16px 0 24px;
+            font-size: 24px;
+        }
         .game-over-buttons {
             display: flex;
             flex-direction: column;
@@ -571,6 +587,9 @@ button {
                 background-color: var(--text-white);
                 color: #000;
                 font-weight: 700;
+            }
+            &.hidden {
+                display: none;
             }
         }
     }

@@ -8,11 +8,14 @@ const GAME_POINTS_PER_DIFFICULTY_STEP = 5;
 const GAME_SIMILAR_POOL_SIZE = 6;
 
 class GameState {
-    constructor(type, variant) {
+    // Pass lastChanceImages to start a "Siste sjanse" round with only those logos
+    constructor(type, variant, lastChanceImages = null) {
         this.type = type;
         this.variant = variant;
+        this.isLastChance = Boolean(lastChanceImages);
         this.images = filterByType(images, type);
-        this.deck = shuffle(this.images);
+        this.deck = shuffle(lastChanceImages || this.images);
+        this.missedImages = [];
         this.deckIndex = 0;
         this.currentImage = null;
         this.score = 0;
@@ -47,6 +50,10 @@ function getGameOverElement() {
     return document.getElementById("game-over");
 }
 
+function getLastChanceOverElement() {
+    return document.getElementById("last-chance-over");
+}
+
 function showGameScreen() {
     getGameScreenElement().classList.remove("hidden");
 }
@@ -71,6 +78,10 @@ function drawNextImage(state) {
 }
 
 function getSimilarImageCount(state) {
+    if (state.isLastChance) {
+        // Keep "Siste sjanse" gentle: only random wrong answers
+        return 0;
+    }
     return Math.min(GAME_ANSWER_COUNT - 1, Math.floor(state.score / GAME_POINTS_PER_DIFFICULTY_STEP));
 }
 
@@ -104,6 +115,8 @@ function getAnswerOptions(state, correctImage) {
 }
 
 function updateGameStats(state) {
+    getGameScreenElement().classList.toggle("last-chance", state.isLastChance);
+    document.getElementById("game-progress").textContent = `${state.deckIndex}/${state.deck.length}`;
     document.getElementById("game-score").textContent = state.score;
     document.getElementById("game-streak").textContent = state.streak;
     const livesElement = document.getElementById("game-lives");
@@ -153,6 +166,7 @@ function showNextQuestion(state) {
         });
         answersElement.appendChild(answerButtonElement);
     });
+    updateGameStats(state);
 }
 
 function saveRecordsIfImproved(state) {
@@ -184,8 +198,10 @@ function handleAnswer(state, title, answerButtonElement) {
         state.score++;
         state.streak++;
         state.bestStreak = Math.max(state.bestStreak, state.streak);
-        // Save as we go, so records are kept even if the game is left midway
-        saveRecordsIfImproved(state);
+        if (!state.isLastChance) {
+            // Save as we go, so records are kept even if the game is left midway
+            saveRecordsIfImproved(state);
+        }
     } else {
         answerButtonElement.classList.add("wrong");
         answerButtons.forEach((buttonElement) => {
@@ -194,7 +210,12 @@ function handleAnswer(state, title, answerButtonElement) {
             }
         });
         state.streak = 0;
-        state.lives--;
+        if (!state.missedImages.includes(state.currentImage)) {
+            state.missedImages.push(state.currentImage);
+        }
+        if (!state.isLastChance) {
+            state.lives--;
+        }
     }
     answerButtons.forEach((buttonElement) => {
         if (!buttonElement.classList.contains("correct") && !buttonElement.classList.contains("wrong")) {
@@ -205,7 +226,9 @@ function handleAnswer(state, title, answerButtonElement) {
 
     state.timeoutId = setTimeout(
         () => {
-            if (state.lives <= 0) {
+            if (state.isLastChance && state.deckIndex >= state.deck.length) {
+                showLastChanceOver(state);
+            } else if (state.lives <= 0) {
                 showGameOver(state);
             } else {
                 showNextQuestion(state);
@@ -232,13 +255,42 @@ function showGameOver(state) {
     } else {
         newRecordElement.classList.add("hidden");
     }
+
+    const missedCount = state.missedImages.length;
+    const lastChanceButtonElement = document.getElementById("game-over-last-chance-button");
+    lastChanceButtonElement.textContent = `Siste sjanse (${missedCount} ${missedCount === 1 ? "logo" : "logoer"})`;
+    lastChanceButtonElement.classList.toggle("hidden", missedCount === 0);
+    // "Spill igjen" is the main button only when there is no "Siste sjanse"
+    document.getElementById("game-over-play-again-button").classList.toggle("primary", missedCount === 0);
+
     getGameOverElement().classList.remove("hidden");
+}
+
+function showLastChanceOver(state) {
+    const total = state.deck.length;
+    document.getElementById("last-chance-over-title").textContent =
+        state.score === total ? "Supert! Alle riktige!" : "Bra jobba!";
+    document.getElementById("last-chance-over-result").textContent = `Du klarte ${state.score} av ${total}`;
+    getLastChanceOverElement().classList.remove("hidden");
+}
+
+function hideGameOverlays() {
+    getGameOverElement().classList.add("hidden");
+    getLastChanceOverElement().classList.add("hidden");
+}
+
+function startLastChance(previousState) {
+    const missedImages = previousState.missedImages;
+    stopGame();
+    gameState = new GameState(previousState.type, previousState.variant, missedImages);
+    hideGameOverlays();
+    showNextQuestion(gameState);
 }
 
 function startGame(type, variant) {
     stopGame();
     gameState = new GameState(type, variant);
-    getGameOverElement().classList.add("hidden");
+    hideGameOverlays();
     // Prepare look-alike detection in the background, in the order the logos will be shown
     loadImageFeatures(gameState.deck);
     updateGameStats(gameState);
@@ -263,9 +315,17 @@ function exitGameToMenu(appState) {
 function initGame(appState) {
     document.getElementById("game-show-image-types-menu-screen").addEventListener("click", () => exitGameToMenu(appState));
     document.getElementById("game-over-menu-button").addEventListener("click", () => exitGameToMenu(appState));
-    document.getElementById("game-over-play-again-button").addEventListener("click", () => {
+    document.getElementById("last-chance-over-menu-button").addEventListener("click", () => exitGameToMenu(appState));
+    const playAgain = () => {
         if (gameState) {
             startGame(gameState.type, gameState.variant);
+        }
+    };
+    document.getElementById("game-over-play-again-button").addEventListener("click", playAgain);
+    document.getElementById("last-chance-over-play-again-button").addEventListener("click", playAgain);
+    document.getElementById("game-over-last-chance-button").addEventListener("click", () => {
+        if (gameState) {
+            startLastChance(gameState);
         }
     });
 }
