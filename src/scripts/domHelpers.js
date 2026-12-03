@@ -161,7 +161,7 @@ function populateImageTypesMenu(imageTypes, appState) {
         imageTypeButtonElement.addEventListener("click", () => {
             if (appState.getMode() === "game") {
                 hideImageTypesMenuScreen();
-                startGame(imageType.type);
+                startGame(imageType.type, appState.getGameVariant());
                 return;
             }
             appState.setSelectedType(imageType.type);
@@ -178,12 +178,12 @@ function populateImageTypesMenu(imageTypes, appState) {
         });
         imageTypesMenuElement.appendChild(imageTypeButtonElement);
     });
-    updateImageTypesMenuRecords();
+    updateImageTypesMenuRecords(appState);
 }
 
-function updateImageTypesMenuRecords() {
+function updateImageTypesMenuRecords(appState) {
     document.querySelectorAll(".image-type-record").forEach((recordElement) => {
-        const records = getStoredScores(recordElement.dataset.type);
+        const records = getStoredScores(recordElement.dataset.type, appState.getGameVariant());
         recordElement.textContent = `Rekord: ${records.highScore} poeng · ${records.longestStreak} på rad`;
     });
 }
@@ -196,6 +196,15 @@ function updateModeSwitch(appState) {
         buttonElement.setAttribute("aria-pressed", isSelected);
     });
     getImageTypesMenuElement().classList.toggle("game-mode", mode === "game");
+    document.getElementById("variant-switch").classList.toggle("hidden", mode !== "game");
+
+    const variant = appState.getGameVariant();
+    document.querySelectorAll(".variant-button").forEach((buttonElement) => {
+        const isSelected = buttonElement.dataset.variant === variant;
+        buttonElement.classList.toggle("selected", isSelected);
+        buttonElement.setAttribute("aria-pressed", isSelected);
+    });
+    updateImageTypesMenuRecords(appState);
 }
 
 function initModeSwitch(appState) {
@@ -203,6 +212,13 @@ function initModeSwitch(appState) {
         buttonElement.addEventListener("click", () => {
             appState.setMode(buttonElement.dataset.mode);
             saveStoredMode(buttonElement.dataset.mode);
+            updateModeSwitch(appState);
+        });
+    });
+    document.querySelectorAll(".variant-button").forEach((buttonElement) => {
+        buttonElement.addEventListener("click", () => {
+            appState.setGameVariant(buttonElement.dataset.variant);
+            saveStoredGameVariant(buttonElement.dataset.variant);
             updateModeSwitch(appState);
         });
     });

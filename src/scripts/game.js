@@ -4,8 +4,9 @@ const GAME_DELAY_AFTER_CORRECT_MS = 900;
 const GAME_DELAY_AFTER_WRONG_MS = 2200;
 
 class GameState {
-    constructor(type) {
+    constructor(type, variant) {
         this.type = type;
+        this.variant = variant;
         this.images = filterByType(images, type);
         this.deck = shuffle(this.images);
         this.deckIndex = 0;
@@ -16,7 +17,7 @@ class GameState {
         this.lives = GAME_LIVES;
         this.locked = false;
         this.timeoutId = null;
-        this.recordsAtStart = getStoredScores(type);
+        this.recordsAtStart = getStoredScores(type, variant);
     }
 }
 
@@ -28,6 +29,10 @@ function getGameScreenElement() {
 
 function getGameImageElement() {
     return document.getElementById("game-image");
+}
+
+function getGameQuestionTitleElement() {
+    return document.getElementById("game-question-title");
 }
 
 function getGameAnswersElement() {
@@ -63,17 +68,17 @@ function drawNextImage(state) {
 
 function getAnswerOptions(state, correctImage) {
     const usedTitles = new Set([correctImage.title]);
-    const wrongTitles = [];
+    const wrongImages = [];
     for (const image of shuffle(state.images)) {
-        if (wrongTitles.length >= GAME_ANSWER_COUNT - 1) {
+        if (wrongImages.length >= GAME_ANSWER_COUNT - 1) {
             break;
         }
         if (!usedTitles.has(image.title)) {
             usedTitles.add(image.title);
-            wrongTitles.push(image.title);
+            wrongImages.push(image);
         }
     }
-    return shuffle([correctImage.title, ...wrongTitles]);
+    return shuffle([correctImage, ...wrongImages]);
 }
 
 function updateGameStats(state) {
@@ -95,28 +100,43 @@ function updateGameStats(state) {
 function showNextQuestion(state) {
     state.locked = false;
     state.currentImage = drawNextImage(state);
+    const isGuessLogo = state.variant === GAME_VARIANT_GUESS_LOGO;
+    getGameScreenElement().classList.toggle("guess-logo", isGuessLogo);
 
-    const imageElement = getGameImageElement();
-    imageElement.setAttribute("src", getImageUrl(state.currentImage));
-    imageElement.setAttribute("alt", "");
+    if (isGuessLogo) {
+        getGameQuestionTitleElement().textContent = state.currentImage.title;
+    } else {
+        const imageElement = getGameImageElement();
+        imageElement.setAttribute("src", getImageUrl(state.currentImage));
+        imageElement.setAttribute("alt", "");
+    }
 
     const answersElement = getGameAnswersElement();
     answersElement.innerHTML = "";
-    getAnswerOptions(state, state.currentImage).forEach((title) => {
+    getAnswerOptions(state, state.currentImage).forEach((image) => {
         const answerButtonElement = document.createElement("button");
         answerButtonElement.classList.add("game-answer-button");
-        answerButtonElement.textContent = title;
+        answerButtonElement.dataset.title = image.title;
+        if (isGuessLogo) {
+            const answerImageElement = document.createElement("img");
+            answerImageElement.setAttribute("src", getImageUrl(image));
+            // Empty alt text on purpose: the name would give away the answer
+            answerImageElement.setAttribute("alt", "");
+            answerButtonElement.appendChild(answerImageElement);
+        } else {
+            answerButtonElement.textContent = image.title;
+        }
         answerButtonElement.addEventListener("click", () => {
-            handleAnswer(state, title, answerButtonElement);
+            handleAnswer(state, image.title, answerButtonElement);
         });
         answersElement.appendChild(answerButtonElement);
     });
 }
 
 function saveRecordsIfImproved(state) {
-    const stored = getStoredScores(state.type);
+    const stored = getStoredScores(state.type, state.variant);
     if (state.score > stored.highScore || state.bestStreak > stored.longestStreak) {
-        saveStoredScores(state.type, {
+        saveStoredScores(state.type, state.variant, {
             highScore: Math.max(stored.highScore, state.score),
             longestStreak: Math.max(stored.longestStreak, state.bestStreak)
         });
@@ -141,7 +161,7 @@ function handleAnswer(state, title, answerButtonElement) {
     } else {
         answerButtonElement.classList.add("wrong");
         answerButtons.forEach((buttonElement) => {
-            if (buttonElement.textContent === state.currentImage.title) {
+            if (buttonElement.dataset.title === state.currentImage.title) {
                 buttonElement.classList.add("correct");
             }
         });
@@ -169,7 +189,7 @@ function handleAnswer(state, title, answerButtonElement) {
 
 function showGameOver(state) {
     saveRecordsIfImproved(state);
-    const records = getStoredScores(state.type);
+    const records = getStoredScores(state.type, state.variant);
     const isNewHighScore = state.score > state.recordsAtStart.highScore;
     const isNewLongestStreak = state.bestStreak > state.recordsAtStart.longestStreak;
 
@@ -187,9 +207,9 @@ function showGameOver(state) {
     getGameOverElement().classList.remove("hidden");
 }
 
-function startGame(type) {
+function startGame(type, variant) {
     stopGame();
-    gameState = new GameState(type);
+    gameState = new GameState(type, variant);
     getGameOverElement().classList.add("hidden");
     updateGameStats(gameState);
     showNextQuestion(gameState);
@@ -203,19 +223,19 @@ function stopGame() {
     }
 }
 
-function exitGameToMenu() {
+function exitGameToMenu(appState) {
     stopGame();
     hideGameScreen();
-    updateImageTypesMenuRecords();
+    updateImageTypesMenuRecords(appState);
     showImageTypesMenuScreen();
 }
 
-function initGame() {
-    document.getElementById("game-show-image-types-menu-screen").addEventListener("click", exitGameToMenu);
-    document.getElementById("game-over-menu-button").addEventListener("click", exitGameToMenu);
+function initGame(appState) {
+    document.getElementById("game-show-image-types-menu-screen").addEventListener("click", () => exitGameToMenu(appState));
+    document.getElementById("game-over-menu-button").addEventListener("click", () => exitGameToMenu(appState));
     document.getElementById("game-over-play-again-button").addEventListener("click", () => {
         if (gameState) {
-            startGame(gameState.type);
+            startGame(gameState.type, gameState.variant);
         }
     });
 }

@@ -7,6 +7,13 @@ class AppState {
         this.displayImageTitle = props?.displayImageTitle || false;
         this.displayMultipleImages = props?.displayMultipleImages || false;
         this.mode = props?.mode || "training";
+        this.gameVariant = props?.gameVariant || GAME_VARIANT_GUESS_NAME;
+    }
+    getGameVariant() {
+        return this.gameVariant;
+    }
+    setGameVariant(gameVariant) {
+        this.gameVariant = gameVariant;
     }
     getMode() {
         return this.mode;

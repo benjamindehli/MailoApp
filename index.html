@@ -32,8 +32,12 @@
         <main id="image-types-menu-screen" class="image-types-menu-screen">
             <div class="menu-container">
                 <div class="mode-switch" role="group" aria-label="Velg modus">
-                    <button class="mode-button" data-mode="training">Øve</button>
-                    <button class="mode-button" data-mode="game">Spill</button>
+                    <button class="switch-button mode-button" data-mode="training">Øve</button>
+                    <button class="switch-button mode-button" data-mode="game">Spill</button>
+                </div>
+                <div id="variant-switch" class="mode-switch variant-switch hidden" role="group" aria-label="Velg spill">
+                    <button class="switch-button variant-button" data-variant="guess-name">Gjett navn</button>
+                    <button class="switch-button variant-button" data-variant="guess-logo">Gjett logo</button>
                 </div>
                 <nav id="image-types-menu" class="image-types-menu"></nav>
             </div>
@@ -108,6 +112,7 @@
                     <span class="label-text">Liv</span>
                 </div>
             </nav>
+            <div id="game-question-title" class="game-question-title"></div>
             <div class="game-image-container">
                 <img id="game-image" class="game-image" />
             </div>
