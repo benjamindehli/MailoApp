@@ -1,6 +1,7 @@
 // The "Øve" screen: browse the logos of a category, one at a time or all at once
 
 import { images, filterByType, sortByTitle, shuffle, getImageUrl } from "../dataHelpers.js";
+import { goBackToMenu } from "../router.js";
 import { byId, setHidden, setToggleSwitch, setImageSource } from "./dom.js";
 
 function orderImages(imagesToOrder, sortAlphabetically) {
@@ -25,11 +26,7 @@ function showImageAt(store, index) {
 }
 
 export function initTraining(store) {
-    byId("show-image-types-menu-screen").addEventListener("click", () => {
-        store.update((state) => {
-            state.screen = "menu";
-        });
-    });
+    byId("show-image-types-menu-screen").addEventListener("click", goBackToMenu);
     byId("previous-image-button").addEventListener("click", () => {
         showImageAt(store, store.state.training.index - 1);
     });

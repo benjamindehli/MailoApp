@@ -10,6 +10,7 @@ import {
     celebrate
 } from "../effects.js";
 import { createGame, nextQuestion, answerQuestion, isGameLost, isNewRecord, GAME_LIVES } from "../gameLogic.js";
+import { goBackToMenu } from "../router.js";
 import { loadImageFeatures } from "../similarity.js";
 import {
     GAME_VARIANT_GUESS_LOGO,
@@ -38,13 +39,15 @@ export function startGame(store, type, variant) {
     });
 }
 
-function exitGame(store) {
+// Called when leaving the game screen
+export function stopGame(store) {
     clearTimeout(nextQuestionTimeoutId);
     clearConfetti();
-    store.update((state) => {
-        state.game = null;
-        state.screen = "menu";
-    });
+    if (store.state.game) {
+        store.update((state) => {
+            state.game = null;
+        });
+    }
 }
 
 function saveRecordsIfImproved(game) {
@@ -118,8 +121,8 @@ function endGame(store, game) {
 }
 
 export function initGame(store) {
-    byId("game-show-image-types-menu-screen").addEventListener("click", () => exitGame(store));
-    byId("game-over-menu-button").addEventListener("click", () => exitGame(store));
+    byId("game-show-image-types-menu-screen").addEventListener("click", goBackToMenu);
+    byId("game-over-menu-button").addEventListener("click", goBackToMenu);
     byId("game-over-play-again-button").addEventListener("click", () => {
         const { type, variant } = store.state.game;
         startGame(store, type, variant);

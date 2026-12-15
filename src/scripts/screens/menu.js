@@ -2,13 +2,17 @@
 
 import { imageTypes, getImageTypeUrl } from "../dataHelpers.js";
 import { isEffectEnabled, setEffectEnabled, playCorrectSound, confettiFromElement } from "../effects.js";
+import { navigateTo } from "../router.js";
 import { getStoredSettings, saveStoredSettings, getStoredScores, getCollectionProgressText } from "../storage.js";
 import { byId, setHidden, setPressed } from "./dom.js";
-import { openTraining } from "./training.js";
-import { startGame } from "./game.js";
-import { openCollection } from "./collection.js";
 
 const EFFECT_NAMES = { sound: "Lyd", confetti: "Konfetti" };
+
+export function showMenu(store) {
+    store.update((state) => {
+        state.screen = "menu";
+    });
+}
 
 function createCategoryButton(imageType) {
     const buttonElement = document.createElement("button");
@@ -38,15 +42,9 @@ function createCategoryButton(imageType) {
     return buttonElement;
 }
 
-function openCategory(store, type) {
+function openCategory(type) {
     const { mode, gameVariant } = getStoredSettings();
-    if (mode === "game") {
-        startGame(store, type, gameVariant);
-    } else if (mode === "collection") {
-        openCollection(store, type);
-    } else {
-        openTraining(store, type);
-    }
+    navigateTo(mode === "game" ? { screen: mode, type, variant: gameVariant } : { screen: mode, type });
 }
 
 export function initMenu(store) {
@@ -56,7 +54,7 @@ export function initMenu(store) {
     menuElement.addEventListener("click", (event) => {
         const buttonElement = event.target.closest(".image-type-button");
         if (buttonElement) {
-            openCategory(store, buttonElement.dataset.type);
+            openCategory(buttonElement.dataset.type);
         }
     });
 

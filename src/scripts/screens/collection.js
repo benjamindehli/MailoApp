@@ -2,6 +2,7 @@
 // the rest as dark silhouettes.
 
 import { images, filterByType, sortByTitle, getImageUrl, getImageType } from "../dataHelpers.js";
+import { goBackToMenu } from "../router.js";
 import {
     getCollection,
     isCollected,
@@ -29,12 +30,7 @@ function setResetDialogOpen(store, isOpen) {
 }
 
 export function initCollection(store) {
-    byId("collection-show-image-types-menu-screen").addEventListener("click", () => {
-        store.update((state) => {
-            state.collection.isResetDialogOpen = false;
-            state.screen = "menu";
-        });
-    });
+    byId("collection-show-image-types-menu-screen").addEventListener("click", goBackToMenu);
     byId("collection-reset-button").addEventListener("click", () => setResetDialogOpen(store, true));
     byId("reset-dialog-cancel-button").addEventListener("click", () => setResetDialogOpen(store, false));
     byId("reset-dialog-confirm-button").addEventListener("click", () => {
