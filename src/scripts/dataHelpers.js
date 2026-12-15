@@ -1,6 +1,6 @@
 // The logo data is kept as JSON in src/data and loaded once at startup (also by the service worker)
-let images = [];
-let imageTypes = [];
+export let images = [];
+export let imageTypes = [];
 
 async function fetchJson(url) {
     const response = await fetch(url);
@@ -10,7 +10,7 @@ async function fetchJson(url) {
     return response.json();
 }
 
-async function loadData() {
+export async function loadData() {
     [images, imageTypes] = await Promise.all([
         fetchJson("src/data/images.json"),
         fetchJson("src/data/imageTypes.json")
@@ -23,7 +23,7 @@ function filterByPropertyValue(array, property, value) {
     });
 }
 
-function filterByType(array, type) {
+export function filterByType(array, type) {
     return filterByPropertyValue(array, "type", type);
 }
 
@@ -33,7 +33,7 @@ function sortByPropertyValue(array, property) {
     });
 }
 
-function sortByTitle(array) {
+export function sortByTitle(array) {
     return sortByPropertyValue(array, "title");
 }
 
@@ -53,19 +53,19 @@ function getImageTypeFileName(imageType) {
     return `type_${imageType.type}.svg`;
 }
 
-function getImageUrl(image) {
+export function getImageUrl(image) {
     const imagePath = getImagePath();
     const imageFileName = getImageFileName(image);
     return `${imagePath}${imageFileName}`;
 }
 
-function getImageTypeUrl(imageType) {
+export function getImageTypeUrl(imageType) {
     const imageTypePath = getImageTypePath();
     const imageTypeFileName = getImageTypeFileName(imageType);
     return `${imageTypePath}${imageTypeFileName}`;
 }
 
-function shuffle(array) {
+export function shuffle(array) {
     const result = [...array];
     for (let i = result.length - 1; i > 0; i--) {
         const j = Math.floor(Math.random() * (i + 1));

@@ -1,3 +1,9 @@
+import { showCollectionScreen } from "./collection.js";
+import { images, filterByType, sortByTitle, getImageUrl, getImageTypeUrl, shuffle } from "./dataHelpers.js";
+import { effectSettings, setEffectEnabled, playCorrectSound, confettiFromElement } from "./effects.js";
+import { startGame } from "./game.js";
+import { getStoredScores, saveStoredMode, saveStoredGameVariant, getCollectionProgressText } from "./scoreStorage.js";
+
 function getImageTypesMenuScreenElement() {
     return document.getElementById("image-types-menu-screen");
 }
@@ -74,7 +80,7 @@ function getToggleMultipleImagesElement() {
     return document.getElementById("toggle-multiple-images");
 }
 
-function showImageTypesMenuScreen() {
+export function showImageTypesMenuScreen() {
     const imageTypesMenuScreenElement = getImageTypesMenuScreenElement();
     imageTypesMenuScreenElement.classList.remove("hidden");
 }
@@ -131,7 +137,7 @@ function updateImageListPreview(appState) {
     });
 }
 
-function populateImageTypesMenu(imageTypes, appState) {
+export function populateImageTypesMenu(imageTypes, appState) {
     const imageTypesMenuElement = getImageTypesMenuElement();
     imageTypes.forEach((imageType) => {
         const imageTypeButtonElement = document.createElement("button");
@@ -191,7 +197,7 @@ function populateImageTypesMenu(imageTypes, appState) {
     updateImageTypesMenuRecords(appState);
 }
 
-function updateImageTypesMenuRecords(appState) {
+export function updateImageTypesMenuRecords(appState) {
     document.querySelectorAll(".image-type-record").forEach((recordElement) => {
         const records = getStoredScores(recordElement.dataset.type, appState.getGameVariant());
         recordElement.textContent = `Rekord: ${records.highScore} poeng · ${records.longestStreak} på rad`;
@@ -222,7 +228,7 @@ function updateModeSwitch(appState) {
     updateImageTypesMenuRecords(appState);
 }
 
-function initModeSwitch(appState) {
+export function initModeSwitch(appState) {
     document.querySelectorAll(".mode-button").forEach((buttonElement) => {
         buttonElement.addEventListener("click", () => {
             appState.setMode(buttonElement.dataset.mode);
@@ -251,7 +257,7 @@ function updateEffectButtons() {
     });
 }
 
-function initEffectButtons() {
+export function initEffectButtons() {
     document.querySelectorAll(".effect-button").forEach((buttonElement) => {
         buttonElement.addEventListener("click", () => {
             const effect = buttonElement.dataset.effect;
@@ -320,7 +326,7 @@ function toggleDisplayMultipleImages(appState) {
     }
 }
 
-function initShowImageTypesMenuScreen(appState) {
+export function initShowImageTypesMenuScreen(appState) {
     const showImageTypesMenuScreenElement = getShowImageTypesMenuScreenElement();
     showImageTypesMenuScreenElement.addEventListener("click", () => {
         appState.setSelectedType(null);
@@ -331,7 +337,7 @@ function initShowImageTypesMenuScreen(appState) {
     });
 }
 
-function initImagePreview(appState) {
+export function initImagePreview(appState) {
     const imagePreviewElement = getImagePreviewElement();
     imagePreviewElement.addEventListener("click", () => {
         handleNextImageButtonOnClick(appState);
@@ -347,7 +353,7 @@ function toggleImageOrder(appState) {
     }
 }
 
-function initToggleImageOrderOnChange(appState) {
+export function initToggleImageOrderOnChange(appState) {
     const toggleImageOrderSwitchElement = getToggleImageOrderSwitchElement();
     toggleImageOrderSwitchElement.addEventListener("change", (event) => {
         appState.setSortAlphabetically(event.target.checked);
@@ -361,7 +367,7 @@ function initToggleImageOrderOnChange(appState) {
     });
 }
 
-function initToggleImageTitleOnChange(appState) {
+export function initToggleImageTitleOnChange(appState) {
     const toggleImageTitleElement = getToggleImageTitleElement();
     const toggleImageTitleSwitchElement = getToggleImageTitleSwitchElement();
     toggleImageTitleElement.addEventListener("change", (event) => {
@@ -371,7 +377,7 @@ function initToggleImageTitleOnChange(appState) {
     });
 }
 
-function initToggleMultipleImagesOnChange(appState) {
+export function initToggleMultipleImagesOnChange(appState) {
     const toggleMultipleImagesElement = getToggleMultipleImagesElement();
     const toggleMultipleImagesSwitchElement = getToggleMultipleImagesSwitchElement();
     toggleMultipleImagesElement.addEventListener("change", (event) => {
@@ -381,7 +387,7 @@ function initToggleMultipleImagesOnChange(appState) {
     });
 }
 
-function initPreviousImageButton(appState) {
+export function initPreviousImageButton(appState) {
     const previousImageButtonElement = getPreviousImageButtonElement();
     previousImageButtonElement.addEventListener("click", () => {
         const currentIndex = appState.getCurrentImageIndex();
@@ -404,7 +410,7 @@ function handleNextImageButtonOnClick(appState) {
     updateCurrentImageNumber(appState);
 }
 
-function initNextImageButton(appState) {
+export function initNextImageButton(appState) {
     const nextImageButtonElement = getNextImageButtonElement();
     nextImageButtonElement.addEventListener("click", () => {
         handleNextImageButtonOnClick(appState);

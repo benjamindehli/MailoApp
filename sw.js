@@ -1,8 +1,17 @@
-const cacheName = "Mailo App v11";
+const cacheName = "Mailo App v12";
 
 // The list of logos to cache is built from images.json and imageTypes.json when installing.
 // Adding a logo to images.json is enough to have it cached for offline use.
-importScripts("src/scripts/dataHelpers.js");
+// The file names follow the same pattern as getImageUrl and getImageTypeUrl in dataHelpers.js.
+async function getLogoUrls() {
+    const dataUrls = ["src/data/images.json", "src/data/imageTypes.json"];
+    const [images, imageTypes] = await Promise.all(
+        dataUrls.map((url) => fetch(url).then((response) => response.json()))
+    );
+    return images
+        .map((image) => `src/data/images/${image.type}_${image.key}.${image.fileExtension || "svg"}`)
+        .concat(imageTypes.map((imageType) => `src/data/imageTypes/type_${imageType.type}.svg`));
+}
 
 const scriptsAsset = [
     "src/scripts/dataHelpers.js",
@@ -38,8 +47,7 @@ const iconsAsset = [
 const dataAsset = ["src/data/imageTypes.json", "src/data/images.json"];
 
 async function getCacheAsset() {
-    await loadData();
-    const imagesAsset = images.map(getImageUrl).concat(imageTypes.map(getImageTypeUrl));
+    const imagesAsset = await getLogoUrls();
     return ["index.html"].concat(imagesAsset, scriptsAsset, stylesAsset, fontsAsset, iconsAsset, dataAsset);
 }
 

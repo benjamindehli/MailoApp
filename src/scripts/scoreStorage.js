@@ -1,9 +1,11 @@
+import { images, filterByType } from "./dataHelpers.js";
+
 const SCORES_STORAGE_KEY = "mailoapp-scores";
 const MODE_STORAGE_KEY = "mailoapp-mode";
 const GAME_VARIANT_STORAGE_KEY = "mailoapp-game-variant";
 
-const GAME_VARIANT_GUESS_NAME = "guess-name";
-const GAME_VARIANT_GUESS_LOGO = "guess-logo";
+export const GAME_VARIANT_GUESS_NAME = "guess-name";
+export const GAME_VARIANT_GUESS_LOGO = "guess-logo";
 
 function getAllStoredScores() {
     try {
@@ -18,7 +20,7 @@ function getScoresKey(type, variant) {
     return variant === GAME_VARIANT_GUESS_NAME ? type : `${type}/${variant}`;
 }
 
-function getStoredScores(type, variant) {
+export function getStoredScores(type, variant) {
     const scores = getAllStoredScores()[getScoresKey(type, variant)];
     return {
         highScore: scores?.highScore || 0,
@@ -26,7 +28,7 @@ function getStoredScores(type, variant) {
     };
 }
 
-function saveStoredScores(type, variant, scores) {
+export function saveStoredScores(type, variant, scores) {
     const allScores = getAllStoredScores();
     allScores[getScoresKey(type, variant)] = scores;
     try {
@@ -36,7 +38,7 @@ function saveStoredScores(type, variant, scores) {
     }
 }
 
-function getStoredSetting(key, allowedValues) {
+export function getStoredSetting(key, allowedValues) {
     try {
         const value = localStorage.getItem(key);
         return allowedValues.includes(value) ? value : allowedValues[0];
@@ -45,7 +47,7 @@ function getStoredSetting(key, allowedValues) {
     }
 }
 
-function saveStoredSetting(key, value) {
+export function saveStoredSetting(key, value) {
     try {
         localStorage.setItem(key, value);
     } catch {
@@ -53,19 +55,19 @@ function saveStoredSetting(key, value) {
     }
 }
 
-function getStoredMode() {
+export function getStoredMode() {
     return getStoredSetting(MODE_STORAGE_KEY, ["training", "game", "collection"]);
 }
 
-function saveStoredMode(mode) {
+export function saveStoredMode(mode) {
     saveStoredSetting(MODE_STORAGE_KEY, mode);
 }
 
-function getStoredGameVariant() {
+export function getStoredGameVariant() {
     return getStoredSetting(GAME_VARIANT_STORAGE_KEY, [GAME_VARIANT_GUESS_NAME, GAME_VARIANT_GUESS_LOGO]);
 }
 
-function saveStoredGameVariant(variant) {
+export function saveStoredGameVariant(variant) {
     saveStoredSetting(GAME_VARIANT_STORAGE_KEY, variant);
 }
 
@@ -75,7 +77,7 @@ function getCollectionId(image) {
     return `${image.type}_${image.key}`;
 }
 
-function getCollection() {
+export function getCollection() {
     try {
         return new Set(JSON.parse(localStorage.getItem(COLLECTION_STORAGE_KEY)) || []);
     } catch {
@@ -83,12 +85,12 @@ function getCollection() {
     }
 }
 
-function isCollected(image, collection = getCollection()) {
+export function isCollected(image, collection = getCollection()) {
     return collection.has(getCollectionId(image));
 }
 
 // Adds the logo to the collection. Returns true if it was not collected before.
-function addToCollection(image) {
+export function addToCollection(image) {
     const collection = getCollection();
     const id = getCollectionId(image);
     if (collection.has(id)) {
@@ -108,7 +110,7 @@ function saveCollection(collection) {
 }
 
 // Deletes records (for all game variants) and collected logos for one category
-function resetCategoryProgress(type) {
+export function resetCategoryProgress(type) {
     const allScores = getAllStoredScores();
     [GAME_VARIANT_GUESS_NAME, GAME_VARIANT_GUESS_LOGO].forEach((variant) => {
         delete allScores[getScoresKey(type, variant)];
@@ -124,7 +126,7 @@ function resetCategoryProgress(type) {
     saveCollection(collection);
 }
 
-function getCollectionProgress(type) {
+export function getCollectionProgress(type) {
     const collection = getCollection();
     const imagesOfType = filterByType(images, type);
     return {
@@ -133,7 +135,7 @@ function getCollectionProgress(type) {
     };
 }
 
-function getCollectionProgressText(type) {
+export function getCollectionProgressText(type) {
     const { collected, total } = getCollectionProgress(type);
     return collected === total ? `★ Alle ${total} samlet!` : `★ ${collected} av ${total} samlet`;
 }

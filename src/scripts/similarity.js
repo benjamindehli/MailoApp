@@ -1,3 +1,5 @@
+import { getImageUrl } from "./dataHelpers.js";
+
 // Finds logos that look alike, by comparing their colours and outline shape.
 // Each logo is drawn onto a tiny canvas once, and the result is kept in memory.
 
@@ -73,7 +75,7 @@ function getImageFeatures(image) {
     return imageFeaturesCache.get(getImageUrl(image)) || null;
 }
 
-async function loadImageFeatures(images) {
+export async function loadImageFeatures(images) {
     for (const image of images) {
         const url = getImageUrl(image);
         if (imageFeaturesCache.has(url)) {
@@ -105,7 +107,7 @@ function getSimilarity(featuresA, featuresB) {
 
 // Returns the candidates that look most like the target, most similar first.
 // Candidates whose features are not loaded yet are left out.
-function getMostSimilarImages(targetImage, candidates) {
+export function getMostSimilarImages(targetImage, candidates) {
     const targetFeatures = getImageFeatures(targetImage);
     if (!targetFeatures) {
         return [];

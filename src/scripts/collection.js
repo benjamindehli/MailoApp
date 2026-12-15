@@ -1,3 +1,7 @@
+import { images, imageTypes, filterByType, sortByTitle, getImageUrl } from "./dataHelpers.js";
+import { showImageTypesMenuScreen, updateImageTypesMenuRecords } from "./domHelpers.js";
+import { getCollection, isCollected, resetCategoryProgress, getCollectionProgressText } from "./scoreStorage.js";
+
 // The "Samling" screen: an album per category. Collected logos are shown with their name,
 // the rest as dark silhouettes.
 
@@ -11,7 +15,7 @@ function getResetDialogElement() {
     return document.getElementById("reset-dialog");
 }
 
-function showCollectionScreen(type) {
+export function showCollectionScreen(type) {
     collectionScreenType = type;
     const imageType = imageTypes.find((imageTypeItem) => imageTypeItem.type === type);
     document.getElementById("collection-title").textContent = imageType.title;
@@ -57,7 +61,7 @@ function closeResetDialog() {
     document.getElementById("collection-reset-button").focus();
 }
 
-function initCollectionScreen(appState) {
+export function initCollectionScreen(appState) {
     document.getElementById("collection-show-image-types-menu-screen").addEventListener("click", () => {
         getResetDialogElement().classList.add("hidden");
         getCollectionScreenElement().classList.add("hidden");

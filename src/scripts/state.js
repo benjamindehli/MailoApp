@@ -1,4 +1,6 @@
-class AppState {
+import { GAME_VARIANT_GUESS_NAME } from "./scoreStorage.js";
+
+export class AppState {
     constructor(props) {
         this.selectedType = props?.selectedType || null;
         this.images = props?.images || [];

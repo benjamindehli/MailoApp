@@ -1,15 +1,17 @@
+import { getStoredSetting, saveStoredSetting } from "./scoreStorage.js";
+
 // Sounds (generated with the Web Audio API, no sound files needed) and confetti.
 // Both can be turned off from the category menu.
 
 const SOUND_STORAGE_KEY = "mailoapp-sound";
 const CONFETTI_STORAGE_KEY = "mailoapp-confetti";
 
-const effectSettings = {
+export const effectSettings = {
     sound: true,
     confetti: true
 };
 
-function initEffectSettings() {
+export function initEffectSettings() {
     effectSettings.sound = getStoredSetting(SOUND_STORAGE_KEY, ["on", "off"]) === "on";
     // Default to no confetti if the device asks for reduced motion
     const prefersReducedMotion = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
@@ -17,7 +19,7 @@ function initEffectSettings() {
     effectSettings.confetti = getStoredSetting(CONFETTI_STORAGE_KEY, confettiValues) === "on";
 }
 
-function setEffectEnabled(effect, enabled) {
+export function setEffectEnabled(effect, enabled) {
     effectSettings[effect] = enabled;
     saveStoredSetting(effect === "sound" ? SOUND_STORAGE_KEY : CONFETTI_STORAGE_KEY, enabled ? "on" : "off");
 }
@@ -76,7 +78,7 @@ function playNotes(notes, { type = "triangle", volume = 0.12 } = {}) {
     });
 }
 
-function playCorrectSound() {
+export function playCorrectSound() {
     playNotes([
         [NOTE.C5, 0, 0.15],
         [NOTE.E5, 0.08, 0.15],
@@ -84,7 +86,7 @@ function playCorrectSound() {
     ]);
 }
 
-function playNewInCollectionSound() {
+export function playNewInCollectionSound() {
     playNotes(
         [
             [NOTE.C6, 0.32, 0.15],
@@ -94,7 +96,7 @@ function playNewInCollectionSound() {
     );
 }
 
-function playWrongSound() {
+export function playWrongSound() {
     playNotes(
         [
             [NOTE.E4, 0, 0.2],
@@ -210,7 +212,7 @@ function animateConfetti() {
     }
 }
 
-function clearConfetti() {
+export function clearConfetti() {
     confettiParticles = [];
     if (confettiAnimationId) {
         cancelAnimationFrame(confettiAnimationId);
@@ -221,7 +223,7 @@ function clearConfetti() {
     }
 }
 
-function confettiFromElement(element, count = 25) {
+export function confettiFromElement(element, count = 25) {
     const rect = element.getBoundingClientRect();
     launchConfetti(rect.left + rect.width / 2, rect.top + rect.height / 2, count, { power: 8 });
 }
@@ -234,7 +236,7 @@ function confettiCelebration() {
     setTimeout(() => launchConfetti(width / 2, height * 0.4, 60, { power: 12, spread: Math.PI * 1.5 }), 250);
 }
 
-function celebrate() {
+export function celebrate() {
     playFanfareSound();
     confettiCelebration();
 }

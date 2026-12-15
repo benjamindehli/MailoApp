@@ -1,3 +1,22 @@
+import { images, filterByType, getImageUrl, shuffle } from "./dataHelpers.js";
+import { showImageTypesMenuScreen, updateImageTypesMenuRecords } from "./domHelpers.js";
+import {
+    playCorrectSound,
+    playNewInCollectionSound,
+    playWrongSound,
+    clearConfetti,
+    confettiFromElement,
+    celebrate
+} from "./effects.js";
+import {
+    GAME_VARIANT_GUESS_LOGO,
+    getStoredScores,
+    saveStoredScores,
+    addToCollection,
+    getCollectionProgress
+} from "./scoreStorage.js";
+import { loadImageFeatures, getMostSimilarImages } from "./similarity.js";
+
 const GAME_LIVES = 3;
 const GAME_ANSWER_COUNT = 4;
 const GAME_DELAY_AFTER_CORRECT_MS = 900;
@@ -247,7 +266,7 @@ function showGameOver(state) {
     getGameOverElement().classList.remove("hidden");
 }
 
-function startGame(type, variant) {
+export function startGame(type, variant) {
     stopGame();
     gameState = new GameState(type, variant);
     getGameOverElement().classList.add("hidden");
@@ -273,7 +292,7 @@ function exitGameToMenu(appState) {
     showImageTypesMenuScreen();
 }
 
-function initGame(appState) {
+export function initGame(appState) {
     document.getElementById("game-show-image-types-menu-screen").addEventListener("click", () => exitGameToMenu(appState));
     document.getElementById("game-over-menu-button").addEventListener("click", () => exitGameToMenu(appState));
     document.getElementById("game-over-play-again-button").addEventListener("click", () => {
