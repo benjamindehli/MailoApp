@@ -4,7 +4,7 @@
         <meta charset="utf-8" />
         <meta http-equiv="X-UA-Compatible" content="IE=edge" />
         <title>Mailo App</title>
-        <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1.0, user-scalable=no" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
         <meta name="theme-color" content="#000000" />
         <link rel="stylesheet" type="text/css" media="screen" href="src/styles/fonts.css" />
         <link rel="stylesheet" type="text/css" media="screen" href="src/styles/main.css" />
@@ -42,37 +42,35 @@
         </main>
         <main id="image-screen" class="hidden">
             <nav id="main-navigation-bar" class="main-navigation-bar">
-                <button id="show-image-types-menu-screen">
+                <button id="show-image-types-menu-screen" aria-label="Kategori">
                     <img src="src/assets/icons/list.svg" alt="" />
                     <span class="label-text">Kategori</span>
                 </button>
-                <label id="toggle-image-order-switch" for="toggle-image-order" class="toggle-icon">
+                <!-- The label says what pressing the button does, so it changes with the setting -->
+                <button id="toggle-image-order" class="toggle-icon">
                     <img src="src/assets/icons/shuffle.svg" alt="" class="icon-checked" />
                     <img src="src/assets/icons/sort_by_alpha.svg" alt="" class="icon-unchecked" />
                     <span class="label-text label-checked">Tilfeldig</span>
                     <span class="label-text label-unchecked">Alfabetisk</span>
-                    <input type="checkbox" id="toggle-image-order" />
-                </label>
-                <label id="toggle-image-title-switch" for="toggle-image-title" class="toggle-icon">
+                </button>
+                <button id="toggle-image-title" class="toggle-icon">
                     <img src="src/assets/icons/visibility_off.svg" alt="" class="icon-checked" />
                     <img src="src/assets/icons/visibility_on.svg" alt="" class="icon-unchecked" />
                     <span class="label-text label-checked">Skjul navn</span>
                     <span class="label-text label-unchecked">Vis navn</span>
-                    <input type="checkbox" id="toggle-image-title" />
-                </label>
-                <label id="toggle-multiple-images-switch" for="toggle-multiple-images" class="toggle-icon">
+                </button>
+                <button id="toggle-multiple-images" class="toggle-icon">
                     <img src="src/assets/icons/image.svg" alt="" class="icon-checked" />
                     <img src="src/assets/icons/gallery.svg" alt="" class="icon-unchecked" />
                     <span class="label-text label-checked">Vis ett</span>
                     <span class="label-text label-unchecked">Vis alle</span>
-                    <input type="checkbox" id="toggle-multiple-images" />
-                </label>
+                </button>
             </nav>
             <div id="image-preview-container" class="image-preview-container">
                 <img id="image-preview" class="image-preview" />
             </div>
             <nav id="image-navigation-bar" class="image-navigation-bar">
-                <button id="previous-image-button">
+                <button id="previous-image-button" aria-label="Forrige">
                     <img src="src/assets/icons/arrow_left.svg" alt="" />
                     <span class="label-text">Forrige</span>
                 </button>
@@ -82,7 +80,7 @@
                         <span id="current-image-number"></span>/<span id="total-image-number"></span>
                     </div>
                 </div>
-                <button id="next-image-button">
+                <button id="next-image-button" aria-label="Neste">
                     <img src="src/assets/icons/arrow_right.svg" alt="" />
                     <span class="label-text">Neste</span>
                 </button>
@@ -109,24 +107,17 @@
             <div id="collection-grid-container" class="collection-grid-container">
                 <div id="collection-grid" class="collection-grid"></div>
             </div>
-            <div
-                id="reset-dialog"
-                class="dialog hidden"
-                role="dialog"
-                aria-modal="true"
-                aria-labelledby="reset-dialog-title"
-            >
-                <div class="dialog-card">
-                    <h2 id="reset-dialog-title" class="dialog-title"></h2>
-                    <p class="dialog-text">
-                        Rekorder og samlede logoer for denne kategorien blir slettet. Dette kan ikke angres.
-                    </p>
-                    <div class="dialog-buttons">
-                        <button id="reset-dialog-cancel-button" class="dialog-button primary">Avbryt</button>
-                        <button id="reset-dialog-confirm-button" class="dialog-button danger">Nullstill</button>
-                    </div>
+            <dialog id="reset-dialog" class="dialog" aria-labelledby="reset-dialog-title">
+                <h2 id="reset-dialog-title" class="dialog-title"></h2>
+                <p class="dialog-text">
+                    Rekorder og samlede logoer for denne kategorien blir slettet. Dette kan ikke angres.
+                </p>
+                <div class="dialog-buttons">
+                    <!-- autofocus: the safe choice is focused when the dialog opens -->
+                    <button id="reset-dialog-cancel-button" class="dialog-button primary" autofocus>Avbryt</button>
+                    <button id="reset-dialog-confirm-button" class="dialog-button danger">Nullstill</button>
                 </div>
-            </div>
+            </dialog>
         </main>
         <main id="game-screen" class="game-screen hidden">
             <nav class="main-navigation-bar">
@@ -152,26 +143,24 @@
                 <img id="game-image" class="game-image" />
             </div>
             <div id="game-answers" class="game-answers"></div>
-            <div id="game-over" class="dialog game-over hidden">
-                <div class="dialog-card">
-                    <h2 class="dialog-title">Ferdig!</h2>
-                    <div id="game-over-new-record" class="game-over-new-record hidden">🎉 Ny rekord! 🎉</div>
-                    <dl class="game-over-results">
-                        <dt>Poeng</dt>
-                        <dd id="game-over-score"></dd>
-                        <dt>Flest på rad</dt>
-                        <dd id="game-over-streak"></dd>
-                        <dt>Rekord poeng</dt>
-                        <dd id="game-over-high-score"></dd>
-                        <dt>Rekord på rad</dt>
-                        <dd id="game-over-longest-streak"></dd>
-                    </dl>
-                    <div class="dialog-buttons">
-                        <button id="game-over-play-again-button" class="dialog-button primary">Spill igjen</button>
-                        <button id="game-over-menu-button" class="dialog-button">Velg kategori</button>
-                    </div>
+            <dialog id="game-over" class="dialog game-over" aria-labelledby="game-over-title">
+                <h2 id="game-over-title" class="dialog-title">Ferdig!</h2>
+                <div id="game-over-new-record" class="game-over-new-record hidden">🎉 Ny rekord! 🎉</div>
+                <dl class="game-over-results">
+                    <dt>Poeng</dt>
+                    <dd id="game-over-score"></dd>
+                    <dt>Flest på rad</dt>
+                    <dd id="game-over-streak"></dd>
+                    <dt>Rekord poeng</dt>
+                    <dd id="game-over-high-score"></dd>
+                    <dt>Rekord på rad</dt>
+                    <dd id="game-over-longest-streak"></dd>
+                </dl>
+                <div class="dialog-buttons">
+                    <button id="game-over-play-again-button" class="dialog-button primary" autofocus>Spill igjen</button>
+                    <button id="game-over-menu-button" class="dialog-button">Velg kategori</button>
                 </div>
-            </div>
+            </dialog>
         </main>
     </body>
 </html>

@@ -2,7 +2,7 @@
 
 import { images, filterByType, sortByTitle, shuffle, getImageUrl } from "../dataHelpers.js";
 import { goBackToMenu } from "../router.js";
-import { byId, setHidden, setToggleSwitch, setImageSource } from "./dom.js";
+import { byId, setHidden, setToggleButton, setImageSource } from "./dom.js";
 
 function orderImages(imagesToOrder, sortAlphabetically) {
     return sortAlphabetically ? sortByTitle(imagesToOrder) : shuffle(imagesToOrder);
@@ -36,21 +36,21 @@ export function initTraining(store) {
     byId("image-preview").addEventListener("click", () => {
         showImageAt(store, store.state.training.index + 1);
     });
-    byId("toggle-image-order").addEventListener("change", (event) => {
+    byId("toggle-image-order").addEventListener("click", () => {
         store.update(({ training }) => {
-            training.sortAlphabetically = event.target.checked;
+            training.sortAlphabetically = !training.sortAlphabetically;
             training.images = orderImages(training.images, training.sortAlphabetically);
             training.index = 0;
         });
     });
-    byId("toggle-image-title").addEventListener("change", (event) => {
+    byId("toggle-image-title").addEventListener("click", () => {
         store.update(({ training }) => {
-            training.showTitle = event.target.checked;
+            training.showTitle = !training.showTitle;
         });
     });
-    byId("toggle-multiple-images").addEventListener("change", (event) => {
+    byId("toggle-multiple-images").addEventListener("click", () => {
         store.update(({ training }) => {
-            training.showAll = event.target.checked;
+            training.showAll = !training.showAll;
         });
     });
     byId("image-list-preview").addEventListener("click", (event) => {
@@ -93,14 +93,16 @@ export function renderTraining(state) {
     const image = trainingImages[index];
 
     setImageSource(byId("image-preview"), getImageUrl(image));
+    // Without alt text, screen readers would read the file name, which gives away the name
+    byId("image-preview").setAttribute("alt", showTitle ? image.title : "Logo");
     byId("image-title").textContent = image.title;
     setHidden(byId("image-title"), !showTitle);
     byId("current-image-number").textContent = index + 1;
     byId("total-image-number").textContent = trainingImages.length;
 
-    setToggleSwitch(byId("toggle-image-order-switch"), sortAlphabetically);
-    setToggleSwitch(byId("toggle-image-title-switch"), showTitle);
-    setToggleSwitch(byId("toggle-multiple-images-switch"), showAll);
+    setToggleButton(byId("toggle-image-order"), sortAlphabetically);
+    setToggleButton(byId("toggle-image-title"), showTitle);
+    setToggleButton(byId("toggle-multiple-images"), showAll);
 
     setHidden(byId("image-preview-container"), showAll);
     setHidden(byId("image-navigation-bar"), showAll);

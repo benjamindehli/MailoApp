@@ -19,7 +19,7 @@ import {
     addToCollection,
     getCollectionProgress
 } from "../storage.js";
-import { byId, setHidden, setImageSource } from "./dom.js";
+import { byId, setHidden, setImageSource, setDialogOpen } from "./dom.js";
 
 const GAME_DELAY_AFTER_CORRECT_MS = 900;
 const GAME_DELAY_AFTER_WRONG_MS = 2200;
@@ -123,6 +123,12 @@ function endGame(store, game) {
 export function initGame(store) {
     byId("game-show-image-types-menu-screen").addEventListener("click", goBackToMenu);
     byId("game-over-menu-button").addEventListener("click", goBackToMenu);
+    // Closing the game over dialog with the Escape key does the same as "Velg kategori"
+    byId("game-over").addEventListener("close", () => {
+        if (store.state.screen === "game" && store.state.game?.isOver) {
+            goBackToMenu();
+        }
+    });
     byId("game-over-play-again-button").addEventListener("click", () => {
         const { type, variant } = store.state.game;
         startGame(store, type, variant);
@@ -186,10 +192,6 @@ function renderAnswer(game) {
 }
 
 function renderGameOver(game) {
-    setHidden(byId("game-over"), !game.isOver);
-    if (!game.isOver) {
-        return;
-    }
     const records = getStoredScores(game.type, game.variant);
     byId("game-over-score").textContent = game.score;
     byId("game-over-streak").textContent = game.bestStreak;
@@ -204,6 +206,8 @@ let renderedQuestion = null;
 export function renderGame(state) {
     const isVisible = state.screen === "game" && Boolean(state.game);
     setHidden(byId("game-screen"), !isVisible);
+    // Closed together with the screen, since an open modal dialog would block the rest of the app
+    setDialogOpen(byId("game-over"), isVisible && state.game.isOver);
     if (!isVisible) {
         return;
     }
@@ -225,5 +229,7 @@ export function renderGame(state) {
         renderedQuestion = game.question;
     }
     renderAnswer(game);
-    renderGameOver(game);
+    if (game.isOver) {
+        renderGameOver(game);
+    }
 }

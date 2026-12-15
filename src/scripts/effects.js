@@ -123,9 +123,24 @@ function getConfettiCanvas() {
         confettiCanvas = document.createElement("canvas");
         confettiCanvas.classList.add("confetti-canvas");
         confettiCanvas.setAttribute("aria-hidden", "true");
+        confettiCanvas.setAttribute("popover", "manual");
         document.body.appendChild(confettiCanvas);
     }
     return confettiCanvas;
+}
+
+// The canvas is a popover, which puts it in the browser's top layer, where it can be shown above an open
+// dialog. Showing it again moves it above anything opened since, like the "Ferdig!" dialog.
+function bringConfettiCanvasToFront() {
+    const canvas = getConfettiCanvas();
+    if (!canvas.showPopover) {
+        // Older browsers without popovers: the canvas is shown with the z-index in the CSS
+        return;
+    }
+    if (canvas.matches(":popover-open")) {
+        canvas.hidePopover();
+    }
+    canvas.showPopover();
 }
 
 function resizeConfettiCanvas(canvas) {
@@ -160,6 +175,7 @@ function launchConfetti(x, y, count, { power = 10, spread = Math.PI / 2, directi
             life: 1
         });
     }
+    bringConfettiCanvasToFront();
     if (!confettiAnimationId) {
         confettiAnimationId = requestAnimationFrame(animateConfetti);
     }

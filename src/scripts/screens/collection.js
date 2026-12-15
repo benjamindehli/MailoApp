@@ -10,7 +10,7 @@ import {
     getCollectionProgress,
     getCollectionProgressText
 } from "../storage.js";
-import { byId, setHidden } from "./dom.js";
+import { byId, setHidden, setDialogOpen } from "./dom.js";
 
 export function openCollection(store, type) {
     store.update((state) => {
@@ -25,8 +25,6 @@ function setResetDialogOpen(store, isOpen) {
     store.update(({ collection }) => {
         collection.isResetDialogOpen = isOpen;
     });
-    // Focus the safe choice when opening, and go back to the reset button when closing
-    byId(isOpen ? "reset-dialog-cancel-button" : "collection-reset-button").focus();
 }
 
 export function initCollection(store) {
@@ -37,8 +35,9 @@ export function initCollection(store) {
         store.update(({ collection }) => resetCategoryProgress(collection.type));
         setResetDialogOpen(store, false);
     });
-    byId("reset-dialog").addEventListener("keydown", (event) => {
-        if (event.key === "Escape") {
+    // Also when the browser closes the dialog itself, e.g. with the Escape key
+    byId("reset-dialog").addEventListener("close", () => {
+        if (store.state.collection.isResetDialogOpen) {
             setResetDialogOpen(store, false);
         }
     });
@@ -70,16 +69,17 @@ let renderedGridKey = null;
 export function renderCollection(state) {
     const isVisible = state.screen === "collection";
     setHidden(byId("collection-screen"), !isVisible);
+    // Closed together with the screen, since an open modal dialog would block the rest of the app
+    setDialogOpen(byId("reset-dialog"), isVisible && state.collection.isResetDialogOpen);
     if (!isVisible) {
         return;
     }
-    const { type, isResetDialogOpen } = state.collection;
+    const { type } = state.collection;
     const imageType = getImageType(type);
 
     byId("collection-title").textContent = imageType.title;
     byId("collection-screen-progress").textContent = getCollectionProgressText(type);
     byId("reset-dialog-title").textContent = `Nullstille ${imageType.title}?`;
-    setHidden(byId("reset-dialog"), !isResetDialogOpen);
 
     const gridKey = `${type}:${getCollectionProgress(type).collected}`;
     if (renderedGridKey !== gridKey) {
