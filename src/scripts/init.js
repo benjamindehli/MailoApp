@@ -7,7 +7,8 @@ if ("serviceWorker" in navigator) {
     });
 }
 
-document.addEventListener("DOMContentLoaded", function () {
+document.addEventListener("DOMContentLoaded", async function () {
+    await loadData();
     const appState = new AppState({ mode: getStoredMode(), gameVariant: getStoredGameVariant() });
     populateImageTypesMenu(imageTypes, appState);
     initEffectSettings();

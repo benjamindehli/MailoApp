@@ -1,10 +1,9 @@
-const cacheName = "Mailo App v10";
+const cacheName = "Mailo App v11";
 
-// Load the logo data, so the list of logos to cache is built from images.js and imageTypes.js.
-// Adding a logo to images.js is enough to have it cached for offline use.
-importScripts("src/data/imageTypes.js", "src/data/images.js", "src/scripts/dataHelpers.js");
+// The list of logos to cache is built from images.json and imageTypes.json when installing.
+// Adding a logo to images.json is enough to have it cached for offline use.
+importScripts("src/scripts/dataHelpers.js");
 
-const imagesAsset = images.map(getImageUrl).concat(imageTypes.map(getImageTypeUrl));
 const scriptsAsset = [
     "src/scripts/dataHelpers.js",
     "src/scripts/domHelpers.js",
@@ -36,14 +35,18 @@ const iconsAsset = [
     "src/assets/icons/visibility_off.svg",
     "src/assets/icons/visibility_on.svg"
 ];
-const dataAsset = ["src/data/imageTypes.js", "src/data/images.js"];
-const cacheAsset = ["index.html"].concat(imagesAsset, scriptsAsset, stylesAsset, fontsAsset, iconsAsset, dataAsset);
+const dataAsset = ["src/data/imageTypes.json", "src/data/images.json"];
+
+async function getCacheAsset() {
+    await loadData();
+    const imagesAsset = images.map(getImageUrl).concat(imageTypes.map(getImageTypeUrl));
+    return ["index.html"].concat(imagesAsset, scriptsAsset, stylesAsset, fontsAsset, iconsAsset, dataAsset);
+}
 
 self.addEventListener("install", (event) => {
     event.waitUntil(
-        caches
-            .open(cacheName)
-            .then((cache) => cache.addAll(cacheAsset))
+        Promise.all([caches.open(cacheName), getCacheAsset()])
+            .then(([cache, cacheAsset]) => cache.addAll(cacheAsset))
             .then(() => self.skipWaiting())
     );
 });

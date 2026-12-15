@@ -1,3 +1,22 @@
+// The logo data is kept as JSON in src/data and loaded once at startup (also by the service worker)
+let images = [];
+let imageTypes = [];
+
+async function fetchJson(url) {
+    const response = await fetch(url);
+    if (!response.ok) {
+        throw new Error(`Could not load ${url}: ${response.status}`);
+    }
+    return response.json();
+}
+
+async function loadData() {
+    [images, imageTypes] = await Promise.all([
+        fetchJson("src/data/images.json"),
+        fetchJson("src/data/imageTypes.json")
+    ]);
+}
+
 function filterByPropertyValue(array, property, value) {
     return array.filter((arrayItem) => {
         return arrayItem[property] === value;
@@ -27,7 +46,7 @@ function getImageTypePath() {
 }
 
 function getImageFileName(image) {
-    return `${image.type}_${image.key}.${image.fileExtension}`;
+    return `${image.type}_${image.key}.${image.fileExtension || "svg"}`;
 }
 
 function getImageTypeFileName(imageType) {
