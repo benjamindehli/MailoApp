@@ -1,0 +1,26 @@
+# Runs the tests (npm test) on every push and pull request. The same tests run before each commit
+# with the hook in .githooks, so this catches commits made with --no-verify or without the hook.
+name: Test
+
+on:
+    push:
+    pull_request:
+
+# The tests only read the code
+permissions:
+    contents: read
+
+jobs:
+    test:
+        runs-on: ubuntu-latest
+        timeout-minutes: 5
+        steps:
+            # Pinned to the commit of a release, so a moved tag can not change what runs
+            - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+              with:
+                  persist-credentials: false
+            - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+              with:
+                  node-version: 24
+            # No dependencies to install, the tests only use Node itself
+            - run: npm test
