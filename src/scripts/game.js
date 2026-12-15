@@ -14,7 +14,7 @@ import {
     saveStoredScores,
     addToCollection,
     getCollectionProgress
-} from "./scoreStorage.js";
+} from "./storage.js";
 import { loadImageFeatures, getMostSimilarImages } from "./similarity.js";
 
 const GAME_LIVES = 3;

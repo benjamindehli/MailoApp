@@ -1,4 +1,4 @@
-import { GAME_VARIANT_GUESS_NAME } from "./scoreStorage.js";
+import { GAME_VARIANT_GUESS_NAME } from "./storage.js";
 
 export class AppState {
     constructor(props) {

@@ -1,6 +1,6 @@
 import { images, imageTypes, filterByType, sortByTitle, getImageUrl } from "./dataHelpers.js";
 import { showImageTypesMenuScreen, updateImageTypesMenuRecords } from "./domHelpers.js";
-import { getCollection, isCollected, resetCategoryProgress, getCollectionProgressText } from "./scoreStorage.js";
+import { getCollection, isCollected, resetCategoryProgress, getCollectionProgressText } from "./storage.js";
 
 // The "Samling" screen: an album per category. Collected logos are shown with their name,
 // the rest as dark silhouettes.

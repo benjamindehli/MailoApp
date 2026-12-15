@@ -14,7 +14,7 @@ import {
 } from "./domHelpers.js";
 import { initEffectSettings } from "./effects.js";
 import { initGame } from "./game.js";
-import { getStoredMode, getStoredGameVariant } from "./scoreStorage.js";
+import { getStoredSettings } from "./storage.js";
 import { AppState } from "./state.js";
 
 if ("serviceWorker" in navigator) {
@@ -29,7 +29,8 @@ if ("serviceWorker" in navigator) {
 
 // Module scripts run after the page has been parsed, so the elements are ready
 await loadData();
-const appState = new AppState({ mode: getStoredMode(), gameVariant: getStoredGameVariant() });
+const { mode, gameVariant } = getStoredSettings();
+const appState = new AppState({ mode, gameVariant });
 populateImageTypesMenu(imageTypes, appState);
 initEffectSettings();
 initModeSwitch(appState);

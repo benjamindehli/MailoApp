@@ -1,10 +1,7 @@
-import { getStoredSetting, saveStoredSetting } from "./scoreStorage.js";
+import { getStoredSettings, saveStoredSettings } from "./storage.js";
 
 // Sounds (generated with the Web Audio API, no sound files needed) and confetti.
 // Both can be turned off from the category menu.
-
-const SOUND_STORAGE_KEY = "mailoapp-sound";
-const CONFETTI_STORAGE_KEY = "mailoapp-confetti";
 
 export const effectSettings = {
     sound: true,
@@ -12,16 +9,16 @@ export const effectSettings = {
 };
 
 export function initEffectSettings() {
-    effectSettings.sound = getStoredSetting(SOUND_STORAGE_KEY, ["on", "off"]) === "on";
+    const settings = getStoredSettings();
+    effectSettings.sound = settings.sound;
     // Default to no confetti if the device asks for reduced motion
     const prefersReducedMotion = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
-    const confettiValues = prefersReducedMotion ? ["off", "on"] : ["on", "off"];
-    effectSettings.confetti = getStoredSetting(CONFETTI_STORAGE_KEY, confettiValues) === "on";
+    effectSettings.confetti = settings.confetti ?? !prefersReducedMotion;
 }
 
 export function setEffectEnabled(effect, enabled) {
     effectSettings[effect] = enabled;
-    saveStoredSetting(effect === "sound" ? SOUND_STORAGE_KEY : CONFETTI_STORAGE_KEY, enabled ? "on" : "off");
+    saveStoredSettings({ [effect]: enabled });
 }
 
 /* Sound */

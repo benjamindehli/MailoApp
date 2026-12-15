@@ -2,7 +2,7 @@ import { showCollectionScreen } from "./collection.js";
 import { images, filterByType, sortByTitle, getImageUrl, getImageTypeUrl, shuffle } from "./dataHelpers.js";
 import { effectSettings, setEffectEnabled, playCorrectSound, confettiFromElement } from "./effects.js";
 import { startGame } from "./game.js";
-import { getStoredScores, saveStoredMode, saveStoredGameVariant, getCollectionProgressText } from "./scoreStorage.js";
+import { getStoredScores, saveStoredSettings, getCollectionProgressText } from "./storage.js";
 
 function getImageTypesMenuScreenElement() {
     return document.getElementById("image-types-menu-screen");
@@ -232,14 +232,14 @@ export function initModeSwitch(appState) {
     document.querySelectorAll(".mode-button").forEach((buttonElement) => {
         buttonElement.addEventListener("click", () => {
             appState.setMode(buttonElement.dataset.mode);
-            saveStoredMode(buttonElement.dataset.mode);
+            saveStoredSettings({ mode: buttonElement.dataset.mode });
             updateModeSwitch(appState);
         });
     });
     document.querySelectorAll(".variant-button").forEach((buttonElement) => {
         buttonElement.addEventListener("click", () => {
             appState.setGameVariant(buttonElement.dataset.variant);
-            saveStoredGameVariant(buttonElement.dataset.variant);
+            saveStoredSettings({ gameVariant: buttonElement.dataset.variant });
             updateModeSwitch(appState);
         });
     });
