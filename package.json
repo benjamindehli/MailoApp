@@ -1,0 +1,9 @@
+{
+    "name": "mailoapp",
+    "private": true,
+    "type": "module",
+    "scripts": {
+        "test": "node --test",
+        "precache": "node tools/generate-precache.mjs"
+    }
+}
