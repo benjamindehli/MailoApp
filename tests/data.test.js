@@ -9,8 +9,11 @@ import {
     shuffle,
     getImageUrl,
     getImageTypeUrl,
-    filterByType
+    filterByType,
+    similarImages
 } from "../src/scripts/dataHelpers.js";
+import { getMostSimilarImages } from "../src/scripts/similarity.js";
+import { GAME_SIMILAR_POOL_SIZE } from "../src/scripts/gameLogic.js";
 
 describe("helpers", () => {
     test("sortByTitle sorts in Norwegian order and leaves the original array as it was", () => {
@@ -93,5 +96,49 @@ describe("logo data", () => {
         for (const { type } of imageTypes) {
             assert.ok(filterByType(images, type).length >= 4, type);
         }
+    });
+});
+
+describe("look-alike data (made by tools/similar-images.html)", () => {
+    before(async () => {
+        await loadTestData();
+    });
+
+    const rerun = "Open tools/similar-images.html to make a new src/data/similarImages.json";
+
+    test("has look-alikes for every logo, and no logos that are gone", () => {
+        for (const { type } of imageTypes) {
+            const keys = filterByType(images, type).map((image) => image.key);
+            assert.deepEqual(Object.keys(similarImages[type] ?? {}).sort(), [...keys].sort(), `${type}. ${rerun}`);
+        }
+        assert.deepEqual(Object.keys(similarImages).sort(), imageTypes.map(({ type }) => type).sort(), rerun);
+    });
+
+    test("look-alikes are other logos in the same category", () => {
+        for (const { type } of imageTypes) {
+            const keys = new Set(filterByType(images, type).map((image) => image.key));
+            for (const [key, similarKeys] of Object.entries(similarImages[type])) {
+                assert.equal(similarKeys.length, Math.min(GAME_SIMILAR_POOL_SIZE, keys.size - 1), `${type}/${key}`);
+                assert.equal(new Set(similarKeys).size, similarKeys.length, `${type}/${key} has duplicates`);
+                for (const similarKey of similarKeys) {
+                    assert.ok(keys.has(similarKey) && similarKey !== key, `${type}/${key}: ${similarKey}. ${rerun}`);
+                }
+            }
+        }
+    });
+
+    test("getMostSimilarImages gives the look-alikes in order, among the given candidates", () => {
+        const target = images.find((image) => image.type === "fylke");
+        const similarKeys = similarImages.fylke[target.key];
+        const candidates = filterByType(images, "fylke").filter((image) => image !== target);
+        assert.deepEqual(
+            getMostSimilarImages(target, candidates).map((image) => image.key),
+            similarKeys
+        );
+        const withoutFirst = candidates.filter((image) => image.key !== similarKeys[0]);
+        assert.deepEqual(
+            getMostSimilarImages(target, withoutFirst).map((image) => image.key),
+            similarKeys.slice(1)
+        );
     });
 });

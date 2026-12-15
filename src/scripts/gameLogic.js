@@ -8,8 +8,9 @@ export const GAME_LIVES = 3;
 export const GAME_ANSWER_COUNT = 4;
 // For every this many points, one more wrong answer is a look-alike logo instead of a random one
 const GAME_POINTS_PER_DIFFICULTY_STEP = 5;
-// Look-alikes are picked randomly among this many of the most similar logos, for variation
-const GAME_SIMILAR_POOL_SIZE = 6;
+// Look-alikes are picked randomly among this many of the most similar logos, for variation.
+// This is also how many look-alikes are stored per logo in similarImages.json.
+export const GAME_SIMILAR_POOL_SIZE = 6;
 
 // imagesOfType: the logos to play with. recordsAtStart: the stored records, to tell if a record is beaten.
 export function createGame(type, variant, imagesOfType, recordsAtStart) {
@@ -70,10 +71,7 @@ export function getAnswerOptions(game, correctImage, getSimilarImages = getMostS
     const similarImageCount = getSimilarImageCount(game.score);
     if (similarImageCount > 0) {
         const otherImages = game.images.filter((image) => image.title !== correctImage.title);
-        const similarPool = getSimilarImages(correctImage, otherImages).slice(
-            0,
-            Math.max(GAME_SIMILAR_POOL_SIZE, similarImageCount * 2)
-        );
+        const similarPool = getSimilarImages(correctImage, otherImages).slice(0, GAME_SIMILAR_POOL_SIZE);
         addWrongImages(shuffle(similarPool), similarImageCount);
     }
     addWrongImages(shuffle(game.images), GAME_ANSWER_COUNT - 1);

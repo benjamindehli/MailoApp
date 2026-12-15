@@ -1,6 +1,8 @@
-// The logo data is kept as JSON in src/data and loaded once at startup (also by the service worker)
+// The logo data is kept as JSON in src/data and loaded once at startup
 export let images = [];
 export let imageTypes = [];
+// The most similar logos for each logo, made by tools/similar-images.html. See similarity.js.
+export let similarImages = {};
 
 async function fetchJson(url) {
     const response = await fetch(url);
@@ -11,9 +13,12 @@ async function fetchJson(url) {
 }
 
 export async function loadData() {
-    [images, imageTypes] = await Promise.all([
+    [images, imageTypes, similarImages] = await Promise.all([
         fetchJson("src/data/images.json"),
-        fetchJson("src/data/imageTypes.json")
+        fetchJson("src/data/imageTypes.json"),
+        // The game works without look-alikes (only random wrong answers), and the tool that makes this file
+        // needs the app to load without it
+        fetchJson("src/data/similarImages.json").catch(() => ({}))
     ]);
 }
 

@@ -11,7 +11,6 @@ import {
 } from "../effects.js";
 import { createGame, nextQuestion, answerQuestion, isGameLost, isNewRecord, GAME_LIVES } from "../gameLogic.js";
 import { goBackToMenu } from "../router.js";
-import { loadImageFeatures } from "../similarity.js";
 import {
     GAME_VARIANT_GUESS_LOGO,
     getStoredScores,
@@ -30,8 +29,6 @@ let nextQuestionTimeoutId = null;
 export function startGame(store, type, variant) {
     clearTimeout(nextQuestionTimeoutId);
     const game = createGame(type, variant, filterByType(images, type), getStoredScores(type, variant));
-    // Prepare look-alike detection in the background, in the order the logos will be shown
-    loadImageFeatures(game.deck);
     nextQuestion(game);
     store.update((state) => {
         state.game = game;

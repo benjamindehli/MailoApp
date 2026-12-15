@@ -30,7 +30,10 @@ describe("routes", () => {
 
     test("uses Norwegian words in the address", () => {
         assert.equal(getRouteHash({ screen: "training", type: "fylke" }), "#/ove/fylke");
-        assert.equal(getRouteHash({ screen: "game", type: "fylke", variant: "guess-logo" }), "#/spill/fylke/gjett-logo");
+        assert.equal(
+            getRouteHash({ screen: "game", type: "fylke", variant: "guess-logo" }),
+            "#/spill/fylke/gjett-logo"
+        );
         assert.equal(getRouteHash({ screen: "collection", type: "kommune" }), "#/samling/kommune");
     });
 

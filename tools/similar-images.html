@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="no">
+    <head>
+        <meta charset="utf-8" />
+        <title>Mailo App: finn like logoer</title>
+        <!-- Paths are relative to the root of the app, like in index.html -->
+        <base href="../" />
+        <style>
+            body {
+                font-family: Arial, sans-serif;
+                margin: 24px;
+                max-width: 800px;
+            }
+            textarea {
+                width: 100%;
+                height: 400px;
+                font-family: monospace;
+            }
+        </style>
+    </head>
+    <body>
+        <h1>Finn like logoer</h1>
+        <p>
+            Lager <code>src/data/similarImages.json</code>, som spillet bruker til å velge feil svar som ligner på
+            det riktige. Kjør på nytt etter å ha lagt til, fjernet eller byttet ut logoer. Åpne siden fra en lokal
+            server i mappen til appen, f.eks. <code>python3 -m http.server</code>, og gå til
+            <code>/tools/similar-images.html</code>.
+        </p>
+        <button id="start-button">Finn like logoer</button>
+        <p id="status" role="status"></p>
+        <a id="download-link" download="similarImages.json" hidden>Last ned similarImages.json</a>
+        <textarea id="result" readonly hidden></textarea>
+        <script type="module" src="tools/similar-images.js"></script>
+    </body>
+</html>
