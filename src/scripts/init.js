@@ -20,7 +20,8 @@ import { AppState } from "./state.js";
 if ("serviceWorker" in navigator) {
     window.addEventListener("load", () => {
         navigator.serviceWorker
-            .register("./sw.js")
+            // Check sw.js and precache-manifest.js for a new version without using the browser's HTTP cache
+            .register("./sw.js", { updateViaCache: "none" })
             .then((reg) => console.log("service Worker: registered"))
             .catch((err) => console.log(`service worker; Error:${err}`));
     });

@@ -1,60 +1,35 @@
-const cacheName = "Mailo App v12";
+// The files to store for offline use, with a hash of each file's content, are listed in precache-manifest.js.
+// Generate it with `node tools/generate-precache.mjs` after changing any file the app uses.
+// The browser checks imported scripts for changes too, so a new list is enough to install a new version of the app.
+importScripts("precache-manifest.js");
 
-// The list of logos to cache is built from images.json and imageTypes.json when installing.
-// Adding a logo to images.json is enough to have it cached for offline use.
-// The file names follow the same pattern as getImageUrl and getImageTypeUrl in dataHelpers.js.
-async function getLogoUrls() {
-    const dataUrls = ["src/data/images.json", "src/data/imageTypes.json"];
-    const [images, imageTypes] = await Promise.all(
-        dataUrls.map((url) => fetch(url).then((response) => response.json()))
-    );
-    return images
-        .map((image) => `src/data/images/${image.type}_${image.key}.${image.fileExtension || "svg"}`)
-        .concat(imageTypes.map((imageType) => `src/data/imageTypes/type_${imageType.type}.svg`));
-}
+// Other apps can be served from the same origin (e.g. on GitHub Pages), so only caches with this prefix are touched
+const cacheNamePrefix = "Mailo App ";
+const cacheName = `${cacheNamePrefix}${self.precacheManifest.version}`;
+const hashHeader = "X-Precache-Hash";
 
-const scriptsAsset = [
-    "src/scripts/dataHelpers.js",
-    "src/scripts/domHelpers.js",
-    "src/scripts/init.js",
-    "src/scripts/state.js",
-    "src/scripts/scoreStorage.js",
-    "src/scripts/game.js",
-    "src/scripts/similarity.js",
-    "src/scripts/effects.js",
-    "src/scripts/collection.js"
-];
-const stylesAsset = ["src/styles/fonts.css", "src/styles/main.css"];
-const fontsAsset = [
-    "src/assets/fonts/400-latin-ext.woff2",
-    "src/assets/fonts/400-latin.woff2",
-    "src/assets/fonts/700-latin-ext.woff2",
-    "src/assets/fonts/700-latin.woff2"
-];
-const iconsAsset = [
-    "src/assets/background.webp",
-    "src/assets/icons/arrow_left.svg",
-    "src/assets/icons/arrow_right.svg",
-    "src/assets/icons/gallery.svg",
-    "src/assets/icons/image.svg",
-    "src/assets/icons/list.svg",
-    "src/assets/icons/reset.svg",
-    "src/assets/icons/shuffle.svg",
-    "src/assets/icons/sort_by_alpha.svg",
-    "src/assets/icons/visibility_off.svg",
-    "src/assets/icons/visibility_on.svg"
-];
-const dataAsset = ["src/data/imageTypes.json", "src/data/images.json"];
-
-async function getCacheAsset() {
-    const imagesAsset = await getLogoUrls();
-    return ["index.html"].concat(imagesAsset, scriptsAsset, stylesAsset, fontsAsset, iconsAsset, dataAsset);
+// Reuse a file stored by an earlier version when its content has not changed, otherwise download it
+async function precacheFile(cache, { url, hash }) {
+    const cachedResponse = await caches.match(url);
+    if (cachedResponse?.headers.get(hashHeader) === hash) {
+        return cache.put(url, cachedResponse);
+    }
+    // Skip the browser's HTTP cache, so an old copy is never stored with the new hash
+    const response = await fetch(url, { cache: "reload" });
+    if (!response.ok) {
+        throw new Error(`Could not cache ${url}: ${response.status}`);
+    }
+    const headers = new Headers(response.headers);
+    headers.set(hashHeader, hash);
+    const body = await response.blob();
+    return cache.put(url, new Response(body, { status: response.status, statusText: response.statusText, headers }));
 }
 
 self.addEventListener("install", (event) => {
     event.waitUntil(
-        Promise.all([caches.open(cacheName), getCacheAsset()])
-            .then(([cache, cacheAsset]) => cache.addAll(cacheAsset))
+        caches
+            .open(cacheName)
+            .then((cache) => Promise.all(self.precacheManifest.files.map((file) => precacheFile(cache, file))))
             .then(() => self.skipWaiting())
     );
 });
@@ -65,13 +40,17 @@ self.addEventListener("activate", (event) => {
         caches
             .keys()
             .then((cacheNames) =>
-                Promise.all(cacheNames.filter((name) => name !== cacheName).map((name) => caches.delete(name)))
+                Promise.all(
+                    cacheNames
+                        .filter((name) => name.startsWith(cacheNamePrefix) && name !== cacheName)
+                        .map((name) => caches.delete(name))
+                )
             )
     );
 });
 
 // Logos, icons, fonts and background rarely change, so they are served from the cache without waiting for the network.
-// If one of these files is replaced with the same file name, bump cacheName to make sure it is fetched again.
+// A changed file gets a new hash in precache-manifest.js, so it is fetched again when the new version is installed.
 const cacheFirstPaths = ["/src/data/images/", "/src/data/imageTypes/", "/src/assets/"];
 
 async function cacheFirst(request) {
