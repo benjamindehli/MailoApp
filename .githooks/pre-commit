@@ -1,0 +1,21 @@
+#!/bin/sh
+# Runs the tests before each commit, so a commit can not leave precache-manifest.js or
+# src/data/similarImages.json out of date, or break the game logic.
+#
+# Turned on once per clone with: git config core.hooksPath .githooks
+# Skip it for one commit with: git commit --no-verify
+#
+# The tests check the files as they are in the folder, including changes that are not staged.
+
+if ! command -v node >/dev/null 2>&1; then
+    echo "pre-commit: node was not found, so the tests could not run." >&2
+    echo "Run the commit from a terminal where node is available, or skip with: git commit --no-verify" >&2
+    exit 1
+fi
+
+if ! node --test --test-reporter=dot; then
+    echo "" >&2
+    echo "pre-commit: the tests failed, so nothing was committed. See above, or run: npm test" >&2
+    echo "If precache-manifest.js is out of date, run: npm run precache" >&2
+    exit 1
+fi
