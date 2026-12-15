@@ -1,65 +1,46 @@
-import { GAME_VARIANT_GUESS_NAME } from "./storage.js";
+// The app state, and the one rule for changing it: change it inside store.update(), and every screen
+// is drawn again from the new state. Nothing else updates the page.
+//
+// Saved data (settings, records and collection in storage.js) is not copied into the state. The screens
+// read it when drawing, so changes to saved data also go inside store.update() to show up.
 
-export class AppState {
-    constructor(props) {
-        this.selectedType = props?.selectedType || null;
-        this.images = props?.images || [];
-        this.currentImageIndex = props?.currentImageNumber || 0;
-        this.sortAlphabetically = props?.sortAlphabetically || false;
-        this.displayImageTitle = props?.displayImageTitle || false;
-        this.displayMultipleImages = props?.displayMultipleImages || false;
-        this.mode = props?.mode || "training";
-        this.gameVariant = props?.gameVariant || GAME_VARIANT_GUESS_NAME;
-    }
-    getGameVariant() {
-        return this.gameVariant;
-    }
-    setGameVariant(gameVariant) {
-        this.gameVariant = gameVariant;
-    }
-    getMode() {
-        return this.mode;
-    }
-    setMode(mode) {
-        this.mode = mode;
-    }
-    getSelectedType() {
-        return this.selectedType;
-    }
-    setSelectedType(selectedType) {
-        this.selectedType = selectedType;
-    }
-    getImages() {
-        return this.images;
-    }
-    setImages(images) {
-        this.images = images;
-    }
-    getCurrentImageIndex() {
-        return this.currentImageIndex;
-    }
-    setCurrentImageIndex(index) {
-        this.currentImageIndex = index;
-    }
-    getSortAlphabetically() {
-        return this.sortAlphabetically;
-    }
-    setSortAlphabetically(sortAlphabetically) {
-        this.sortAlphabetically = sortAlphabetically;
-    }
-    getDisplayImageTitle() {
-        return this.displayImageTitle;
-    }
-    setDisplayImageTitle(displayImageTitle) {
-        this.displayImageTitle = displayImageTitle;
-    }
-    getDisplayMultipleImages() {
-        return this.displayMultipleImages;
-    }
-    setDisplayMultipleImages(displayMultipleImages) {
-        this.displayMultipleImages = displayMultipleImages;
-    }
-    getCurrentImage() {
-        return this.images[this.currentImageIndex];
-    }
+export function createInitialState() {
+    return {
+        // "menu", "training", "game" or "collection"
+        screen: "menu",
+        training: {
+            type: null,
+            images: [],
+            index: 0,
+            sortAlphabetically: false,
+            showTitle: false,
+            showAll: false
+        },
+        // See createGame in gameLogic.js. null when no game is running.
+        game: null,
+        collection: {
+            type: null,
+            isResetDialogOpen: false
+        }
+    };
+}
+
+export function createStore(initialState) {
+    const state = initialState;
+    const listeners = [];
+    return {
+        get state() {
+            return state;
+        },
+        // Runs change(state), draws the screens and returns what change returned
+        update(change) {
+            const result = change(state);
+            listeners.forEach((listener) => listener(state));
+            return result;
+        },
+        subscribe(listener) {
+            listeners.push(listener);
+            listener(state);
+        }
+    };
 }

@@ -1,21 +1,9 @@
-import { initCollectionScreen } from "./collection.js";
-import { imageTypes, loadData } from "./dataHelpers.js";
-import {
-    populateImageTypesMenu,
-    initModeSwitch,
-    initEffectButtons,
-    initShowImageTypesMenuScreen,
-    initImagePreview,
-    initToggleImageOrderOnChange,
-    initToggleImageTitleOnChange,
-    initToggleMultipleImagesOnChange,
-    initPreviousImageButton,
-    initNextImageButton
-} from "./domHelpers.js";
-import { initEffectSettings } from "./effects.js";
-import { initGame } from "./game.js";
-import { getStoredSettings } from "./storage.js";
-import { AppState } from "./state.js";
+import { loadData } from "./dataHelpers.js";
+import { createInitialState, createStore } from "./state.js";
+import { initMenu, renderMenu } from "./screens/menu.js";
+import { initTraining, renderTraining } from "./screens/training.js";
+import { initGame, renderGame } from "./screens/game.js";
+import { initCollection, renderCollection } from "./screens/collection.js";
 
 if ("serviceWorker" in navigator) {
     window.addEventListener("load", () => {
@@ -29,18 +17,15 @@ if ("serviceWorker" in navigator) {
 
 // Module scripts run after the page has been parsed, so the elements are ready
 await loadData();
-const { mode, gameVariant } = getStoredSettings();
-const appState = new AppState({ mode, gameVariant });
-populateImageTypesMenu(imageTypes, appState);
-initEffectSettings();
-initModeSwitch(appState);
-initEffectButtons();
-initGame(appState);
-initCollectionScreen(appState);
-initShowImageTypesMenuScreen(appState);
-initImagePreview(appState);
-initToggleImageOrderOnChange(appState);
-initToggleImageTitleOnChange(appState);
-initToggleMultipleImagesOnChange(appState);
-initPreviousImageButton(appState);
-initNextImageButton(appState);
+
+const store = createStore(createInitialState());
+initMenu(store);
+initTraining(store);
+initGame(store);
+initCollection(store);
+store.subscribe((state) => {
+    renderMenu(state);
+    renderTraining(state);
+    renderGame(state);
+    renderCollection(state);
+});

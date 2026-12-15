@@ -27,14 +27,19 @@ export function filterByType(array, type) {
     return filterByPropertyValue(array, "type", type);
 }
 
+// Returns a sorted copy, the array itself is not changed
 function sortByPropertyValue(array, property) {
-    return array.sort((a, b) => {
+    return [...array].sort((a, b) => {
         return a[property].localeCompare(b[property], "no-NB");
     });
 }
 
 export function sortByTitle(array) {
     return sortByPropertyValue(array, "title");
+}
+
+export function getImageType(type) {
+    return imageTypes.find((imageType) => imageType.type === type);
 }
 
 function getImagePath() {

@@ -3,21 +3,17 @@ import { getStoredSettings, saveStoredSettings } from "./storage.js";
 // Sounds (generated with the Web Audio API, no sound files needed) and confetti.
 // Both can be turned off from the category menu.
 
-export const effectSettings = {
-    sound: true,
-    confetti: true
-};
-
-export function initEffectSettings() {
-    const settings = getStoredSettings();
-    effectSettings.sound = settings.sound;
-    // Default to no confetti if the device asks for reduced motion
-    const prefersReducedMotion = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
-    effectSettings.confetti = settings.confetti ?? !prefersReducedMotion;
+// effect is "sound" or "confetti"
+export function isEffectEnabled(effect) {
+    const enabled = getStoredSettings()[effect];
+    if (effect === "confetti" && enabled === null) {
+        // Default to no confetti if the device asks for reduced motion
+        return !window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
+    }
+    return enabled;
 }
 
 export function setEffectEnabled(effect, enabled) {
-    effectSettings[effect] = enabled;
     saveStoredSettings({ [effect]: enabled });
 }
 
@@ -51,7 +47,7 @@ function getAudioContext() {
 
 // notes: list of [frequency, start offset in seconds, duration in seconds]
 function playNotes(notes, { type = "triangle", volume = 0.12 } = {}) {
-    if (!effectSettings.sound) {
+    if (!isEffectEnabled("sound")) {
         return;
     }
     const context = getAudioContext();
@@ -145,7 +141,7 @@ function resizeConfettiCanvas(canvas) {
 
 // direction: angle in radians, -PI/2 is straight up
 function launchConfetti(x, y, count, { power = 10, spread = Math.PI / 2, direction = -Math.PI / 2 } = {}) {
-    if (!effectSettings.confetti) {
+    if (!isEffectEnabled("confetti")) {
         return;
     }
     for (let i = 0; i < count; i++) {
