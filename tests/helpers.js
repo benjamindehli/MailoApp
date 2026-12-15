@@ -28,9 +28,6 @@ export function createFakeStorage(items = {}) {
         },
         setItem(key, value) {
             this.items[key] = String(value);
-        },
-        removeItem(key) {
-            delete this.items[key];
         }
     };
 }

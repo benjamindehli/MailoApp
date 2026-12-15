@@ -27,20 +27,8 @@ describe("loadStoredData", () => {
         assert.deepEqual(storage.items, {}, "nothing is written until something is saved");
     });
 
-    test("moves data from the keys used before version 1 into one object", () => {
-        const storage = createFakeStorage({
-            "mailoapp-scores": JSON.stringify({
-                fylke: { highScore: 7, longestStreak: 4 },
-                "fylke/guess-logo": { highScore: 3, longestStreak: 2 }
-            }),
-            "mailoapp-mode": "game",
-            "mailoapp-game-variant": "guess-logo",
-            "mailoapp-sound": "off",
-            "mailoapp-confetti": "on",
-            "mailoapp-collection": JSON.stringify(["fylke_agder"]),
-            "another-app": "keep"
-        });
-        const expected = {
+    test("gives back the data that was saved", () => {
+        const data = {
             version: 1,
             settings: { mode: "game", gameVariant: "guess-logo", sound: false, confetti: true },
             scores: {
@@ -51,19 +39,7 @@ describe("loadStoredData", () => {
             },
             collection: ["fylke_agder"]
         };
-        assert.deepEqual(loadStoredData(storage), expected);
-        assert.deepEqual(Object.keys(storage.items).sort(), ["another-app", "mailoapp"]);
-        assert.deepEqual(JSON.parse(storage.items.mailoapp), expected);
-        assert.deepEqual(loadStoredData(storage), expected, "loading again gives the same data");
-    });
-
-    test("keeps the old keys if the new object can not be saved", () => {
-        const storage = createFakeStorage({ "mailoapp-mode": "game" });
-        storage.setItem = () => {
-            throw new Error("QuotaExceededError");
-        };
-        assert.throws(() => loadStoredData(storage));
-        assert.equal(storage.items["mailoapp-mode"], "game");
+        assert.deepEqual(loadStoredData(createFakeStorage({ mailoapp: JSON.stringify(data) })), data);
     });
 
     test("gives the defaults when the saved data is not valid JSON", () => {

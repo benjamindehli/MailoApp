@@ -17,16 +17,6 @@ const MODES = ["training", "game", "collection"];
 const STORAGE_KEY = "mailoapp";
 const STORAGE_VERSION = 1;
 
-// Each setting was kept under its own key before version 1
-const LEGACY_STORAGE_KEYS = {
-    scores: "mailoapp-scores",
-    mode: "mailoapp-mode",
-    gameVariant: "mailoapp-game-variant",
-    sound: "mailoapp-sound",
-    confetti: "mailoapp-confetti",
-    collection: "mailoapp-collection"
-};
-
 function parseJson(text, fallback) {
     try {
         return JSON.parse(text) ?? fallback;
@@ -37,31 +27,6 @@ function parseJson(text, fallback) {
 
 function isPlainObject(value) {
     return typeof value === "object" && value !== null && !Array.isArray(value);
-}
-
-// Builds a version 1 object from the separate keys used before
-export function readLegacyData(storage) {
-    const onOff = (value) => (value === "on" ? true : value === "off" ? false : null);
-    const scores = {};
-    const legacyScores = parseJson(storage.getItem(LEGACY_STORAGE_KEYS.scores), {});
-    if (isPlainObject(legacyScores)) {
-        Object.entries(legacyScores).forEach(([key, value]) => {
-            // "Gjett navn" records were saved under the plain type, "Gjett logo" records under "type/guess-logo"
-            const [type, variant = GAME_VARIANT_GUESS_NAME] = key.split("/");
-            scores[type] = { ...scores[type], [variant]: value };
-        });
-    }
-    return {
-        version: 1,
-        settings: {
-            mode: storage.getItem(LEGACY_STORAGE_KEYS.mode),
-            gameVariant: storage.getItem(LEGACY_STORAGE_KEYS.gameVariant),
-            sound: onOff(storage.getItem(LEGACY_STORAGE_KEYS.sound)),
-            confetti: onOff(storage.getItem(LEGACY_STORAGE_KEYS.confetti))
-        },
-        scores,
-        collection: parseJson(storage.getItem(LEGACY_STORAGE_KEYS.collection), [])
-    };
 }
 
 // Brings data saved by an older version of the app up to the current version
@@ -106,21 +71,13 @@ export function normalizeStoredData(data) {
     };
 }
 
-// storage is localStorage, or anything with the same getItem/setItem/removeItem methods
+// storage is localStorage, or anything with the same getItem method
 export function loadStoredData(storage) {
     const text = storage.getItem(STORAGE_KEY);
-    if (text !== null) {
-        return normalizeStoredData(migrateStoredData(parseJson(text, null)));
-    }
-    const hasLegacyData = Object.values(LEGACY_STORAGE_KEYS).some((key) => storage.getItem(key) !== null);
-    if (!hasLegacyData) {
+    if (text === null) {
         return normalizeStoredData(null);
     }
-    const data = normalizeStoredData(migrateStoredData(readLegacyData(storage)));
-    storage.setItem(STORAGE_KEY, JSON.stringify(data));
-    // Only removed once the new object is saved, so nothing is lost if saving fails
-    Object.values(LEGACY_STORAGE_KEYS).forEach((key) => storage.removeItem(key));
-    return data;
+    return normalizeStoredData(migrateStoredData(parseJson(text, null)));
 }
 
 // The data is read once and kept in memory. If localStorage is unavailable (e.g. private browsing),
