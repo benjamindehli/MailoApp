@@ -17,11 +17,12 @@ describe("routes", () => {
     });
 
     test("every screen, category and game variant has an address that leads back to it", () => {
-        const routes = imageTypes.flatMap(({ type }) => [
+        const routes = [{ screen: "profile" }];
+        routes.push(...imageTypes.flatMap(({ type }) => [
             { screen: "collection", type },
             { screen: "game", type, variant: "guess-name" },
             { screen: "game", type, variant: "guess-logo" }
-        ]);
+        ]));
         for (const route of routes) {
             assert.deepEqual(parseRoute(getRouteHash(route)), route);
         }
@@ -33,6 +34,7 @@ describe("routes", () => {
             "#/spill/fylke/gjett-logo"
         );
         assert.equal(getRouteHash({ screen: "collection", type: "kommune" }), "#/samling/kommune");
+        assert.equal(getRouteHash({ screen: "profile" }), "#/profil");
     });
 
     test("a game without a variant is Gjett navn", () => {
@@ -48,6 +50,7 @@ describe("routes", () => {
             // Øve was removed, so old links to it lead to the menu
             "#/ove/fylke",
             "#/samling",
+            "#/profil/fylke",
             "#/samling/finnes-ikke",
             "#/samling/fylke/gjett-logo",
             "#/spill/fylke/gjett-noe",

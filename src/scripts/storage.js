@@ -209,6 +209,20 @@ export function getCollectionProgress(type) {
 
 /* XP */
 
+// Totals for the profile: logos collected and mastered in all categories, and the most correct answers in a row
+export function getPlayerStats() {
+    const collection = getCollection();
+    const longestStreaks = Object.values(getStoredData().scores)
+        .flatMap((variants) => Object.values(variants))
+        .map((scores) => scores.longestStreak || 0);
+    return {
+        collected: images.filter((image) => isCollected(image, collection)).length,
+        mastered: images.filter((image) => isMastered(image, collection)).length,
+        total: images.length,
+        longestStreak: Math.max(0, ...longestStreaks)
+    };
+}
+
 export function getStoredXp() {
     return getStoredData().xp;
 }

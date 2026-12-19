@@ -102,34 +102,40 @@ button {
     height: 100dvh;
     padding: 8px 0;
     color: var(--text-white);
-    /* The player's level and XP, above the categories */
+    /* The player's level and XP, above the categories. Opens Profil. */
     .player-level {
         display: flex;
         align-items: center;
         gap: 10px;
-        height: 32px;
+        width: 100%;
+        min-height: 40px;
         margin-bottom: 8px;
         padding: 0 12px;
+        color: var(--text-white);
+        border: none;
         background: var(--navigation-bg);
         border-radius: 4px;
+        cursor: pointer;
+        &:hover {
+            background-color: rgba(255, 255, 255, 0.12);
+        }
+        .player-level-icon {
+            width: 22px;
+            height: 22px;
+        }
         .player-level-number {
             font-size: 16px;
             font-weight: 700;
             color: #fdd663;
             white-space: nowrap;
         }
-        .player-level-bar {
+        .level-bar {
             flex: 1;
-            height: 8px;
-            border-radius: 4px;
-            background-color: rgba(255, 255, 255, 0.15);
-            overflow: hidden;
         }
-        .player-level-bar-fill {
-            height: 100%;
-            border-radius: 4px;
-            background: linear-gradient(90deg, #f4c702, #fdd663);
-            transition: width 600ms ease-out;
+        .player-level-arrow {
+            font-size: 22px;
+            line-height: 1;
+            opacity: 0.8;
         }
         .player-level-xp {
             font-size: 13px;
@@ -141,7 +147,7 @@ button {
     .image-types-menu {
         width: 95dvw;
         max-width: 500px;
-        /* Wide enough for the name and the three buttons side by side, see .image-type */
+        /* Wide enough for the name and the two buttons side by side, see .image-type */
         @media screen and (min-width: 680px) {
             max-width: 680px;
         }
@@ -157,7 +163,7 @@ button {
         &:not(:last-child) {
             border-bottom: 1px solid rgba(255, 255, 255, 0.08);
         }
-        /* Room for the level, all four categories and the settings on short phones */
+        /* Room for the level and all four categories on short phones */
         @media screen and (max-height: 600px) {
             padding: 6px 12px;
         }
@@ -171,7 +177,7 @@ button {
                 min-width: 0;
             }
             .image-type-actions {
-                grid-template-columns: repeat(3, 108px);
+                grid-template-columns: repeat(2, 120px);
                 margin-top: 0;
             }
         }
@@ -205,48 +211,9 @@ button {
             font-size: 26px;
         }
     }
-    /* How many are collected (light) and mastered (gold), see renderCollectionProgress */
-    .image-type-progress {
-        display: flex;
-        align-items: center;
-        gap: 8px;
-        margin-top: 4px;
-        &.complete .image-type-progress-bar {
-            box-shadow: 0 0 6px rgba(253, 214, 99, 0.8);
-        }
-    }
-    .image-type-progress-bar {
-        position: relative;
-        flex: 1;
-        height: 8px;
-        border-radius: 4px;
-        background-color: rgba(255, 255, 255, 0.15);
-        overflow: hidden;
-        .image-type-progress-collected,
-        .image-type-progress-mastered {
-            position: absolute;
-            inset: 0 auto 0 0;
-            border-radius: 4px;
-            transition: width 600ms ease-out;
-        }
-        .image-type-progress-collected {
-            background-color: rgba(255, 255, 255, 0.55);
-        }
-        .image-type-progress-mastered {
-            background: linear-gradient(90deg, #f4c702, #fdd663);
-        }
-    }
-    .image-type-progress-text {
-        /* Fits "180/357 · 60 ★★", so all the bars have the same length */
-        min-width: 104px;
-        font-size: 13px;
-        font-variant-numeric: tabular-nums;
-        white-space: nowrap;
-        color: #fdd663;
-    }
     .image-type-actions {
         display: grid;
-        grid-template-columns: repeat(3, 1fr);
+        grid-template-columns: repeat(2, 1fr);
         gap: 6px;
         margin-top: 10px;
         @media screen and (max-height: 600px) {
@@ -287,9 +254,195 @@ button {
             opacity: 0.75;
         }
     }
+}
+
+/* The XP towards the next level, in the menu and in Profil */
+.level-bar {
+    display: block;
+    height: 8px;
+    border-radius: 4px;
+    background-color: rgba(255, 255, 255, 0.15);
+    overflow: hidden;
+    .level-bar-fill {
+        display: block;
+        height: 100%;
+        border-radius: 4px;
+        background: linear-gradient(90deg, #f4c702, #fdd663);
+        transition: width 600ms ease-out;
+    }
+}
+
+/* How many are collected (light) and mastered (gold), see renderCollectionProgress */
+.collection-progress {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 4px;
+    &.complete .collection-progress-bar {
+        box-shadow: 0 0 6px rgba(253, 214, 99, 0.8);
+    }
+}
+.collection-progress-bar {
+    position: relative;
+    flex: 1;
+    height: 8px;
+    border-radius: 4px;
+    background-color: rgba(255, 255, 255, 0.15);
+    overflow: hidden;
+    .collection-progress-collected,
+    .collection-progress-mastered {
+        position: absolute;
+        inset: 0 auto 0 0;
+        border-radius: 4px;
+        transition: width 600ms ease-out;
+    }
+    .collection-progress-collected {
+        background-color: rgba(255, 255, 255, 0.55);
+    }
+    .collection-progress-mastered {
+        background: linear-gradient(90deg, #f4c702, #fdd663);
+    }
+}
+.collection-progress-text {
+    /* Fits "180/357 · 60 ★★", so all the bars have the same length */
+    min-width: 104px;
+    font-size: 13px;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+    color: #fdd663;
+}
+
+.profile-screen {
+    display: flex;
+    flex-direction: column;
+    height: 100dvh;
+    color: var(--text-white);
+    .main-navigation-bar button {
+        flex: 0 0 auto;
+    }
+    .profile-title {
+        flex: 1;
+        margin: 0;
+        padding: 0 4px;
+        font-size: 20px;
+        text-align: left;
+    }
+    .profile-content {
+        flex: 1;
+        min-height: 0;
+        overflow: auto;
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+        width: 100%;
+        max-width: 500px;
+        margin: 0 auto;
+        padding: 12px 2.5dvw 24px;
+    }
+    .profile-card {
+        padding: 12px;
+        background: var(--navigation-bg);
+        border-radius: 4px;
+    }
+    .profile-level {
+        .profile-level-number {
+            margin: 0 0 8px;
+            font-size: 28px;
+            color: #fdd663;
+        }
+        .level-bar {
+            height: 12px;
+            border-radius: 6px;
+        }
+        .profile-level-xp {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            gap: 0 12px;
+            margin-top: 6px;
+            font-size: 14px;
+            font-variant-numeric: tabular-nums;
+            opacity: 0.8;
+        }
+    }
+    .profile-stats {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 8px;
+        margin: 0;
+        .profile-stat {
+            display: flex;
+            flex-direction: column-reverse;
+            align-items: center;
+            padding: 10px 4px;
+            background: var(--navigation-bg);
+            border-radius: 4px;
+            text-align: center;
+        }
+        dt {
+            font-size: 13px;
+            opacity: 0.8;
+        }
+        dd {
+            margin: 0;
+            font-size: 20px;
+            font-weight: 700;
+            font-variant-numeric: tabular-nums;
+        }
+    }
+    .profile-section-title {
+        margin: 0 0 4px;
+        font-size: 20px;
+    }
+    .profile-collections {
+        margin: 0;
+        padding: 0;
+        list-style: none;
+    }
+    .profile-collections-item:not(:last-child) {
+        border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .profile-collection {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        width: 100%;
+        padding: 10px 4px;
+        color: var(--text-white);
+        text-align: left;
+        border: none;
+        border-radius: 4px;
+        background: transparent;
+        cursor: pointer;
+        transition: var(--transition-bg);
+        &:hover {
+            background-color: var(--navigation-hover-bg);
+        }
+        &:active {
+            background-color: var(--navigation-active-bg);
+        }
+        .profile-collection-icon {
+            flex: none;
+            width: 40px;
+            height: 40px;
+            object-fit: contain;
+        }
+        .profile-collection-text {
+            flex: 1;
+            min-width: 0;
+        }
+        .profile-collection-title {
+            display: block;
+            font-size: 18px;
+        }
+        .profile-collection-arrow {
+            font-size: 28px;
+            line-height: 1;
+            opacity: 0.6;
+        }
+    }
     .effects-switch {
         display: flex;
-        margin-top: 12px;
         padding: 4px;
         gap: 4px;
         background: var(--navigation-bg);
@@ -316,7 +469,7 @@ button {
     }
 }
 
-/* The bar at the top of the game and the collection */
+/* The bar at the top of the game, the collection and Profil */
 .main-navigation-bar {
     display: flex;
     position: relative;

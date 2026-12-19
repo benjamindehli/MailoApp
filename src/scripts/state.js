@@ -6,7 +6,7 @@
 
 export function createInitialState() {
     return {
-        // "menu", "game" or "collection"
+        // "menu", "profile", "game" or "collection"
         screen: "menu",
         // See createGame in gameLogic.js. null when no game is running.
         game: null,

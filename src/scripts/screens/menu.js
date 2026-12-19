@@ -1,19 +1,10 @@
-// The menu: one row per category, with buttons for the two games and the collection
+// The menu: the player's level, which leads to Profil, and one row per category with buttons for the two games
 
 import { imageTypes, getImageTypeUrl, getImageName } from "../dataHelpers.js";
-import { isEffectEnabled, setEffectEnabled, playCorrectSound, confettiFromElement } from "../effects.js";
-import { getLevelProgress } from "../progression.js";
-import { navigateTo } from "../router.js";
-import {
-    GAME_VARIANT_GUESS_NAME,
-    GAME_VARIANT_GUESS_LOGO,
-    getStoredScores,
-    getStoredXp,
-    getCollectionProgress
-} from "../storage.js";
-import { byId, setHidden, setPressed } from "./dom.js";
-
-const EFFECT_NAMES = { sound: "Lyd", confetti: "Konfetti" };
+import { navigateTo, PROFILE_ROUTE } from "../router.js";
+import { GAME_VARIANT_GUESS_NAME, GAME_VARIANT_GUESS_LOGO, getStoredScores } from "../storage.js";
+import { byId, setHidden } from "./dom.js";
+import { createCollectionProgress, renderCollectionProgress, renderLevelBar } from "./progressBars.js";
 
 export function showMenu(store) {
     store.update((state) => {
@@ -33,44 +24,11 @@ function createActionButton(imageType, label, route) {
     const buttonElement = createElement("button", "image-type-action");
     buttonElement.dataset.route = JSON.stringify(route);
     buttonElement.dataset.label = `${label}, ${imageType.title}`;
-    buttonElement.append(createElement("span", "image-type-action-label", label));
-    if (route.screen === "game") {
-        buttonElement.append(createElement("span", "image-type-action-record"));
-    }
-    return buttonElement;
-}
-
-// Two bars on top of each other: light for the logos caught in at least one game, gold for those caught in both
-function createCollectionProgress() {
-    const progressElement = createElement("div", "image-type-progress");
-    // One label for screen readers instead of the bar and the short numbers
-    progressElement.setAttribute("role", "img");
-    const barElement = createElement("div", "image-type-progress-bar");
-    barElement.append(
-        createElement("div", "image-type-progress-collected"),
-        createElement("div", "image-type-progress-mastered")
+    buttonElement.append(
+        createElement("span", "image-type-action-label", label),
+        createElement("span", "image-type-action-record")
     );
-    progressElement.append(barElement, createElement("span", "image-type-progress-text"));
-    return progressElement;
-}
-
-// E.g. "4/15 · 2 ★★", or "15/15 ★★" when all are mastered
-function getCollectionProgressShortText({ collected, mastered, total }) {
-    if (mastered === total) {
-        return `${total}/${total} ★★`;
-    }
-    return mastered > 0 ? `${collected}/${total} · ${mastered} ★★` : `${collected}/${total}`;
-}
-
-function renderCollectionProgress(progressElement, type) {
-    const progress = getCollectionProgress(type);
-    const { collected, mastered, total } = progress;
-    const percent = (count) => `${(count / total) * 100}%`;
-    progressElement.querySelector(".image-type-progress-collected").style.width = percent(collected);
-    progressElement.querySelector(".image-type-progress-mastered").style.width = percent(mastered);
-    progressElement.querySelector(".image-type-progress-text").textContent = getCollectionProgressShortText(progress);
-    progressElement.classList.toggle("complete", mastered === total);
-    progressElement.setAttribute("aria-label", `${collected} av ${total} samlet, ${mastered} mestret`);
+    return buttonElement;
 }
 
 function createCategoryRow(imageType) {
@@ -98,8 +56,7 @@ function createCategoryRow(imageType) {
             screen: "game",
             type,
             variant: GAME_VARIANT_GUESS_LOGO
-        }),
-        createActionButton(imageType, "Samling", { screen: "collection", type })
+        })
     );
 
     rowElement.append(headerElement, actionsElement);
@@ -116,32 +73,18 @@ export function initMenu(store) {
             navigateTo(JSON.parse(buttonElement.dataset.route));
         }
     });
-
-    document.querySelectorAll(".effect-button").forEach((buttonElement) => {
-        buttonElement.addEventListener("click", () => {
-            const effect = buttonElement.dataset.effect;
-            const enabled = !isEffectEnabled(effect);
-            store.update(() => setEffectEnabled(effect, enabled));
-            // Give a small preview when turned on
-            if (enabled && effect === "sound") {
-                playCorrectSound();
-            } else if (enabled && effect === "confetti") {
-                confettiFromElement(buttonElement);
-            }
-        });
-    });
+    byId("player-level").addEventListener("click", () => navigateTo(PROFILE_ROUTE));
 }
 
 function renderPlayerLevel() {
-    const { level, xpIntoLevel, xpForNextLevel } = getLevelProgress(getStoredXp());
+    const { level, xpIntoLevel, xpForNextLevel } = renderLevelBar(byId("player-level-bar"));
     byId("player-level-number").textContent = `Nivå ${level}`;
     byId("player-level-xp").textContent = `${xpIntoLevel} / ${xpForNextLevel} XP`;
-    byId("player-level-bar-fill").style.width = `${(xpIntoLevel / xpForNextLevel) * 100}%`;
-    const barElement = byId("player-level-bar");
-    barElement.setAttribute("aria-label", `XP til nivå ${level + 1}`);
-    barElement.setAttribute("aria-valuemax", xpForNextLevel);
-    barElement.setAttribute("aria-valuenow", xpIntoLevel);
-    barElement.setAttribute("aria-valuetext", `${xpIntoLevel} av ${xpForNextLevel} XP`);
+    // The bar is inside a button, so the button's label says it all
+    byId("player-level").setAttribute(
+        "aria-label",
+        `Profil. Nivå ${level}, ${xpIntoLevel} av ${xpForNextLevel} XP til nivå ${level + 1}`
+    );
 }
 
 export function renderMenu(state) {
@@ -156,23 +99,12 @@ export function renderMenu(state) {
         .querySelectorAll(".image-type")
         .forEach((rowElement) => {
             const type = rowElement.dataset.type;
-            renderCollectionProgress(rowElement.querySelector(".image-type-progress"), type);
+            renderCollectionProgress(rowElement.querySelector(".collection-progress"), type);
             rowElement.querySelectorAll(".image-type-action").forEach((buttonElement) => {
-                const route = JSON.parse(buttonElement.dataset.route);
-                let ariaLabel = buttonElement.dataset.label;
-                if (route.screen === "game") {
-                    const { highScore } = getStoredScores(type, route.variant);
-                    buttonElement.querySelector(".image-type-action-record").textContent = `Rekord ${highScore}`;
-                    ariaLabel += `, rekord ${highScore} poeng`;
-                }
-                buttonElement.setAttribute("aria-label", ariaLabel);
+                const { variant } = JSON.parse(buttonElement.dataset.route);
+                const { highScore } = getStoredScores(type, variant);
+                buttonElement.querySelector(".image-type-action-record").textContent = `Rekord ${highScore}`;
+                buttonElement.setAttribute("aria-label", `${buttonElement.dataset.label}, rekord ${highScore} poeng`);
             });
         });
-
-    document.querySelectorAll(".effect-button").forEach((buttonElement) => {
-        const effect = buttonElement.dataset.effect;
-        const enabled = isEffectEnabled(effect);
-        buttonElement.textContent = `${EFFECT_NAMES[effect]}: ${enabled ? "På" : "Av"}`;
-        setPressed(buttonElement, enabled);
-    });
 }

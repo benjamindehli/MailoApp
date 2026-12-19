@@ -2,7 +2,7 @@
 // they were caught in, mastered ones (caught in both games) with a gold frame, and the rest as dark silhouettes.
 
 import { images, filterByType, sortByTitle, getImageUrl, getImageType, getImageName } from "../dataHelpers.js";
-import { goBackToMenu } from "../router.js";
+import { goBack, PROFILE_ROUTE } from "../router.js";
 import {
     GAME_VARIANT_GUESS_NAME,
     GAME_VARIANT_GUESS_LOGO,
@@ -32,7 +32,7 @@ function setResetDialogOpen(store, isOpen) {
 }
 
 export function initCollection(store) {
-    byId("collection-show-image-types-menu-screen").addEventListener("click", goBackToMenu);
+    byId("collection-back-button").addEventListener("click", () => goBack(PROFILE_ROUTE));
     byId("collection-reset-button").addEventListener("click", () => setResetDialogOpen(store, true));
     byId("reset-dialog-cancel-button").addEventListener("click", () => setResetDialogOpen(store, false));
     byId("reset-dialog-confirm-button").addEventListener("click", () => {

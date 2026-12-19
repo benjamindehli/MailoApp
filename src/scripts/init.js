@@ -4,6 +4,7 @@ import { createInitialState, createStore } from "./state.js";
 import { initMenu, renderMenu, showMenu } from "./screens/menu.js";
 import { initGame, renderGame, startGame, stopGame } from "./screens/game.js";
 import { initCollection, renderCollection, openCollection } from "./screens/collection.js";
+import { initProfile, renderProfile, showProfile } from "./screens/profile.js";
 
 if ("serviceWorker" in navigator) {
     window.addEventListener("load", () => {
@@ -22,10 +23,12 @@ const store = createStore(createInitialState());
 initMenu(store);
 initGame(store);
 initCollection(store);
+initProfile(store);
 store.subscribe((state) => {
     renderMenu(state);
     renderGame(state);
     renderCollection(state);
+    renderProfile(state);
 });
 
 // Shows the screen for an address, see router.js
@@ -37,6 +40,8 @@ function applyRoute(route) {
         startGame(store, route.type, route.variant);
     } else if (route.screen === "collection") {
         openCollection(store, route.type);
+    } else if (route.screen === "profile") {
+        showProfile(store);
     } else {
         showMenu(store);
     }

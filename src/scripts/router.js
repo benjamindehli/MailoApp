@@ -1,19 +1,22 @@
 // Each screen has its own address after # in the URL, so the back button (and the back gesture on phones)
-// goes back to the menu instead of closing the app, and a category can be linked to directly:
+// goes back to the screen before instead of closing the app, and a category can be linked to directly:
 //     #/                          the menu
+//     #/profil                    the player's level, collections and settings
 //     #/spill/fylke/gjett-navn    "Gjett navn" with Fylkesvåpen
 //     #/spill/fylke/gjett-logo    "Gjett våpen" with Fylkesvåpen (guess the picture: logo, arms or flag)
 //     #/samling/fylke             Samling for Fylkesvåpen
 //
-// A route is an object: { screen: "menu" }, { screen: "game", type, variant } or { screen: "collection", type }
+// A route is an object: { screen: "menu" }, { screen: "profile" }, { screen: "game", type, variant }
+// or { screen: "collection", type }
 
 import { getImageType } from "./dataHelpers.js";
 import { GAME_VARIANT_GUESS_NAME, GAME_VARIANT_GUESS_LOGO } from "./storage.js";
 
-const SCREEN_PATHS = { game: "spill", collection: "samling" };
+const SCREEN_PATHS = { game: "spill", collection: "samling", profile: "profil" };
 const VARIANT_PATHS = { [GAME_VARIANT_GUESS_NAME]: "gjett-navn", [GAME_VARIANT_GUESS_LOGO]: "gjett-logo" };
 
-const MENU_ROUTE = { screen: "menu" };
+export const MENU_ROUTE = { screen: "menu" };
+export const PROFILE_ROUTE = { screen: "profile" };
 
 function findKey(object, value) {
     return Object.keys(object).find((key) => object[key] === value);
@@ -26,6 +29,9 @@ export function parseRoute(hash) {
         return MENU_ROUTE;
     }
     const screen = findKey(SCREEN_PATHS, screenPath);
+    if (screen === "profile") {
+        return type === undefined ? PROFILE_ROUTE : null;
+    }
     if (!screen || !getImageType(type) || rest.length > 0) {
         return null;
     }
@@ -39,6 +45,9 @@ export function parseRoute(hash) {
 export function getRouteHash(route) {
     if (route.screen === "menu") {
         return "#/";
+    }
+    if (route.screen === "profile") {
+        return `#/${SCREEN_PATHS.profile}`;
     }
     const parts = [SCREEN_PATHS[route.screen], route.type];
     if (route.screen === "game") {
@@ -68,19 +77,24 @@ function applyCurrentRoute() {
     applyRoute(route);
 }
 
-// Opens a screen from the menu
+// Opens a screen from another screen in the app
 export function navigateTo(route) {
-    // Remember that the menu is the page before, so going back to it can use the browser's history
-    history.pushState({ fromMenu: true }, "", getRouteHash(route));
+    // Remember that there is a screen before this one, so going back to it can use the browser's history
+    history.pushState({ canGoBack: true }, "", getRouteHash(route));
     applyRoute(route);
 }
 
-export function goBackToMenu() {
-    if (history.state?.fromMenu) {
+// Goes back to the screen before, e.g. from Samling to Profil. fallbackRoute is the screen to show
+// instead when this one was opened directly from a link, and there is nothing in the app to go back to.
+export function goBack(fallbackRoute) {
+    if (history.state?.canGoBack) {
         history.back();
     } else {
-        // Opened directly from a link: there is no menu to go back to, so replace this page with the menu
-        history.replaceState(null, "", getRouteHash(MENU_ROUTE));
-        applyRoute(MENU_ROUTE);
+        history.replaceState(null, "", getRouteHash(fallbackRoute));
+        applyRoute(fallbackRoute);
     }
+}
+
+export function goBackToMenu() {
+    goBack(MENU_ROUTE);
 }
