@@ -192,6 +192,7 @@ button {
         }
     }
     .image-type-text {
+        flex: 1;
         display: flex;
         flex-direction: column;
         min-width: 0;
@@ -204,9 +205,43 @@ button {
             font-size: 26px;
         }
     }
-    .image-type-collection {
-        margin-top: 2px;
-        font-size: 14px;
+    /* How many are collected (light) and mastered (gold), see renderCollectionProgress */
+    .image-type-progress {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        margin-top: 4px;
+        &.complete .image-type-progress-bar {
+            box-shadow: 0 0 6px rgba(253, 214, 99, 0.8);
+        }
+    }
+    .image-type-progress-bar {
+        position: relative;
+        flex: 1;
+        height: 8px;
+        border-radius: 4px;
+        background-color: rgba(255, 255, 255, 0.15);
+        overflow: hidden;
+        .image-type-progress-collected,
+        .image-type-progress-mastered {
+            position: absolute;
+            inset: 0 auto 0 0;
+            border-radius: 4px;
+            transition: width 600ms ease-out;
+        }
+        .image-type-progress-collected {
+            background-color: rgba(255, 255, 255, 0.55);
+        }
+        .image-type-progress-mastered {
+            background: linear-gradient(90deg, #f4c702, #fdd663);
+        }
+    }
+    .image-type-progress-text {
+        /* Fits "180/357 · 60 ★★", so all the bars have the same length */
+        min-width: 104px;
+        font-size: 13px;
+        font-variant-numeric: tabular-nums;
+        white-space: nowrap;
         color: #fdd663;
     }
     .image-type-actions {

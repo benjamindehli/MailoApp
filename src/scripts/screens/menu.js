@@ -9,7 +9,7 @@ import {
     GAME_VARIANT_GUESS_LOGO,
     getStoredScores,
     getStoredXp,
-    getCollectionProgressText
+    getCollectionProgress
 } from "../storage.js";
 import { byId, setHidden, setPressed } from "./dom.js";
 
@@ -40,6 +40,39 @@ function createActionButton(imageType, label, route) {
     return buttonElement;
 }
 
+// Two bars on top of each other: light for the logos caught in at least one game, gold for those caught in both
+function createCollectionProgress() {
+    const progressElement = createElement("div", "image-type-progress");
+    // One label for screen readers instead of the bar and the short numbers
+    progressElement.setAttribute("role", "img");
+    const barElement = createElement("div", "image-type-progress-bar");
+    barElement.append(
+        createElement("div", "image-type-progress-collected"),
+        createElement("div", "image-type-progress-mastered")
+    );
+    progressElement.append(barElement, createElement("span", "image-type-progress-text"));
+    return progressElement;
+}
+
+// E.g. "4/15 · 2 ★★", or "15/15 ★★" when all are mastered
+function getCollectionProgressShortText({ collected, mastered, total }) {
+    if (mastered === total) {
+        return `${total}/${total} ★★`;
+    }
+    return mastered > 0 ? `${collected}/${total} · ${mastered} ★★` : `${collected}/${total}`;
+}
+
+function renderCollectionProgress(progressElement, type) {
+    const progress = getCollectionProgress(type);
+    const { collected, mastered, total } = progress;
+    const percent = (count) => `${(count / total) * 100}%`;
+    progressElement.querySelector(".image-type-progress-collected").style.width = percent(collected);
+    progressElement.querySelector(".image-type-progress-mastered").style.width = percent(mastered);
+    progressElement.querySelector(".image-type-progress-text").textContent = getCollectionProgressShortText(progress);
+    progressElement.classList.toggle("complete", mastered === total);
+    progressElement.setAttribute("aria-label", `${collected} av ${total} samlet, ${mastered} mestret`);
+}
+
 function createCategoryRow(imageType) {
     const { type } = imageType;
     const rowElement = createElement("li", "image-type");
@@ -52,7 +85,7 @@ function createCategoryRow(imageType) {
     const textElement = createElement("div", "image-type-text");
     textElement.append(
         createElement("h2", "image-type-title", imageType.title),
-        createElement("span", "image-type-collection")
+        createCollectionProgress()
     );
 
     const headerElement = createElement("div", "image-type-header");
@@ -123,7 +156,7 @@ export function renderMenu(state) {
         .querySelectorAll(".image-type")
         .forEach((rowElement) => {
             const type = rowElement.dataset.type;
-            rowElement.querySelector(".image-type-collection").textContent = getCollectionProgressText(type);
+            renderCollectionProgress(rowElement.querySelector(".image-type-progress"), type);
             rowElement.querySelectorAll(".image-type-action").forEach((buttonElement) => {
                 const route = JSON.parse(buttonElement.dataset.route);
                 let ariaLabel = buttonElement.dataset.label;
