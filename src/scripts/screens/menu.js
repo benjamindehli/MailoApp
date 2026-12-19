@@ -2,11 +2,13 @@
 
 import { imageTypes, getImageTypeUrl } from "../dataHelpers.js";
 import { isEffectEnabled, setEffectEnabled, playCorrectSound, confettiFromElement } from "../effects.js";
+import { getLevelProgress } from "../progression.js";
 import { navigateTo } from "../router.js";
 import {
     GAME_VARIANT_GUESS_NAME,
     GAME_VARIANT_GUESS_LOGO,
     getStoredScores,
+    getStoredXp,
     getCollectionProgressText
 } from "../storage.js";
 import { byId, setHidden, setPressed } from "./dom.js";
@@ -97,12 +99,25 @@ export function initMenu(store) {
     });
 }
 
+function renderPlayerLevel() {
+    const { level, xpIntoLevel, xpForNextLevel } = getLevelProgress(getStoredXp());
+    byId("player-level-number").textContent = `Nivå ${level}`;
+    byId("player-level-xp").textContent = `${xpIntoLevel} / ${xpForNextLevel} XP`;
+    byId("player-level-bar-fill").style.width = `${(xpIntoLevel / xpForNextLevel) * 100}%`;
+    const barElement = byId("player-level-bar");
+    barElement.setAttribute("aria-label", `XP til nivå ${level + 1}`);
+    barElement.setAttribute("aria-valuemax", xpForNextLevel);
+    barElement.setAttribute("aria-valuenow", xpIntoLevel);
+    barElement.setAttribute("aria-valuetext", `${xpIntoLevel} av ${xpForNextLevel} XP`);
+}
+
 export function renderMenu(state) {
     const isVisible = state.screen === "menu";
     setHidden(byId("image-types-menu-screen"), !isVisible);
     if (!isVisible) {
         return;
     }
+    renderPlayerLevel();
 
     byId("image-types-menu")
         .querySelectorAll(".image-type")

@@ -102,6 +102,42 @@ button {
     height: 100dvh;
     padding: 8px 0;
     color: var(--text-white);
+    /* The player's level and XP, above the categories */
+    .player-level {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        height: 32px;
+        margin-bottom: 8px;
+        padding: 0 12px;
+        background: var(--navigation-bg);
+        border-radius: 4px;
+        .player-level-number {
+            font-size: 16px;
+            font-weight: 700;
+            color: #fdd663;
+            white-space: nowrap;
+        }
+        .player-level-bar {
+            flex: 1;
+            height: 8px;
+            border-radius: 4px;
+            background-color: rgba(255, 255, 255, 0.15);
+            overflow: hidden;
+        }
+        .player-level-bar-fill {
+            height: 100%;
+            border-radius: 4px;
+            background: linear-gradient(90deg, #f4c702, #fdd663);
+            transition: width 600ms ease-out;
+        }
+        .player-level-xp {
+            font-size: 13px;
+            font-variant-numeric: tabular-nums;
+            opacity: 0.8;
+            white-space: nowrap;
+        }
+    }
     .image-types-menu {
         width: 95dvw;
         max-width: 500px;
@@ -121,9 +157,9 @@ button {
         &:not(:last-child) {
             border-bottom: 1px solid rgba(255, 255, 255, 0.08);
         }
-        /* Room for all four categories and the settings on short phones */
+        /* Room for the level, all four categories and the settings on short phones */
         @media screen and (max-height: 600px) {
-            padding: 8px 12px;
+            padding: 6px 12px;
         }
         /* The buttons go to the right of the name when there is room, and under it on phones */
         @media screen and (min-width: 680px) {

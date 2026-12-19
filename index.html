@@ -24,6 +24,13 @@
     <body>
         <main id="image-types-menu-screen" class="image-types-menu-screen">
             <div class="menu-container">
+                <div class="player-level">
+                    <span id="player-level-number" class="player-level-number"></span>
+                    <div id="player-level-bar" class="player-level-bar" role="progressbar" aria-valuemin="0">
+                        <div id="player-level-bar-fill" class="player-level-bar-fill"></div>
+                    </div>
+                    <span id="player-level-xp" class="player-level-xp" aria-hidden="true"></span>
+                </div>
                 <ul id="image-types-menu" class="image-types-menu" aria-label="Kategorier"></ul>
                 <div class="effects-switch" role="group" aria-label="Lyd og konfetti">
                     <button class="switch-button effect-button" data-effect="sound"></button>
