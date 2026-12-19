@@ -74,6 +74,12 @@
                     <h2 id="profile-collections-title" class="profile-section-title">Samling</h2>
                     <ul id="profile-collections" class="profile-collections"></ul>
                 </section>
+                <section class="profile-card" aria-labelledby="profile-achievements-title">
+                    <h2 id="profile-achievements-title" class="profile-section-title">
+                        Prestasjoner <span id="profile-achievements-count" class="profile-section-count"></span>
+                    </h2>
+                    <ul id="profile-achievements" class="profile-achievements"></ul>
+                </section>
                 <div class="effects-switch" role="group" aria-label="Lyd og konfetti">
                     <button class="switch-button effect-button" data-effect="sound"></button>
                     <button class="switch-button effect-button" data-effect="confetti"></button>
@@ -145,6 +151,8 @@
             <div id="game-answers" class="game-answers"></div>
             <!-- Shows "Nivå 5!" when an answer gives a new level. A live region, so screen readers say it too. -->
             <div id="game-level-up" class="game-level-up" role="status"></div>
+            <!-- The achievements unlocked by the answer, also a live region -->
+            <div id="game-achievements" class="game-achievements" role="status"></div>
             <dialog id="game-over" class="dialog game-over" aria-labelledby="game-over-title">
                 <h2 id="game-over-title" class="dialog-title">Ferdig!</h2>
                 <div id="game-over-new-record" class="game-over-new-record hidden">🎉 Ny rekord! 🎉</div>
@@ -161,6 +169,8 @@
                     <dd id="game-over-xp"></dd>
                     <dt>Nivå</dt>
                     <dd id="game-over-level"></dd>
+                    <dt id="game-over-achievements-term" class="hidden">Prestasjoner</dt>
+                    <dd id="game-over-achievements" class="hidden"></dd>
                 </dl>
                 <div class="dialog-buttons">
                     <button id="game-over-play-again-button" class="dialog-button primary" autofocus>Spill igjen</button>

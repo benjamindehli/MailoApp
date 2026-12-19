@@ -134,6 +134,7 @@ describe("answerQuestion", () => {
             isNewInCollection: false,
             isMastered: false,
             rewards: [],
+            achievements: [],
             newLevel: null
         });
     });

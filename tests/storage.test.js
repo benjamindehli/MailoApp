@@ -27,7 +27,8 @@ const DEFAULT_DATA = {
     settings: { sound: true, confetti: null },
     scores: {},
     collection: {},
-    xp: 0
+    xp: 0,
+    achievements: {}
 };
 
 describe("loadStoredData", () => {
@@ -51,7 +52,8 @@ describe("loadStoredData", () => {
                 fylke_agder: { "guess-name": "2026-12-01T10:00:00.000Z" },
                 fylke_oslo: { "guess-name": "2026-12-01T10:00:00.000Z", "guess-logo": "2026-12-02T10:00:00.000Z" }
             },
-            xp: 120
+            xp: 120,
+            achievements: { "first-catch": "2026-12-01T10:00:00.000Z" }
         };
         assert.deepEqual(loadStoredData(createFakeStorage({ mailoapp: JSON.stringify(data) })), data);
     });
@@ -72,14 +74,16 @@ describe("normalizeStoredData", () => {
                 fylke_viken: {},
                 x: ["guess-name"]
             },
-            xp: "-5"
+            xp: "-5",
+            achievements: { "first-catch": "2026-12-01T10:00:00.000Z", "streak-10": "soon", x: 5 }
         });
         assert.deepEqual(data, {
             version: 1,
             settings: { sound: true, confetti: false },
             scores: { b: { "guess-name": { highScore: 3, longestStreak: 0 } } },
             collection: { fylke_oslo: { "guess-logo": "2026-12-02T10:00:00.000Z" } },
-            xp: 0
+            xp: 0,
+            achievements: { "first-catch": "2026-12-01T10:00:00.000Z" }
         });
     });
 });

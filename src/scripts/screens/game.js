@@ -10,6 +10,7 @@ import {
     confettiFromElement,
     celebrate
 } from "../effects.js";
+import { unlockReachedAchievements } from "../achievements.js";
 import { createGame, nextQuestion, answerQuestion, isGameLost, isNewRecord, GAME_LIVES } from "../gameLogic.js";
 import { getCorrectAnswerXp, getLevelProgress, sumXp } from "../progression.js";
 import { goBackToMenu } from "../router.js";
@@ -26,8 +27,8 @@ import { byId, setHidden, setImageSource, setDialogOpen } from "./dom.js";
 
 const GAME_DELAY_AFTER_CORRECT_MS = 900;
 const GAME_DELAY_AFTER_WRONG_MS = 2200;
-// Longer, so there is time to see the new level
-const GAME_DELAY_AFTER_LEVEL_UP_MS = 2000;
+// Longer, so there is time to see a new level or achievement
+const GAME_DELAY_AFTER_NEWS_MS = 2400;
 
 // The wait before the next question. Not part of the state, since nothing is drawn from it.
 let nextQuestionTimeoutId = null;
@@ -64,7 +65,7 @@ function saveRecordsIfImproved(game) {
     }
 }
 
-// Saves the catch and the XP for a correct answer, and notes on game.answer what it led to
+// Saves the catch, the XP and any achievements for a correct answer, and notes on game.answer what it led to
 function rewardCorrectAnswer(game) {
     const { isNew, isMastered } = addToCollection(game.question.image, game.variant);
     const { collected, mastered, total } = getCollectionProgress(game.type);
@@ -78,12 +79,16 @@ function rewardCorrectAnswer(game) {
     const levelBefore = getLevelProgress(getStoredXp()).level;
     const xp = sumXp(rewards);
     addStoredXp(xp);
-    game.xpEarned += xp;
+    // After the XP for the answer, since that XP can give a new level, and with it a level achievement
+    const achievements = unlockReachedAchievements(game.streak);
+    game.achievementsUnlocked.push(...achievements);
+    game.xpEarned += xp + achievements.reduce((sum, achievement) => sum + achievement.xp, 0);
     const levelAfter = getLevelProgress(getStoredXp()).level;
     Object.assign(game.answer, {
         isNewInCollection: isNew,
         isMastered,
         rewards,
+        achievements,
         newLevel: levelAfter > levelBefore ? levelAfter : null
     });
 }
@@ -94,7 +99,7 @@ function playCorrectAnswerEffects(answer, buttonElement) {
     const isCategoryComplete = answer.rewards.some(
         ({ reason }) => reason === "categoryCollected" || reason === "categoryMastered"
     );
-    if (isCategoryComplete || answer.newLevel) {
+    if (isCategoryComplete || answer.newLevel || answer.achievements.length > 0) {
         celebrate();
     } else if (answer.isMastered) {
         playMasteredSound();
@@ -127,11 +132,13 @@ function handleAnswer(store, title) {
     } else {
         playWrongSound();
     }
-    const delay = !isCorrect
-        ? GAME_DELAY_AFTER_WRONG_MS
-        : game.answer.newLevel
-          ? GAME_DELAY_AFTER_LEVEL_UP_MS
-          : GAME_DELAY_AFTER_CORRECT_MS;
+    const hasNews = isCorrect && (game.answer.newLevel || game.answer.achievements.length > 0);
+    let delay = GAME_DELAY_AFTER_CORRECT_MS;
+    if (!isCorrect) {
+        delay = GAME_DELAY_AFTER_WRONG_MS;
+    } else if (hasNews) {
+        delay = GAME_DELAY_AFTER_NEWS_MS;
+    }
 
     nextQuestionTimeoutId = setTimeout(
         () => {
@@ -225,6 +232,24 @@ function renderAnswer(game) {
         }
     });
     byId("game-level-up").textContent = answer?.newLevel ? `Nivå ${answer.newLevel}!` : "";
+    renderAchievementBanner(answer?.achievements ?? []);
+}
+
+// "🏆 Første fangst +25 XP", one line for each achievement the answer unlocked
+let renderedAchievements = [];
+
+function renderAchievementBanner(achievements) {
+    if (achievements === renderedAchievements) {
+        return;
+    }
+    const lines = achievements.map((achievement) => {
+        const lineElement = document.createElement("div");
+        lineElement.classList.add("game-achievement");
+        lineElement.textContent = `🏆 ${achievement.title} +${achievement.xp} XP`;
+        return lineElement;
+    });
+    byId("game-achievements").replaceChildren(...lines);
+    renderedAchievements = achievements;
 }
 
 // E.g. "+37 ★ Ny!": the XP for the answer, and what it did for the collection
@@ -252,6 +277,11 @@ function renderGameOver(game) {
     byId("game-over-xp").textContent = `+${game.xpEarned}`;
     const { level } = getLevelProgress(getStoredXp());
     byId("game-over-level").textContent = level > game.levelAtStart ? `⬆ ${level}` : level;
+    const hasAchievements = game.achievementsUnlocked.length > 0;
+    setHidden(byId("game-over-achievements-term"), !hasAchievements);
+    setHidden(byId("game-over-achievements"), !hasAchievements);
+    // Only the number, so the dialog fits on small phones. The names were shown during the game.
+    byId("game-over-achievements").textContent = `🏆 ${game.achievementsUnlocked.length} nye`;
     setHidden(byId("game-over-new-record"), !isNewRecord(game));
 }
 

@@ -394,6 +394,80 @@ button {
         margin: 0 0 4px;
         font-size: 20px;
     }
+    .profile-section-count {
+        font-size: 15px;
+        font-weight: 400;
+        opacity: 0.7;
+    }
+    .profile-achievements {
+        margin: 0;
+        padding: 0;
+        list-style: none;
+    }
+    .profile-achievement {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding: 10px 4px;
+        &:not(:last-child) {
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+        }
+        .profile-achievement-icon {
+            flex: none;
+            font-size: 28px;
+            filter: grayscale(1);
+            opacity: 0.35;
+        }
+        .profile-achievement-text {
+            flex: 1;
+            min-width: 0;
+            display: flex;
+            flex-direction: column;
+        }
+        .profile-achievement-title {
+            font-size: 17px;
+            font-weight: 700;
+        }
+        .profile-achievement-description {
+            font-size: 13px;
+            opacity: 0.75;
+        }
+        .profile-achievement-status {
+            flex: none;
+            display: flex;
+            flex-direction: column;
+            align-items: flex-end;
+            gap: 3px;
+            font-size: 13px;
+            font-variant-numeric: tabular-nums;
+        }
+        .profile-achievement-xp {
+            opacity: 0.75;
+        }
+        .profile-achievement-bar {
+            display: block;
+            width: 64px;
+            height: 5px;
+            border-radius: 3px;
+            background-color: rgba(255, 255, 255, 0.15);
+            overflow: hidden;
+        }
+        .profile-achievement-bar-fill {
+            display: block;
+            height: 100%;
+            background-color: rgba(255, 255, 255, 0.55);
+        }
+        &.unlocked {
+            .profile-achievement-icon {
+                filter: none;
+                opacity: 1;
+            }
+            .profile-achievement-title,
+            .profile-achievement-progress {
+                color: #fdd663;
+            }
+        }
+    }
     .profile-collections {
         margin: 0;
         padding: 0;
@@ -866,6 +940,31 @@ button {
         &:empty {
             opacity: 0;
             animation: none;
+        }
+    }
+    /* "🏆 Første fangst +25 XP" under the top bar, one line per achievement */
+    .game-achievements {
+        position: absolute;
+        top: 76px;
+        left: 0;
+        right: 0;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 6px;
+        padding: 0 12px;
+        pointer-events: none;
+        .game-achievement {
+            max-width: 100%;
+            padding: 8px 18px;
+            border-radius: 20px;
+            font-size: 18px;
+            font-weight: 700;
+            text-align: center;
+            color: #000;
+            background: linear-gradient(135deg, #fdd663, #f4c702 50%, #ffb300);
+            box-shadow: 0 2px 12px rgba(0, 0, 0, 0.5);
+            animation: pop 600ms ease-out;
         }
     }
     &.guess-logo {

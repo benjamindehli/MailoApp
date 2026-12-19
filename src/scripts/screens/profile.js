@@ -1,10 +1,12 @@
-// Profil: the player's level and stats, the collection for each category, and the sound and confetti settings
+// Profil: the player's level and stats, the collection for each category, the achievements, and the sound and
+// confetti settings
 
+import { ACHIEVEMENTS, getAchievementProgress, getAchievementStats } from "../achievements.js";
 import { imageTypes, getImageTypeUrl } from "../dataHelpers.js";
 import { isEffectEnabled, setEffectEnabled, playCorrectSound, confettiFromElement } from "../effects.js";
 import { navigateTo, goBackToMenu } from "../router.js";
-import { getPlayerStats, getStoredXp } from "../storage.js";
-import { byId, setHidden, setPressed } from "./dom.js";
+import { getPlayerStats, getStoredXp, getUnlockedAchievements } from "../storage.js";
+import { byId, setHidden, setPressed, formatDate } from "./dom.js";
 import {
     createCollectionProgress,
     renderCollectionProgress,
@@ -49,7 +51,36 @@ function createCollectionRow(imageType) {
     return itemElement;
 }
 
+// The icon, title, description and XP never change. renderAchievements fills in the date or the progress.
+function createAchievementRow(achievement) {
+    const rowElement = createElement("li", "profile-achievement");
+    rowElement.dataset.id = achievement.id;
+    const iconElement = createElement("span", "profile-achievement-icon", "🏆");
+    iconElement.setAttribute("aria-hidden", "true");
+
+    const textElement = createElement("div", "profile-achievement-text");
+    textElement.append(
+        createElement("span", "profile-achievement-title", achievement.title),
+        createElement("span", "profile-achievement-description", achievement.description)
+    );
+
+    const statusElement = createElement("div", "profile-achievement-status");
+    const barElement = createElement("span", "profile-achievement-bar");
+    barElement.setAttribute("aria-hidden", "true");
+    barElement.append(createElement("span", "profile-achievement-bar-fill"));
+    statusElement.append(
+        createElement("span", "profile-achievement-xp", `+${achievement.xp} XP`),
+        createElement("span", "profile-achievement-progress"),
+        barElement
+    );
+
+    rowElement.append(iconElement, textElement, statusElement);
+    return rowElement;
+}
+
 export function initProfile(store) {
+    byId("profile-achievements").append(...ACHIEVEMENTS.map(createAchievementRow));
+
     byId("profile-back-button").addEventListener("click", goBackToMenu);
 
     const collectionsElement = byId("profile-collections");
@@ -89,6 +120,31 @@ function renderLevel() {
     barElement.setAttribute("aria-valuetext", `${xpIntoLevel} av ${xpForNextLevel} XP`);
 }
 
+// Unlocked achievements show when, the rest how far the player has come
+function renderAchievements() {
+    const unlocked = getUnlockedAchievements();
+    const stats = getAchievementStats();
+    const unlockedCount = ACHIEVEMENTS.filter(({ id }) => id in unlocked).length;
+    byId("profile-achievements-count").textContent = `${unlockedCount} / ${ACHIEVEMENTS.length}`;
+    ACHIEVEMENTS.forEach((achievement) => {
+        const rowElement = byId("profile-achievements").querySelector(`[data-id="${achievement.id}"]`);
+        const date = unlocked[achievement.id];
+        rowElement.classList.toggle("unlocked", Boolean(date));
+        const progressElement = rowElement.querySelector(".profile-achievement-progress");
+        const barElement = rowElement.querySelector(".profile-achievement-bar");
+        if (date) {
+            progressElement.textContent = formatDate(date);
+            setHidden(barElement, true);
+            return;
+        }
+        const { current, target } = getAchievementProgress(achievement, stats);
+        progressElement.textContent = `${current} / ${target}`;
+        // A bar only where there is more than one step to go, e.g. not for "Første fangst"
+        setHidden(barElement, target === 1);
+        barElement.firstChild.style.width = `${(current / target) * 100}%`;
+    });
+}
+
 function renderStats() {
     const { collected, mastered, total, longestStreak } = getPlayerStats();
     byId("profile-stat-collected").textContent = `${collected} / ${total}`;
@@ -104,6 +160,7 @@ export function renderProfile(state) {
     }
     renderLevel();
     renderStats();
+    renderAchievements();
 
     byId("profile-collections")
         .querySelectorAll(".profile-collection")

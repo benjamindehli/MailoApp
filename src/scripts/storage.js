@@ -10,10 +10,11 @@ const GAME_VARIANTS = [GAME_VARIANT_GUESS_NAME, GAME_VARIANT_GUESS_LOGO];
 //     settings: { sound, confetti },
 //     scores: { [type]: { [variant]: { highScore, longestStreak } } },
 //     collection: { "fylke_agder": { "guess-name": "2026-12-20T10:15:00.000Z", "guess-logo": "..." }, ... },
-//     xp: 0
+//     xp: 0,
+//     achievements: { "first-catch": "2026-12-20T10:15:00.000Z", ... }
 // }
 // collection has the games each logo has been caught in, with when it was first caught in each.
-// A logo caught in both games is mastered.
+// A logo caught in both games is mastered. achievements has the ones unlocked, with when (see achievements.js).
 // settings.confetti is null until chosen, so the default can follow the device's reduced motion setting.
 // Until the app is released, the shape can change without migrations: normalizeStoredData drops what no longer
 // fits. After the release, bump STORAGE_VERSION and add a migration step to migrateStoredData instead.
@@ -82,6 +83,16 @@ function normalizeCollection(collection) {
     return result;
 }
 
+// { [id]: date }, keeping only the dates that can be read
+function normalizeAchievements(achievements) {
+    if (!isPlainObject(achievements)) {
+        return {};
+    }
+    return Object.fromEntries(
+        Object.entries(achievements).filter(([, date]) => typeof date === "string" && !Number.isNaN(Date.parse(date)))
+    );
+}
+
 // Fills in defaults and drops anything that is not valid, so the rest of the app can trust the data
 export function normalizeStoredData(data) {
     const settings = isPlainObject(data?.settings) ? data.settings : {};
@@ -93,7 +104,8 @@ export function normalizeStoredData(data) {
         },
         scores: normalizeScores(data?.scores),
         collection: normalizeCollection(data?.collection),
-        xp: Math.max(0, Math.floor(Number(data?.xp) || 0))
+        xp: Math.max(0, Math.floor(Number(data?.xp) || 0)),
+        achievements: normalizeAchievements(data?.achievements)
     };
 }
 
@@ -209,7 +221,7 @@ export function addToCollection(image, variant, date = new Date()) {
     return { isNew: caughtCount === 1, isMastered: caughtCount === GAME_VARIANTS.length };
 }
 
-// Deletes records (for all game variants) and collected logos for one category. XP is kept.
+// Deletes records (for all game variants) and collected logos for one category. XP and achievements are kept.
 export function resetCategoryProgress(type) {
     const data = getStoredData();
     delete data.scores[type];
@@ -262,4 +274,20 @@ export function getCollectionProgressText(type) {
     const collectedText = collected === total ? `★ Alle ${total} samlet` : `★ ${collected} av ${total} samlet`;
     // A non-breaking space keeps "3 mestret" together when the text wraps
     return mastered > 0 ? `${collectedText} · ${mastered}\u00a0mestret` : collectedText;
+}
+
+/* Achievements */
+
+// When each achievement was unlocked: { [id]: Date }, only for the unlocked ones
+export function getUnlockedAchievements() {
+    const achievements = getStoredData().achievements;
+    return Object.fromEntries(Object.entries(achievements).map(([id, date]) => [id, new Date(date)]));
+}
+
+export function saveUnlockedAchievement(id, date = new Date()) {
+    const data = getStoredData();
+    if (!(id in data.achievements)) {
+        data.achievements[id] = date.toISOString();
+        saveStoredData();
+    }
 }

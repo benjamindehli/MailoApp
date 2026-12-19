@@ -30,3 +30,10 @@ export function setImageSource(imageElement, src) {
         imageElement.setAttribute("src", src);
     }
 }
+
+const dateFormat = new Intl.DateTimeFormat("nb-NO", { day: "numeric", month: "short", year: "numeric" });
+
+// E.g. "20. des. 2026"
+export function formatDate(date) {
+    return dateFormat.format(date);
+}

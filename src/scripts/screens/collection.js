@@ -16,7 +16,7 @@ import {
     getCollectionProgress,
     getCollectionProgressText
 } from "../storage.js";
-import { byId, setHidden, setDialogOpen } from "./dom.js";
+import { byId, setHidden, setDialogOpen, formatDate } from "./dom.js";
 
 export function openCollection(store, type) {
     store.update((state) => {
@@ -144,8 +144,6 @@ function createCollectionItem(image, collection, imageType) {
     return itemElement;
 }
 
-const dateFormat = new Intl.DateTimeFormat("nb-NO", { day: "numeric", month: "short", year: "numeric" });
-
 // One row per game: "Gjett navn  ✓ 20. des. 2026" or "Gjett våpen  Ikke samlet ennå"
 function createDetailGameRows(image, imageType) {
     const caughtDates = getCaughtDates(image);
@@ -159,7 +157,7 @@ function createDetailGameRows(image, imageType) {
         termElement.textContent = gameName;
         const valueElement = document.createElement("dd");
         valueElement.classList.toggle("caught", Boolean(date));
-        valueElement.textContent = date ? `✓ ${dateFormat.format(date)}` : "Ikke samlet ennå";
+        valueElement.textContent = date ? `✓ ${formatDate(date)}` : "Ikke samlet ennå";
         return [termElement, valueElement];
     });
 }
