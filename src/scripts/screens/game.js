@@ -4,24 +4,30 @@ import { images, filterByType, getImageUrl } from "../dataHelpers.js";
 import {
     playCorrectSound,
     playNewInCollectionSound,
+    playMasteredSound,
     playWrongSound,
     clearConfetti,
     confettiFromElement,
     celebrate
 } from "../effects.js";
 import { createGame, nextQuestion, answerQuestion, isGameLost, isNewRecord, GAME_LIVES } from "../gameLogic.js";
+import { getCorrectAnswerXp, getLevelProgress, sumXp } from "../progression.js";
 import { goBackToMenu } from "../router.js";
 import {
     GAME_VARIANT_GUESS_LOGO,
     getStoredScores,
     saveStoredScores,
     addToCollection,
-    getCollectionProgress
+    getCollectionProgress,
+    getStoredXp,
+    addStoredXp
 } from "../storage.js";
 import { byId, setHidden, setImageSource, setDialogOpen } from "./dom.js";
 
 const GAME_DELAY_AFTER_CORRECT_MS = 900;
 const GAME_DELAY_AFTER_WRONG_MS = 2200;
+// Longer, so there is time to see the new level
+const GAME_DELAY_AFTER_LEVEL_UP_MS = 2000;
 
 // The wait before the next question. Not part of the state, since nothing is drawn from it.
 let nextQuestionTimeoutId = null;
@@ -29,6 +35,7 @@ let nextQuestionTimeoutId = null;
 export function startGame(store, type, variant) {
     clearTimeout(nextQuestionTimeoutId);
     const game = createGame(type, variant, filterByType(images, type), getStoredScores(type, variant));
+    game.levelAtStart = getLevelProgress(getStoredXp()).level;
     nextQuestion(game);
     store.update((state) => {
         state.game = game;
@@ -57,6 +64,45 @@ function saveRecordsIfImproved(game) {
     }
 }
 
+// Saves the catch and the XP for a correct answer, and notes on game.answer what it led to
+function rewardCorrectAnswer(game) {
+    const { isNew, isMastered } = addToCollection(game.question.image, game.variant);
+    const { collected, mastered, total } = getCollectionProgress(game.type);
+    const rewards = getCorrectAnswerXp({
+        streak: game.streak,
+        isNew,
+        isMastered,
+        isCategoryCollected: isNew && collected === total,
+        isCategoryMastered: isMastered && mastered === total
+    });
+    const levelBefore = getLevelProgress(getStoredXp()).level;
+    const xp = sumXp(rewards);
+    addStoredXp(xp);
+    game.xpEarned += xp;
+    const levelAfter = getLevelProgress(getStoredXp()).level;
+    Object.assign(game.answer, {
+        isNewInCollection: isNew,
+        isMastered,
+        rewards,
+        newLevel: levelAfter > levelBefore ? levelAfter : null
+    });
+}
+
+function playCorrectAnswerEffects(answer, buttonElement) {
+    playCorrectSound();
+    confettiFromElement(buttonElement);
+    const isCategoryComplete = answer.rewards.some(
+        ({ reason }) => reason === "categoryCollected" || reason === "categoryMastered"
+    );
+    if (isCategoryComplete || answer.newLevel) {
+        celebrate();
+    } else if (answer.isMastered) {
+        playMasteredSound();
+    } else if (answer.isNewInCollection) {
+        playNewInCollectionSound();
+    }
+}
+
 function findAnswerButton(title) {
     return [...byId("game-answers").children].find((buttonElement) => buttonElement.dataset.title === title);
 }
@@ -69,7 +115,7 @@ function handleAnswer(store, title) {
     const isCorrect = store.update(() => {
         const correct = answerQuestion(game, title);
         if (correct) {
-            game.answer.isNewInCollection = addToCollection(game.question.image, game.variant).isNew;
+            rewardCorrectAnswer(game);
             // Save as we go, so records are kept even if the game is left midway
             saveRecordsIfImproved(game);
         }
@@ -77,20 +123,15 @@ function handleAnswer(store, title) {
     });
 
     if (isCorrect) {
-        playCorrectSound();
-        confettiFromElement(findAnswerButton(title));
-        if (game.answer.isNewInCollection) {
-            const { collected, total } = getCollectionProgress(game.type);
-            if (collected === total) {
-                // The whole category is collected
-                celebrate();
-            } else {
-                playNewInCollectionSound();
-            }
-        }
+        playCorrectAnswerEffects(game.answer, findAnswerButton(title));
     } else {
         playWrongSound();
     }
+    const delay = !isCorrect
+        ? GAME_DELAY_AFTER_WRONG_MS
+        : game.answer.newLevel
+          ? GAME_DELAY_AFTER_LEVEL_UP_MS
+          : GAME_DELAY_AFTER_CORRECT_MS;
 
     nextQuestionTimeoutId = setTimeout(
         () => {
@@ -103,7 +144,7 @@ function handleAnswer(store, title) {
                 store.update(() => nextQuestion(game));
             }
         },
-        isCorrect ? GAME_DELAY_AFTER_CORRECT_MS : GAME_DELAY_AFTER_WRONG_MS
+        delay
     );
 }
 
@@ -178,14 +219,28 @@ function renderAnswer(game) {
         buttonElement.classList.toggle("wrong", isWrong);
         buttonElement.classList.toggle("faded", Boolean(answer) && !isCorrect && !isWrong);
 
-        const hasBadge = Boolean(buttonElement.querySelector(".new-in-collection-badge"));
-        if (isCorrect && answer.isNewInCollection && !hasBadge) {
-            const badgeElement = document.createElement("span");
-            badgeElement.classList.add("new-in-collection-badge");
-            badgeElement.textContent = "★ Ny!";
-            buttonElement.appendChild(badgeElement);
+        const hasBadge = Boolean(buttonElement.querySelector(".xp-badge"));
+        if (isCorrect && answer.isCorrect && !hasBadge) {
+            buttonElement.appendChild(createXpBadge(answer));
         }
     });
+    byId("game-level-up").textContent = answer?.newLevel ? `Nivå ${answer.newLevel}!` : "";
+}
+
+// E.g. "+37 ★ Ny!": the XP for the answer, and what it did for the collection
+function createXpBadge(answer) {
+    const badgeElement = document.createElement("span");
+    badgeElement.classList.add("xp-badge");
+    let text = `+${sumXp(answer.rewards)}`;
+    if (answer.isMastered) {
+        text += " ★★ Mestret!";
+        badgeElement.classList.add("mastered");
+    } else if (answer.isNewInCollection) {
+        text += " ★ Ny!";
+        badgeElement.classList.add("new");
+    }
+    badgeElement.textContent = text;
+    return badgeElement;
 }
 
 function renderGameOver(game) {
@@ -194,6 +249,9 @@ function renderGameOver(game) {
     byId("game-over-streak").textContent = game.bestStreak;
     byId("game-over-high-score").textContent = records.highScore;
     byId("game-over-longest-streak").textContent = records.longestStreak;
+    byId("game-over-xp").textContent = `+${game.xpEarned}`;
+    const { level } = getLevelProgress(getStoredXp());
+    byId("game-over-level").textContent = level > game.levelAtStart ? `⬆ ${level}` : level;
     setHidden(byId("game-over-new-record"), !isNewRecord(game));
 }
 

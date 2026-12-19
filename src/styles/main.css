@@ -537,7 +537,8 @@ button {
                 padding: 8px;
                 font-size: 20px;
             }
-            .new-in-collection-badge {
+            /* The XP for a correct answer, e.g. "+37 ★ Ny!" */
+            .xp-badge {
                 position: absolute;
                 top: -8px;
                 right: -4px;
@@ -545,15 +546,47 @@ button {
                 border-radius: 12px;
                 font-size: 16px;
                 font-weight: 700;
+                white-space: nowrap;
                 color: #000;
-                background-color: #fdd663;
+                background-color: var(--text-white);
                 box-shadow: 0 1px 4px rgba(0, 0, 0, 0.5);
                 animation: pop 600ms ease-out;
+                &.new {
+                    background-color: #fdd663;
+                }
+                &.mastered {
+                    background: linear-gradient(135deg, #fdd663, #f4c702 50%, #ffb300);
+                    box-shadow: 0 0 10px rgba(253, 214, 99, 0.8);
+                }
             }
         }
     }
     .game-question-title {
         display: none;
+    }
+    /* "Nivå 5!" in the middle of the screen. Empty most of the time, but kept in place as a live region. */
+    .game-level-up {
+        position: absolute;
+        top: 35%;
+        left: 0;
+        right: 0;
+        /* Centered with margins, since the pop animation uses transform */
+        width: fit-content;
+        margin: 0 auto;
+        padding: 12px 28px;
+        border-radius: 16px;
+        font-size: 40px;
+        font-weight: 700;
+        white-space: nowrap;
+        color: #000;
+        background: linear-gradient(135deg, #fdd663, #f4c702 50%, #ffb300);
+        box-shadow: 0 0 24px rgba(253, 214, 99, 0.8);
+        pointer-events: none;
+        animation: pop 600ms ease-out;
+        &:empty {
+            opacity: 0;
+            animation: none;
+        }
     }
     &.guess-logo {
         .game-image-container {

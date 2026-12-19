@@ -92,6 +92,8 @@
                 <img id="game-image" class="game-image" />
             </div>
             <div id="game-answers" class="game-answers"></div>
+            <!-- Shows "Nivå 5!" when an answer gives a new level. A live region, so screen readers say it too. -->
+            <div id="game-level-up" class="game-level-up" role="status"></div>
             <dialog id="game-over" class="dialog game-over" aria-labelledby="game-over-title">
                 <h2 id="game-over-title" class="dialog-title">Ferdig!</h2>
                 <div id="game-over-new-record" class="game-over-new-record hidden">🎉 Ny rekord! 🎉</div>
@@ -104,6 +106,10 @@
                     <dd id="game-over-high-score"></dd>
                     <dt>Rekord på rad</dt>
                     <dd id="game-over-longest-streak"></dd>
+                    <dt>XP</dt>
+                    <dd id="game-over-xp"></dd>
+                    <dt>Nivå</dt>
+                    <dd id="game-over-level"></dd>
                 </dl>
                 <div class="dialog-buttons">
                     <button id="game-over-play-again-button" class="dialog-button primary" autofocus>Spill igjen</button>

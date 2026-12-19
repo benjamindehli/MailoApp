@@ -22,14 +22,19 @@ export function createGame(type, variant, imagesOfType, recordsAtStart) {
         deckIndex: 0,
         // { image, options }: the logo asked for and the answers to choose from
         question: null,
-        // { title, isCorrect, isNewInCollection }: set when the question is answered, until the next one
+        // { title, isCorrect, isNewInCollection, isMastered, rewards, newLevel }: set when the question is
+        // answered, until the next one. rewards is the XP list from getCorrectAnswerXp in progression.js,
+        // and newLevel the level reached if the answer gave enough XP for a new level.
         answer: null,
         score: 0,
         streak: 0,
         bestStreak: 0,
         lives: GAME_LIVES,
         isOver: false,
-        recordsAtStart
+        recordsAtStart,
+        // XP earned in this game, and the player's level when it started, for the summary at the end
+        xpEarned: 0,
+        levelAtStart: 1
     };
 }
 
@@ -88,7 +93,7 @@ export function nextQuestion(game, getSimilarImages) {
 // Returns true if the answer was correct
 export function answerQuestion(game, title) {
     const isCorrect = title === game.question.image.title;
-    game.answer = { title, isCorrect, isNewInCollection: false };
+    game.answer = { title, isCorrect, isNewInCollection: false, isMastered: false, rewards: [], newLevel: null };
     if (isCorrect) {
         game.score++;
         game.streak++;

@@ -26,7 +26,8 @@ const NOTE = {
     E5: 659.25,
     G5: 783.99,
     C6: 1046.5,
-    E6: 1318.51
+    E6: 1318.51,
+    G6: 1567.98
 };
 
 let audioContext = null;
@@ -84,6 +85,18 @@ export function playNewInCollectionSound() {
         [
             [NOTE.C6, 0.32, 0.15],
             [NOTE.E6, 0.4, 0.3]
+        ],
+        { type: "sine", volume: 0.08 }
+    );
+}
+
+// A logo caught in both games: the collection sound, one step higher
+export function playMasteredSound() {
+    playNotes(
+        [
+            [NOTE.C6, 0.32, 0.12],
+            [NOTE.E6, 0.4, 0.12],
+            [NOTE.G6, 0.48, 0.35]
         ],
         { type: "sine", volume: 0.08 }
     );

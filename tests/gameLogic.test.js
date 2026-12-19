@@ -128,7 +128,14 @@ describe("answerQuestion", () => {
         assert.equal(game.streak, 1);
         assert.equal(game.bestStreak, 1);
         assert.equal(game.lives, GAME_LIVES);
-        assert.deepEqual(game.answer, { title: game.question.image.title, isCorrect: true, isNewInCollection: false });
+        assert.deepEqual(game.answer, {
+            title: game.question.image.title,
+            isCorrect: true,
+            isNewInCollection: false,
+            isMastered: false,
+            rewards: [],
+            newLevel: null
+        });
     });
 
     test("a wrong answer costs a life and ends the streak, but keeps the best streak", () => {
