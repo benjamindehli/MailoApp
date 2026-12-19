@@ -105,6 +105,10 @@ button {
     .image-types-menu {
         width: 95dvw;
         max-width: 500px;
+        /* Wide enough for the name and the three buttons side by side, see .image-type */
+        @media screen and (min-width: 680px) {
+            max-width: 680px;
+        }
         margin: 0;
         padding: 0;
         list-style: none;
@@ -120,6 +124,20 @@ button {
         /* Room for all four categories and the settings on short phones */
         @media screen and (max-height: 600px) {
             padding: 8px 12px;
+        }
+        /* The buttons go to the right of the name when there is room, and under it on phones */
+        @media screen and (min-width: 680px) {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            .image-type-header {
+                flex: 1;
+                min-width: 0;
+            }
+            .image-type-actions {
+                grid-template-columns: repeat(3, 108px);
+                margin-top: 0;
+            }
         }
     }
     .image-type-header {
