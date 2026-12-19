@@ -92,6 +92,12 @@ describe("logo data", () => {
         }
     });
 
+    test("every category has a label for its guess-the-picture game", () => {
+        for (const imageType of imageTypes) {
+            assert.match(imageType.guessImageLabel ?? "", /^Gjett /, imageType.type);
+        }
+    });
+
     test("every category has enough logos for a full set of answers in the game", () => {
         for (const { type } of imageTypes) {
             assert.ok(filterByType(images, type).length >= 4, type);

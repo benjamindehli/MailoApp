@@ -1,9 +1,14 @@
-// The category menu, with the choice between Øve, Spill and Samling
+// The menu: one row per category, with buttons for the two games and the collection
 
 import { imageTypes, getImageTypeUrl } from "../dataHelpers.js";
 import { isEffectEnabled, setEffectEnabled, playCorrectSound, confettiFromElement } from "../effects.js";
 import { navigateTo } from "../router.js";
-import { getStoredSettings, saveStoredSettings, getStoredScores, getCollectionProgressText } from "../storage.js";
+import {
+    GAME_VARIANT_GUESS_NAME,
+    GAME_VARIANT_GUESS_LOGO,
+    getStoredScores,
+    getCollectionProgressText
+} from "../storage.js";
 import { byId, setHidden, setPressed } from "./dom.js";
 
 const EFFECT_NAMES = { sound: "Lyd", confetti: "Konfetti" };
@@ -14,60 +19,69 @@ export function showMenu(store) {
     });
 }
 
-function createCategoryButton(imageType) {
-    const buttonElement = document.createElement("button");
-    buttonElement.classList.add("image-type-button");
-    buttonElement.dataset.type = imageType.type;
+function createElement(tagName, className, textContent = "") {
+    const element = document.createElement(tagName);
+    element.classList.add(className);
+    element.textContent = textContent;
+    return element;
+}
 
-    const iconElement = document.createElement("img");
-    iconElement.setAttribute("src", getImageTypeUrl(imageType));
-    iconElement.setAttribute("alt", "");
-    iconElement.classList.add("image-type-icon");
-
-    const titleElement = document.createElement("span");
-    titleElement.textContent = imageType.title;
-    titleElement.classList.add("image-type-title");
-
-    const recordElement = document.createElement("span");
-    recordElement.classList.add("image-type-record");
-
-    const collectionElement = document.createElement("span");
-    collectionElement.classList.add("image-type-collection");
-
-    const textElement = document.createElement("span");
-    textElement.classList.add("image-type-text");
-    textElement.append(titleElement, recordElement, collectionElement);
-
-    buttonElement.append(iconElement, textElement);
+// route: where the button leads. The visible label is short, so the category is added for screen readers.
+function createActionButton(imageType, label, route) {
+    const buttonElement = createElement("button", "image-type-action");
+    buttonElement.dataset.route = JSON.stringify(route);
+    buttonElement.dataset.label = `${label}, ${imageType.title}`;
+    buttonElement.append(createElement("span", "image-type-action-label", label));
+    if (route.screen === "game") {
+        buttonElement.append(createElement("span", "image-type-action-record"));
+    }
     return buttonElement;
 }
 
-function openCategory(type) {
-    const { mode, gameVariant } = getStoredSettings();
-    navigateTo(mode === "game" ? { screen: mode, type, variant: gameVariant } : { screen: mode, type });
+function createCategoryRow(imageType) {
+    const { type } = imageType;
+    const rowElement = createElement("li", "image-type");
+    rowElement.dataset.type = type;
+
+    const iconElement = createElement("img", "image-type-icon");
+    iconElement.setAttribute("src", getImageTypeUrl(imageType));
+    iconElement.setAttribute("alt", "");
+
+    const textElement = createElement("div", "image-type-text");
+    textElement.append(
+        createElement("h2", "image-type-title", imageType.title),
+        createElement("span", "image-type-collection")
+    );
+
+    const headerElement = createElement("div", "image-type-header");
+    headerElement.append(iconElement, textElement);
+
+    const actionsElement = createElement("div", "image-type-actions");
+    actionsElement.append(
+        createActionButton(imageType, "Gjett navn", { screen: "game", type, variant: GAME_VARIANT_GUESS_NAME }),
+        createActionButton(imageType, imageType.guessImageLabel, {
+            screen: "game",
+            type,
+            variant: GAME_VARIANT_GUESS_LOGO
+        }),
+        createActionButton(imageType, "Samling", { screen: "collection", type })
+    );
+
+    rowElement.append(headerElement, actionsElement);
+    return rowElement;
 }
 
 export function initMenu(store) {
     const menuElement = byId("image-types-menu");
-    // The categories never change, so the buttons are made once. renderMenu fills in records and progress.
-    menuElement.append(...imageTypes.map(createCategoryButton));
+    // The categories never change, so the rows are made once. renderMenu fills in records and progress.
+    menuElement.append(...imageTypes.map(createCategoryRow));
     menuElement.addEventListener("click", (event) => {
-        const buttonElement = event.target.closest(".image-type-button");
+        const buttonElement = event.target.closest(".image-type-action");
         if (buttonElement) {
-            openCategory(buttonElement.dataset.type);
+            navigateTo(JSON.parse(buttonElement.dataset.route));
         }
     });
 
-    document.querySelectorAll(".mode-button").forEach((buttonElement) => {
-        buttonElement.addEventListener("click", () => {
-            store.update(() => saveStoredSettings({ mode: buttonElement.dataset.mode }));
-        });
-    });
-    document.querySelectorAll(".variant-button").forEach((buttonElement) => {
-        buttonElement.addEventListener("click", () => {
-            store.update(() => saveStoredSettings({ gameVariant: buttonElement.dataset.variant }));
-        });
-    });
     document.querySelectorAll(".effect-button").forEach((buttonElement) => {
         buttonElement.addEventListener("click", () => {
             const effect = buttonElement.dataset.effect;
@@ -89,31 +103,28 @@ export function renderMenu(state) {
     if (!isVisible) {
         return;
     }
-    const { mode, gameVariant } = getStoredSettings();
 
-    document.querySelectorAll(".mode-button").forEach((buttonElement) => {
-        setPressed(buttonElement, buttonElement.dataset.mode === mode);
-    });
-    document.querySelectorAll(".variant-button").forEach((buttonElement) => {
-        setPressed(buttonElement, buttonElement.dataset.variant === gameVariant);
-    });
+    byId("image-types-menu")
+        .querySelectorAll(".image-type")
+        .forEach((rowElement) => {
+            const type = rowElement.dataset.type;
+            rowElement.querySelector(".image-type-collection").textContent = getCollectionProgressText(type);
+            rowElement.querySelectorAll(".image-type-action").forEach((buttonElement) => {
+                const route = JSON.parse(buttonElement.dataset.route);
+                let ariaLabel = buttonElement.dataset.label;
+                if (route.screen === "game") {
+                    const { highScore } = getStoredScores(type, route.variant);
+                    buttonElement.querySelector(".image-type-action-record").textContent = `Rekord ${highScore}`;
+                    ariaLabel += `, rekord ${highScore} poeng`;
+                }
+                buttonElement.setAttribute("aria-label", ariaLabel);
+            });
+        });
+
     document.querySelectorAll(".effect-button").forEach((buttonElement) => {
         const effect = buttonElement.dataset.effect;
         const enabled = isEffectEnabled(effect);
         buttonElement.textContent = `${EFFECT_NAMES[effect]}: ${enabled ? "På" : "Av"}`;
         setPressed(buttonElement, enabled);
-    });
-    setHidden(byId("variant-switch"), mode !== "game");
-    setHidden(byId("effects-switch"), mode !== "game");
-
-    const menuElement = byId("image-types-menu");
-    menuElement.classList.toggle("game-mode", mode === "game");
-    menuElement.classList.toggle("collection-mode", mode === "collection");
-    menuElement.querySelectorAll(".image-type-button").forEach((buttonElement) => {
-        const type = buttonElement.dataset.type;
-        const records = getStoredScores(type, gameVariant);
-        buttonElement.querySelector(".image-type-record").textContent =
-            `Rekord: ${records.highScore} poeng · ${records.longestStreak} på rad`;
-        buttonElement.querySelector(".image-type-collection").textContent = getCollectionProgressText(type);
     });
 }

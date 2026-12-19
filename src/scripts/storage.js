@@ -2,13 +2,11 @@ import { images, filterByType } from "./dataHelpers.js";
 
 export const GAME_VARIANT_GUESS_NAME = "guess-name";
 export const GAME_VARIANT_GUESS_LOGO = "guess-logo";
-const GAME_VARIANTS = [GAME_VARIANT_GUESS_NAME, GAME_VARIANT_GUESS_LOGO];
-const MODES = ["training", "game", "collection"];
 
 // Everything the app saves is kept in one object in localStorage:
 // {
 //     version: 1,
-//     settings: { mode, gameVariant, sound, confetti },
+//     settings: { sound, confetti },
 //     scores: { [type]: { [variant]: { highScore, longestStreak } } },
 //     collection: ["fylke_agder", ...]
 // }
@@ -61,8 +59,6 @@ export function normalizeStoredData(data) {
     return {
         version: STORAGE_VERSION,
         settings: {
-            mode: MODES.includes(settings.mode) ? settings.mode : MODES[0],
-            gameVariant: GAME_VARIANTS.includes(settings.gameVariant) ? settings.gameVariant : GAME_VARIANTS[0],
             sound: typeof settings.sound === "boolean" ? settings.sound : true,
             confetti: typeof settings.confetti === "boolean" ? settings.confetti : null
         },

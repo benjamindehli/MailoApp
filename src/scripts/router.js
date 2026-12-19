@@ -1,16 +1,16 @@
 // Each screen has its own address after # in the URL, so the back button (and the back gesture on phones)
 // goes back to the menu instead of closing the app, and a category can be linked to directly:
 //     #/                          the menu
-//     #/ove/fylke                 Øve with Fylkesvåpen
-//     #/spill/fylke/gjett-logo    Spill "Gjett logo" with Fylkesvåpen
+//     #/spill/fylke/gjett-navn    "Gjett navn" with Fylkesvåpen
+//     #/spill/fylke/gjett-logo    "Gjett våpen" with Fylkesvåpen (guess the picture: logo, arms or flag)
 //     #/samling/fylke             Samling for Fylkesvåpen
 //
-// A route is an object: { screen: "menu" } or { screen: "training" | "game" | "collection", type, variant }
+// A route is an object: { screen: "menu" }, { screen: "game", type, variant } or { screen: "collection", type }
 
 import { getImageType } from "./dataHelpers.js";
 import { GAME_VARIANT_GUESS_NAME, GAME_VARIANT_GUESS_LOGO } from "./storage.js";
 
-const SCREEN_PATHS = { training: "ove", game: "spill", collection: "samling" };
+const SCREEN_PATHS = { game: "spill", collection: "samling" };
 const VARIANT_PATHS = { [GAME_VARIANT_GUESS_NAME]: "gjett-navn", [GAME_VARIANT_GUESS_LOGO]: "gjett-logo" };
 
 const MENU_ROUTE = { screen: "menu" };

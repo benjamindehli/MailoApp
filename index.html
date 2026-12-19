@@ -24,69 +24,11 @@
     <body>
         <main id="image-types-menu-screen" class="image-types-menu-screen">
             <div class="menu-container">
-                <div class="mode-switch" role="group" aria-label="Velg modus">
-                    <button class="switch-button mode-button" data-mode="training">Øve</button>
-                    <button class="switch-button mode-button" data-mode="game">Spill</button>
-                    <button class="switch-button mode-button" data-mode="collection">Samling</button>
-                </div>
-                <div id="variant-switch" class="mode-switch variant-switch hidden" role="group" aria-label="Velg spill">
-                    <button class="switch-button variant-button" data-variant="guess-name">Gjett navn</button>
-                    <button class="switch-button variant-button" data-variant="guess-logo">Gjett logo</button>
-                </div>
-                <nav id="image-types-menu" class="image-types-menu"></nav>
-                <div id="effects-switch" class="mode-switch effects-switch hidden" role="group" aria-label="Lyd og konfetti">
+                <ul id="image-types-menu" class="image-types-menu" aria-label="Kategorier"></ul>
+                <div class="effects-switch" role="group" aria-label="Lyd og konfetti">
                     <button class="switch-button effect-button" data-effect="sound"></button>
                     <button class="switch-button effect-button" data-effect="confetti"></button>
                 </div>
-            </div>
-        </main>
-        <main id="image-screen" class="hidden">
-            <nav id="main-navigation-bar" class="main-navigation-bar">
-                <button id="show-image-types-menu-screen" aria-label="Kategori">
-                    <img src="src/assets/icons/list.svg" alt="" />
-                    <span class="label-text">Kategori</span>
-                </button>
-                <!-- The label says what pressing the button does, so it changes with the setting -->
-                <button id="toggle-image-order" class="toggle-icon">
-                    <img src="src/assets/icons/shuffle.svg" alt="" class="icon-checked" />
-                    <img src="src/assets/icons/sort_by_alpha.svg" alt="" class="icon-unchecked" />
-                    <span class="label-text label-checked">Tilfeldig</span>
-                    <span class="label-text label-unchecked">Alfabetisk</span>
-                </button>
-                <button id="toggle-image-title" class="toggle-icon">
-                    <img src="src/assets/icons/visibility_off.svg" alt="" class="icon-checked" />
-                    <img src="src/assets/icons/visibility_on.svg" alt="" class="icon-unchecked" />
-                    <span class="label-text label-checked">Skjul navn</span>
-                    <span class="label-text label-unchecked">Vis navn</span>
-                </button>
-                <button id="toggle-multiple-images" class="toggle-icon">
-                    <img src="src/assets/icons/image.svg" alt="" class="icon-checked" />
-                    <img src="src/assets/icons/gallery.svg" alt="" class="icon-unchecked" />
-                    <span class="label-text label-checked">Vis ett</span>
-                    <span class="label-text label-unchecked">Vis alle</span>
-                </button>
-            </nav>
-            <div id="image-preview-container" class="image-preview-container">
-                <img id="image-preview" class="image-preview" />
-            </div>
-            <nav id="image-navigation-bar" class="image-navigation-bar">
-                <button id="previous-image-button" aria-label="Forrige">
-                    <img src="src/assets/icons/arrow_left.svg" alt="" />
-                    <span class="label-text">Forrige</span>
-                </button>
-                <div class="image-info">
-                    <div id="image-title" class="image-title hidden"></div>
-                    <div id="progress">
-                        <span id="current-image-number"></span>/<span id="total-image-number"></span>
-                    </div>
-                </div>
-                <button id="next-image-button" aria-label="Neste">
-                    <img src="src/assets/icons/arrow_right.svg" alt="" />
-                    <span class="label-text">Neste</span>
-                </button>
-            </nav>
-            <div id="image-list-preview-container" class="image-list-preview-container hidden">
-                <div id="image-list-preview" class="image-list-preview"></div>
             </div>
         </main>
         <main id="collection-screen" class="collection-screen hidden">

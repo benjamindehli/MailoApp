@@ -6,16 +6,8 @@
 
 export function createInitialState() {
     return {
-        // "menu", "training", "game" or "collection"
+        // "menu", "game" or "collection"
         screen: "menu",
-        training: {
-            type: null,
-            images: [],
-            index: 0,
-            sortAlphabetically: false,
-            showTitle: false,
-            showAll: false
-        },
         // See createGame in gameLogic.js. null when no game is running.
         game: null,
         collection: {

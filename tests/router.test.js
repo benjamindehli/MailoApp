@@ -18,7 +18,6 @@ describe("routes", () => {
 
     test("every screen, category and game variant has an address that leads back to it", () => {
         const routes = imageTypes.flatMap(({ type }) => [
-            { screen: "training", type },
             { screen: "collection", type },
             { screen: "game", type, variant: "guess-name" },
             { screen: "game", type, variant: "guess-logo" }
@@ -29,7 +28,6 @@ describe("routes", () => {
     });
 
     test("uses Norwegian words in the address", () => {
-        assert.equal(getRouteHash({ screen: "training", type: "fylke" }), "#/ove/fylke");
         assert.equal(
             getRouteHash({ screen: "game", type: "fylke", variant: "guess-logo" }),
             "#/spill/fylke/gjett-logo"
@@ -42,18 +40,19 @@ describe("routes", () => {
     });
 
     test("allows a slash at the end", () => {
-        assert.deepEqual(parseRoute("#/ove/fylke/"), { screen: "training", type: "fylke" });
+        assert.deepEqual(parseRoute("#/samling/fylke/"), { screen: "collection", type: "fylke" });
     });
 
     test("unknown addresses are not routes", () => {
         const invalid = [
-            "#/ove",
-            "#/ove/finnes-ikke",
-            "#/ove/fylke/ekstra",
+            // Øve was removed, so old links to it lead to the menu
+            "#/ove/fylke",
+            "#/samling",
+            "#/samling/finnes-ikke",
             "#/samling/fylke/gjett-logo",
             "#/spill/fylke/gjett-noe",
             "#/spill/fylke/gjett-logo/ekstra",
-            "#/training/fylke"
+            "#/collection/fylke"
         ];
         for (const hash of invalid) {
             assert.equal(parseRoute(hash), null, hash);

@@ -15,7 +15,7 @@ import {
 
 const DEFAULT_DATA = {
     version: 1,
-    settings: { mode: "training", gameVariant: "guess-name", sound: true, confetti: null },
+    settings: { sound: true, confetti: null },
     scores: {},
     collection: []
 };
@@ -30,7 +30,7 @@ describe("loadStoredData", () => {
     test("gives back the data that was saved", () => {
         const data = {
             version: 1,
-            settings: { mode: "game", gameVariant: "guess-logo", sound: false, confetti: true },
+            settings: { sound: false, confetti: true },
             scores: {
                 fylke: {
                     "guess-name": { highScore: 7, longestStreak: 4 },
@@ -50,13 +50,13 @@ describe("loadStoredData", () => {
 describe("normalizeStoredData", () => {
     test("replaces invalid values with defaults and drops invalid entries", () => {
         const data = normalizeStoredData({
-            settings: { mode: "unknown", gameVariant: "guess-logo", sound: "yes", confetti: false },
+            settings: { mode: "game", sound: "yes", confetti: false },
             scores: { a: 5, b: { "guess-name": { highScore: "3" } } },
             collection: [1, "fylke_oslo", null]
         });
         assert.deepEqual(data, {
             version: 1,
-            settings: { mode: "training", gameVariant: "guess-logo", sound: true, confetti: false },
+            settings: { sound: true, confetti: false },
             scores: { b: { "guess-name": { highScore: 3, longestStreak: 0 } } },
             collection: ["fylke_oslo"]
         });
@@ -73,8 +73,7 @@ describe("saving with localStorage", () => {
     const saved = () => JSON.parse(globalThis.localStorage.getItem("mailoapp"));
 
     test("settings, records and the collection are saved in the one object", () => {
-        saveStoredSettings({ mode: "game", sound: false });
-        assert.equal(getStoredSettings().mode, "game");
+        saveStoredSettings({ sound: false });
         assert.equal(getStoredSettings().sound, false);
 
         saveStoredScores("fylke", "guess-logo", { highScore: 5, longestStreak: 3 });
@@ -84,14 +83,14 @@ describe("saving with localStorage", () => {
         assert.equal(addToCollection({ type: "fylke", key: "agder" }), true);
         assert.equal(addToCollection({ type: "fylke", key: "agder" }), false, "already collected");
 
-        assert.deepEqual(saved().settings, { ...DEFAULT_DATA.settings, mode: "game", sound: false });
+        assert.deepEqual(saved().settings, { ...DEFAULT_DATA.settings, sound: false });
         assert.deepEqual(saved().scores.fylke["guess-logo"], { highScore: 5, longestStreak: 3 });
         assert.ok(saved().collection.includes("fylke_agder"));
     });
 
     test("invalid settings are not saved", () => {
-        saveStoredSettings({ mode: "unknown" });
-        assert.notEqual(getStoredSettings().mode, "unknown");
+        saveStoredSettings({ confetti: "lots" });
+        assert.equal(getStoredSettings().confetti, null);
     });
 
     test("resetting a category removes its records and collected logos, and nothing else", () => {
