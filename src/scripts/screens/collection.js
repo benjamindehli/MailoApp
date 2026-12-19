@@ -1,11 +1,15 @@
-// The "Samling" screen: an album per category. Collected logos are shown with their name,
-// the rest as dark silhouettes.
+// The "Samling" screen: an album per category. Collected logos are shown with their name and which games
+// they were caught in, mastered ones (caught in both games) with a gold frame, and the rest as dark silhouettes.
 
-import { images, filterByType, sortByTitle, getImageUrl, getImageType } from "../dataHelpers.js";
+import { images, filterByType, sortByTitle, getImageUrl, getImageType, getImageName } from "../dataHelpers.js";
 import { goBackToMenu } from "../router.js";
 import {
+    GAME_VARIANT_GUESS_NAME,
+    GAME_VARIANT_GUESS_LOGO,
     getCollection,
+    getCaughtVariants,
     isCollected,
+    isMastered,
     resetCategoryProgress,
     getCollectionProgress,
     getCollectionProgressText
@@ -43,22 +47,58 @@ export function initCollection(store) {
     });
 }
 
-function createCollectionItem(image, collection) {
+// One mark per game, filled when the logo was caught in that game
+function createCaughtMarks(caughtVariants, imageType) {
+    const marksElement = document.createElement("div");
+    marksElement.classList.add("collection-item-marks");
+    // The alt text of the image says the same, for screen readers
+    marksElement.setAttribute("aria-hidden", "true");
+    const games = [
+        [GAME_VARIANT_GUESS_NAME, "Navn"],
+        [GAME_VARIANT_GUESS_LOGO, getImageName(imageType, true)]
+    ];
+    games.forEach(([variant, label]) => {
+        const markElement = document.createElement("span");
+        markElement.classList.add("collection-item-mark");
+        markElement.classList.toggle("caught", caughtVariants.includes(variant));
+        markElement.textContent = label;
+        marksElement.appendChild(markElement);
+    });
+    return marksElement;
+}
+
+function getCollectionItemAltText(image, caughtVariants, imageType) {
+    if (caughtVariants.length === 0) {
+        return "Ikke samlet ennå";
+    }
+    if (caughtVariants.length === 2) {
+        return `${image.title}, mestret`;
+    }
+    const gameName = caughtVariants[0] === GAME_VARIANT_GUESS_NAME ? "navn" : getImageName(imageType);
+    return `${image.title}, samlet i Gjett ${gameName}`;
+}
+
+function createCollectionItem(image, collection, imageType) {
+    const caughtVariants = getCaughtVariants(image, collection);
     const collected = isCollected(image, collection);
 
     const itemElement = document.createElement("figure");
     itemElement.classList.add("collection-item");
     itemElement.classList.toggle("collected", collected);
+    itemElement.classList.toggle("mastered", isMastered(image, collection));
 
     const imageElement = document.createElement("img");
     imageElement.setAttribute("src", getImageUrl(image));
-    imageElement.setAttribute("alt", collected ? image.title : "Ikke samlet ennå");
+    imageElement.setAttribute("alt", getCollectionItemAltText(image, caughtVariants, imageType));
     imageElement.setAttribute("loading", "lazy");
 
     const captionElement = document.createElement("figcaption");
     captionElement.textContent = collected ? image.title : "?";
 
     itemElement.append(imageElement, captionElement);
+    if (collected) {
+        itemElement.append(createCaughtMarks(caughtVariants, imageType));
+    }
     return itemElement;
 }
 
@@ -85,7 +125,9 @@ export function renderCollection(state) {
     const gridKey = `${type}:${collected}:${mastered}`;
     if (renderedGridKey !== gridKey) {
         const collection = getCollection();
-        const items = sortByTitle(filterByType(images, type)).map((image) => createCollectionItem(image, collection));
+        const items = sortByTitle(filterByType(images, type)).map((image) =>
+            createCollectionItem(image, collection, imageType)
+        );
         byId("collection-grid").replaceChildren(...items);
         renderedGridKey = gridKey;
     }

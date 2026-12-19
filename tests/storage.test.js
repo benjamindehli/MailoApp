@@ -15,8 +15,10 @@ import {
     getCollectionProgress,
     resetCategoryProgress,
     getStoredXp,
-    addStoredXp
+    addStoredXp,
+    getCollectionProgressText
 } from "../src/scripts/storage.js";
+import { images, filterByType } from "../src/scripts/dataHelpers.js";
 
 const DEFAULT_DATA = {
     version: 1,
@@ -144,5 +146,25 @@ describe("saving with localStorage", () => {
         assert.equal(getCollectionProgress("kommune").collected, 1);
         assert.deepEqual(saved().collection, { kommune_bergen: ["guess-name"] });
         assert.equal(getStoredXp(), xp, "XP belongs to the player, not the category");
+    });
+
+    test("the progress text counts collected and mastered logos", () => {
+        resetCategoryProgress("fylke");
+        const [first, second, ...rest] = filterByType(images, "fylke");
+        assert.equal(getCollectionProgressText("fylke"), "★ 0 av 15 samlet");
+
+        addToCollection(first, "guess-name");
+        assert.equal(getCollectionProgressText("fylke"), "★ 1 av 15 samlet");
+
+        addToCollection(first, "guess-logo");
+        addToCollection(second, "guess-logo");
+        assert.equal(getCollectionProgressText("fylke"), "★ 2 av 15 samlet · 1\u00a0mestret");
+
+        rest.forEach((image) => addToCollection(image, "guess-name"));
+        assert.equal(getCollectionProgressText("fylke"), "★ Alle 15 samlet · 1\u00a0mestret");
+
+        [second, ...rest].forEach((image) => addToCollection(image, "guess-name"));
+        rest.forEach((image) => addToCollection(image, "guess-logo"));
+        assert.equal(getCollectionProgressText("fylke"), "★★ Alle 15 mestret!");
     });
 });

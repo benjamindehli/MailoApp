@@ -92,9 +92,9 @@ describe("logo data", () => {
         }
     });
 
-    test("every category has a label for its guess-the-picture game", () => {
+    test("every category has a name for its pictures, for the buttons and the collection", () => {
         for (const imageType of imageTypes) {
-            assert.match(imageType.guessImageLabel ?? "", /^Gjett /, imageType.type);
+            assert.match(imageType.imageName ?? "", /^[a-zæøå]+$/, imageType.type);
         }
     });
 

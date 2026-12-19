@@ -1,6 +1,6 @@
 [
-    {"type":"fylke","title":"Fylkesvåpen","guessImageLabel":"Gjett våpen"},
-    {"type":"kommune","title":"Kommunevåpen","guessImageLabel":"Gjett våpen"},
-    {"type":"politisk-parti","title":"Politiske partier","guessImageLabel":"Gjett logo"},
-    {"type":"flagg","title":"Flagg","guessImageLabel":"Gjett flagg"}
+    {"type":"fylke","title":"Fylkesvåpen","imageName":"våpen"},
+    {"type":"kommune","title":"Kommunevåpen","imageName":"våpen"},
+    {"type":"politisk-parti","title":"Politiske partier","imageName":"logo"},
+    {"type":"flagg","title":"Flagg","imageName":"flagg"}
 ]

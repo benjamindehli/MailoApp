@@ -1,6 +1,6 @@
 // The menu: one row per category, with buttons for the two games and the collection
 
-import { imageTypes, getImageTypeUrl } from "../dataHelpers.js";
+import { imageTypes, getImageTypeUrl, getImageName } from "../dataHelpers.js";
 import { isEffectEnabled, setEffectEnabled, playCorrectSound, confettiFromElement } from "../effects.js";
 import { getLevelProgress } from "../progression.js";
 import { navigateTo } from "../router.js";
@@ -61,7 +61,7 @@ function createCategoryRow(imageType) {
     const actionsElement = createElement("div", "image-type-actions");
     actionsElement.append(
         createActionButton(imageType, "Gjett navn", { screen: "game", type, variant: GAME_VARIANT_GUESS_NAME }),
-        createActionButton(imageType, imageType.guessImageLabel, {
+        createActionButton(imageType, `Gjett ${getImageName(imageType)}`, {
             screen: "game",
             type,
             variant: GAME_VARIANT_GUESS_LOGO

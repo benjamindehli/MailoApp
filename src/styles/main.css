@@ -388,8 +388,7 @@ button {
         align-items: flex-start;
         padding: 0 4px;
         text-align: left;
-        .collection-title,
-        .collection-screen-progress {
+        .collection-title {
             max-width: 100%;
             overflow: hidden;
             text-overflow: ellipsis;
@@ -402,8 +401,10 @@ button {
                 font-size: 20px;
             }
         }
+        /* Wraps on narrow screens rather than hiding the mastered count */
         .collection-screen-progress {
             font-size: 14px;
+            line-height: 1.2;
             color: #fdd663;
         }
     }
@@ -443,6 +444,32 @@ button {
                 figcaption {
                     font-size: 18px;
                     opacity: 0.6;
+                }
+            }
+            /* Caught in both games */
+            &.mastered img {
+                padding: 4px;
+                border: 2px solid #fdd663;
+                border-radius: 8px;
+                background-color: rgba(253, 214, 99, 0.15);
+                box-shadow: 0 0 10px rgba(253, 214, 99, 0.6);
+            }
+            .collection-item-marks {
+                display: flex;
+                gap: 4px;
+                margin-top: 4px;
+            }
+            .collection-item-mark {
+                padding: 1px 6px;
+                border: 1px solid rgba(255, 255, 255, 0.5);
+                border-radius: 8px;
+                font-size: 11px;
+                color: rgba(255, 255, 255, 0.6);
+                &.caught {
+                    border-color: #fdd663;
+                    background-color: #fdd663;
+                    color: #000;
+                    font-weight: 700;
                 }
             }
         }

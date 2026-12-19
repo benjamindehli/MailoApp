@@ -219,7 +219,13 @@ export function addStoredXp(amount) {
     saveStoredData();
 }
 
+// E.g. "★ 8 av 15 samlet · 3 mestret", "★ Alle 15 samlet · 3 mestret" or "★★ Alle 15 mestret!"
 export function getCollectionProgressText(type) {
-    const { collected, total } = getCollectionProgress(type);
-    return collected === total ? `★ Alle ${total} samlet!` : `★ ${collected} av ${total} samlet`;
+    const { collected, mastered, total } = getCollectionProgress(type);
+    if (mastered === total) {
+        return `★★ Alle ${total} mestret!`;
+    }
+    const collectedText = collected === total ? `★ Alle ${total} samlet` : `★ ${collected} av ${total} samlet`;
+    // A non-breaking space keeps "3 mestret" together when the text wraps
+    return mastered > 0 ? `${collectedText} · ${mastered}\u00a0mestret` : collectedText;
 }
