@@ -1,5 +1,6 @@
 [
     {"type":"fylke","title":"Fylkesvåpen"},
     {"type":"kommune","title":"Kommunevåpen"},
-    {"type":"politisk-parti","title":"Politiske partier"}
+    {"type":"politisk-parti","title":"Politiske partier"},
+    {"type":"flagg","title":"Flagg"}
 ]

@@ -97,7 +97,8 @@ button {
 .image-types-menu-screen {
     display: grid;
     justify-content: center;
-    align-content: center;
+    /* safe: if the menu is taller than the screen, it starts at the top and scrolls, instead of being cut off */
+    align-content: safe center;
     height: 100dvh;
     .image-types-menu {
         gap: 8px;
@@ -110,6 +111,10 @@ button {
             width: 95dvw;
             max-width: 500px;
             padding: 16px;
+            /* Room for all four categories and the game settings on short phones */
+            @media screen and (max-height: 600px) {
+                padding: 12px 16px;
+            }
             color: var(--text-white);
             border: none;
             background-color: transparent;
