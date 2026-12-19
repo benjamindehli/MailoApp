@@ -62,8 +62,8 @@ function createCollectionItem(image, collection) {
     return itemElement;
 }
 
-// The grid is only made again when the category or the number of collected logos changes.
-// Logos are only ever added to the collection, or all removed by a reset, so the number is enough.
+// The grid is only made again when the category or the number of collected or mastered logos changes.
+// Logos are only ever added to the collection, or all removed by a reset, so the numbers are enough.
 let renderedGridKey = null;
 
 export function renderCollection(state) {
@@ -81,7 +81,8 @@ export function renderCollection(state) {
     byId("collection-screen-progress").textContent = getCollectionProgressText(type);
     byId("reset-dialog-title").textContent = `Nullstille ${imageType.title}?`;
 
-    const gridKey = `${type}:${getCollectionProgress(type).collected}`;
+    const { collected, mastered } = getCollectionProgress(type);
+    const gridKey = `${type}:${collected}:${mastered}`;
     if (renderedGridKey !== gridKey) {
         const collection = getCollection();
         const items = sortByTitle(filterByType(images, type)).map((image) => createCollectionItem(image, collection));

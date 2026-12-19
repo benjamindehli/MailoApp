@@ -9,15 +9,21 @@ import {
     getStoredScores,
     saveStoredScores,
     addToCollection,
+    getCaughtVariants,
+    isCollected,
+    isMastered,
     getCollectionProgress,
-    resetCategoryProgress
+    resetCategoryProgress,
+    getStoredXp,
+    addStoredXp
 } from "../src/scripts/storage.js";
 
 const DEFAULT_DATA = {
     version: 1,
     settings: { sound: true, confetti: null },
     scores: {},
-    collection: []
+    collection: {},
+    xp: 0
 };
 
 describe("loadStoredData", () => {
@@ -37,7 +43,8 @@ describe("loadStoredData", () => {
                     "guess-logo": { highScore: 3, longestStreak: 2 }
                 }
             },
-            collection: ["fylke_agder"]
+            collection: { fylke_agder: ["guess-name"], fylke_oslo: ["guess-name", "guess-logo"] },
+            xp: 120
         };
         assert.deepEqual(loadStoredData(createFakeStorage({ mailoapp: JSON.stringify(data) })), data);
     });
@@ -52,13 +59,15 @@ describe("normalizeStoredData", () => {
         const data = normalizeStoredData({
             settings: { mode: "game", sound: "yes", confetti: false },
             scores: { a: 5, b: { "guess-name": { highScore: "3" } } },
-            collection: [1, "fylke_oslo", null]
+            collection: { fylke_oslo: ["guess-logo", "unknown", "guess-name"], fylke_agder: [], x: "guess-name" },
+            xp: "-5"
         });
         assert.deepEqual(data, {
             version: 1,
             settings: { sound: true, confetti: false },
             scores: { b: { "guess-name": { highScore: 3, longestStreak: 0 } } },
-            collection: ["fylke_oslo"]
+            collection: { fylke_oslo: ["guess-name", "guess-logo"] },
+            xp: 0
         });
     });
 });
@@ -80,12 +89,37 @@ describe("saving with localStorage", () => {
         assert.deepEqual(getStoredScores("fylke", "guess-logo"), { highScore: 5, longestStreak: 3 });
         assert.deepEqual(getStoredScores("fylke", "guess-name"), { highScore: 0, longestStreak: 0 });
 
-        assert.equal(addToCollection({ type: "fylke", key: "agder" }), true);
-        assert.equal(addToCollection({ type: "fylke", key: "agder" }), false, "already collected");
+        addToCollection({ type: "fylke", key: "agder" }, "guess-name");
+        addStoredXp(35);
 
         assert.deepEqual(saved().settings, { ...DEFAULT_DATA.settings, sound: false });
         assert.deepEqual(saved().scores.fylke["guess-logo"], { highScore: 5, longestStreak: 3 });
-        assert.ok(saved().collection.includes("fylke_agder"));
+        assert.deepEqual(saved().collection.fylke_agder, ["guess-name"]);
+        assert.equal(saved().xp, 35);
+    });
+
+    test("a logo is new the first time it is caught, and mastered when caught in both games", () => {
+        const image = { type: "fylke", key: "innlandet" };
+        assert.equal(isCollected(image), false);
+
+        assert.deepEqual(addToCollection(image, "guess-logo"), { isNew: true, isMastered: false });
+        assert.equal(isCollected(image), true);
+        assert.equal(isMastered(image), false);
+
+        assert.deepEqual(addToCollection(image, "guess-logo"), { isNew: false, isMastered: false }, "same game again");
+
+        assert.deepEqual(addToCollection(image, "guess-name"), { isNew: false, isMastered: true });
+        assert.equal(isMastered(image), true);
+        assert.deepEqual(getCaughtVariants(image), ["guess-name", "guess-logo"]);
+
+        assert.deepEqual(addToCollection(image, "guess-name"), { isNew: false, isMastered: false }, "already mastered");
+    });
+
+    test("XP adds up", () => {
+        const before = getStoredXp();
+        addStoredXp(10);
+        addStoredXp(25);
+        assert.equal(getStoredXp(), before + 35);
     });
 
     test("invalid settings are not saved", () => {
@@ -96,15 +130,19 @@ describe("saving with localStorage", () => {
     test("resetting a category removes its records and collected logos, and nothing else", () => {
         saveStoredScores("fylke", "guess-name", { highScore: 5, longestStreak: 3 });
         saveStoredScores("kommune", "guess-name", { highScore: 9, longestStreak: 9 });
-        addToCollection({ type: "fylke", key: "oslo" });
-        addToCollection({ type: "kommune", key: "bergen" });
+        addToCollection({ type: "fylke", key: "oslo" }, "guess-name");
+        addToCollection({ type: "fylke", key: "oslo" }, "guess-logo");
+        addToCollection({ type: "kommune", key: "bergen" }, "guess-name");
+        assert.deepEqual(getCollectionProgress("fylke"), { collected: 3, mastered: 2, total: 15 });
+        const xp = getStoredXp();
 
         resetCategoryProgress("fylke");
 
         assert.deepEqual(getStoredScores("fylke", "guess-name"), { highScore: 0, longestStreak: 0 });
-        assert.equal(getCollectionProgress("fylke").collected, 0);
+        assert.deepEqual(getCollectionProgress("fylke"), { collected: 0, mastered: 0, total: 15 });
         assert.deepEqual(getStoredScores("kommune", "guess-name"), { highScore: 9, longestStreak: 9 });
         assert.equal(getCollectionProgress("kommune").collected, 1);
-        assert.deepEqual(saved().collection, ["kommune_bergen"]);
+        assert.deepEqual(saved().collection, { kommune_bergen: ["guess-name"] });
+        assert.equal(getStoredXp(), xp, "XP belongs to the player, not the category");
     });
 });

@@ -69,7 +69,7 @@ function handleAnswer(store, title) {
     const isCorrect = store.update(() => {
         const correct = answerQuestion(game, title);
         if (correct) {
-            game.answer.isNewInCollection = addToCollection(game.question.image);
+            game.answer.isNewInCollection = addToCollection(game.question.image, game.variant).isNew;
             // Save as we go, so records are kept even if the game is left midway
             saveRecordsIfImproved(game);
         }
