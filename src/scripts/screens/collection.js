@@ -1,5 +1,6 @@
 // The "Samling" screen: an album per category. Collected logos are shown with their name and which games
 // they were caught in, mastered ones (caught in both games) with a gold frame, and the rest as dark silhouettes.
+// Tapping a collected logo shows it larger, with when it was first caught in each game.
 
 import { images, filterByType, sortByTitle, getImageUrl, getImageType, getImageName } from "../dataHelpers.js";
 import { goBack, PROFILE_ROUTE } from "../router.js";
@@ -8,6 +9,7 @@ import {
     GAME_VARIANT_GUESS_LOGO,
     getCollection,
     getCaughtVariants,
+    getCaughtDates,
     isCollected,
     isMastered,
     resetCategoryProgress,
@@ -20,6 +22,7 @@ export function openCollection(store, type) {
     store.update((state) => {
         state.collection.type = type;
         state.collection.isResetDialogOpen = false;
+        state.collection.detailImageKey = null;
         state.screen = "collection";
     });
     byId("collection-grid-container").scrollTop = 0;
@@ -28,6 +31,13 @@ export function openCollection(store, type) {
 function setResetDialogOpen(store, isOpen) {
     store.update(({ collection }) => {
         collection.isResetDialogOpen = isOpen;
+    });
+}
+
+// imageKey: the logo to show in the detail dialog, or null to close it
+function setDetailImage(store, imageKey) {
+    store.update(({ collection }) => {
+        collection.detailImageKey = imageKey;
     });
 }
 
@@ -43,6 +53,26 @@ export function initCollection(store) {
     byId("reset-dialog").addEventListener("close", () => {
         if (store.state.collection.isResetDialogOpen) {
             setResetDialogOpen(store, false);
+        }
+    });
+
+    byId("collection-grid").addEventListener("click", (event) => {
+        const itemElement = event.target.closest("button.collection-item");
+        if (itemElement) {
+            setDetailImage(store, itemElement.dataset.key);
+        }
+    });
+    const detailElement = byId("collection-detail");
+    byId("collection-detail-close-button").addEventListener("click", () => setDetailImage(store, null));
+    // A click on the dialog element itself, and not on anything inside it, is a click on the backdrop
+    detailElement.addEventListener("click", (event) => {
+        if (event.target === detailElement) {
+            setDetailImage(store, null);
+        }
+    });
+    detailElement.addEventListener("close", () => {
+        if (store.state.collection.detailImageKey !== null) {
+            setDetailImage(store, null);
         }
     });
 }
@@ -67,10 +97,7 @@ function createCaughtMarks(caughtVariants, imageType) {
     return marksElement;
 }
 
-function getCollectionItemAltText(image, caughtVariants, imageType) {
-    if (caughtVariants.length === 0) {
-        return "Ikke samlet ennå";
-    }
+function getCollectionItemLabel(image, caughtVariants, imageType) {
     if (caughtVariants.length === 2) {
         return `${image.title}, mestret`;
     }
@@ -78,28 +105,80 @@ function getCollectionItemAltText(image, caughtVariants, imageType) {
     return `${image.title}, samlet i Gjett ${gameName}`;
 }
 
-function createCollectionItem(image, collection, imageType) {
-    const caughtVariants = getCaughtVariants(image, collection);
-    const collected = isCollected(image, collection);
-
-    const itemElement = document.createElement("figure");
-    itemElement.classList.add("collection-item");
-    itemElement.classList.toggle("collected", collected);
-    itemElement.classList.toggle("mastered", isMastered(image, collection));
-
+function createItemImage(image, alt) {
     const imageElement = document.createElement("img");
     imageElement.setAttribute("src", getImageUrl(image));
-    imageElement.setAttribute("alt", getCollectionItemAltText(image, caughtVariants, imageType));
+    imageElement.setAttribute("alt", alt);
     imageElement.setAttribute("loading", "lazy");
+    return imageElement;
+}
 
-    const captionElement = document.createElement("figcaption");
-    captionElement.textContent = collected ? image.title : "?";
+function createItemName(text) {
+    const nameElement = document.createElement("span");
+    nameElement.classList.add("collection-item-name");
+    nameElement.textContent = text;
+    return nameElement;
+}
 
-    itemElement.append(imageElement, captionElement);
-    if (collected) {
-        itemElement.append(createCaughtMarks(caughtVariants, imageType));
+// Collected logos are buttons that open the detail dialog. The rest are dark silhouettes with "?".
+function createCollectionItem(image, collection, imageType) {
+    if (!isCollected(image, collection)) {
+        const itemElement = document.createElement("div");
+        itemElement.classList.add("collection-item");
+        const nameElement = createItemName("?");
+        nameElement.setAttribute("aria-hidden", "true");
+        itemElement.append(createItemImage(image, "Ikke samlet ennå"), nameElement);
+        return itemElement;
     }
+    const caughtVariants = getCaughtVariants(image, collection);
+    const itemElement = document.createElement("button");
+    itemElement.classList.add("collection-item", "collected");
+    itemElement.classList.toggle("mastered", isMastered(image, collection));
+    itemElement.dataset.key = image.key;
+    itemElement.setAttribute("aria-label", getCollectionItemLabel(image, caughtVariants, imageType));
+    itemElement.append(
+        createItemImage(image, ""),
+        createItemName(image.title),
+        createCaughtMarks(caughtVariants, imageType)
+    );
     return itemElement;
+}
+
+const dateFormat = new Intl.DateTimeFormat("nb-NO", { day: "numeric", month: "short", year: "numeric" });
+
+// One row per game: "Gjett navn  ✓ 20. des. 2026" or "Gjett våpen  Ikke samlet ennå"
+function createDetailGameRows(image, imageType) {
+    const caughtDates = getCaughtDates(image);
+    const games = [
+        [GAME_VARIANT_GUESS_NAME, "Gjett navn"],
+        [GAME_VARIANT_GUESS_LOGO, `Gjett ${getImageName(imageType)}`]
+    ];
+    return games.flatMap(([variant, gameName]) => {
+        const date = caughtDates[variant];
+        const termElement = document.createElement("dt");
+        termElement.textContent = gameName;
+        const valueElement = document.createElement("dd");
+        valueElement.classList.toggle("caught", Boolean(date));
+        valueElement.textContent = date ? `✓ ${dateFormat.format(date)}` : "Ikke samlet ennå";
+        return [termElement, valueElement];
+    });
+}
+
+function renderDetail(type, imageKey) {
+    const image = filterByType(images, type).find(({ key }) => key === imageKey);
+    // Closed if the logo is gone or not collected, e.g. after a reset or with an old key
+    const isOpen = Boolean(image) && isCollected(image);
+    setDialogOpen(byId("collection-detail"), isOpen);
+    if (!isOpen) {
+        return;
+    }
+    const imageType = getImageType(type);
+    const mastered = isMastered(image);
+    byId("collection-detail").classList.toggle("mastered", mastered);
+    byId("collection-detail-image").setAttribute("src", getImageUrl(image));
+    byId("collection-detail-title").textContent = image.title;
+    byId("collection-detail-status").textContent = mastered ? "★★ Mestret" : "★ Samlet";
+    byId("collection-detail-games").replaceChildren(...createDetailGameRows(image, imageType));
 }
 
 // The grid is only made again when the category or the number of collected or mastered logos changes.
@@ -112,6 +191,7 @@ export function renderCollection(state) {
     // Closed together with the screen, since an open modal dialog would block the rest of the app
     setDialogOpen(byId("reset-dialog"), isVisible && state.collection.isResetDialogOpen);
     if (!isVisible) {
+        setDialogOpen(byId("collection-detail"), false);
         return;
     }
     const { type } = state.collection;
@@ -131,4 +211,5 @@ export function renderCollection(state) {
         byId("collection-grid").replaceChildren(...items);
         renderedGridKey = gridKey;
     }
+    renderDetail(type, state.collection.detailImageKey);
 }

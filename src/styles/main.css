@@ -510,7 +510,7 @@ button {
     }
 }
 
-/* Dialog box on top of a screen, used for "Ferdig!" and "Nullstill". Opened with showModal(),
+/* Dialog box on top of a screen, used for "Ferdig!", "Nullstill" and a logo in Samling. Opened with showModal(),
    which centers it and puts the dimmed ::backdrop behind it. */
 .dialog {
     width: calc(100% - 32px);
@@ -611,12 +611,29 @@ button {
             flex-direction: column;
             align-items: center;
             margin: 0;
+            padding: 0;
+            font: inherit;
+            color: inherit;
+            border: none;
+            background: none;
+            /* Collected logos are buttons that open the detail dialog */
+            &.collected {
+                cursor: pointer;
+                border-radius: 8px;
+                transition: transform 150ms ease-out;
+                &:hover {
+                    transform: scale(1.05);
+                }
+                &:active {
+                    transform: scale(0.97);
+                }
+            }
             img {
                 width: 80px;
                 height: 96px;
                 object-fit: contain;
             }
-            figcaption {
+            .collection-item-name {
                 margin-top: 6px;
                 font-size: 14px;
                 text-align: center;
@@ -629,7 +646,7 @@ button {
                     filter: brightness(0);
                     opacity: 0.35;
                 }
-                figcaption {
+                .collection-item-name {
                     font-size: 18px;
                     opacity: 0.6;
                 }
@@ -659,6 +676,54 @@ button {
                     color: #000;
                     font-weight: 700;
                 }
+            }
+        }
+    }
+}
+
+/* A collected logo, shown larger with when it was first caught in each game. Uses .dialog for the box. */
+.collection-detail {
+    .collection-detail-image {
+        display: block;
+        width: 160px;
+        height: 180px;
+        margin: 0 auto 16px;
+        object-fit: contain;
+    }
+    &.mastered .collection-detail-image {
+        padding: 8px;
+        border: 3px solid #fdd663;
+        border-radius: 12px;
+        background-color: rgba(253, 214, 99, 0.15);
+        box-shadow: 0 0 16px rgba(253, 214, 99, 0.6);
+    }
+    .dialog-title {
+        font-size: 28px;
+        hyphens: auto;
+    }
+    .collection-detail-status {
+        font-size: 18px;
+        font-weight: 700;
+        color: #fdd663;
+    }
+    .collection-detail-games {
+        display: grid;
+        grid-template-columns: auto 1fr;
+        gap: 8px 16px;
+        margin: 20px 0 24px;
+        font-size: 16px;
+        text-align: left;
+        dt {
+            font-weight: 700;
+        }
+        dd {
+            margin: 0;
+            text-align: right;
+            white-space: nowrap;
+            opacity: 0.6;
+            &.caught {
+                color: #fdd663;
+                opacity: 1;
             }
         }
     }

@@ -9,10 +9,11 @@ const GAME_VARIANTS = [GAME_VARIANT_GUESS_NAME, GAME_VARIANT_GUESS_LOGO];
 //     version: 1,
 //     settings: { sound, confetti },
 //     scores: { [type]: { [variant]: { highScore, longestStreak } } },
-//     collection: { "fylke_agder": ["guess-name", "guess-logo"], ... },
+//     collection: { "fylke_agder": { "guess-name": "2026-12-20T10:15:00.000Z", "guess-logo": "..." }, ... },
 //     xp: 0
 // }
-// collection lists the games each logo has been caught in. A logo caught in both games is mastered.
+// collection has the games each logo has been caught in, with when it was first caught in each.
+// A logo caught in both games is mastered.
 // settings.confetti is null until chosen, so the default can follow the device's reduced motion setting.
 // Until the app is released, the shape can change without migrations: normalizeStoredData drops what no longer
 // fits. After the release, bump STORAGE_VERSION and add a migration step to migrateStoredData instead.
@@ -62,12 +63,20 @@ function normalizeCollection(collection) {
     if (!isPlainObject(collection)) {
         return result;
     }
-    Object.entries(collection).forEach(([id, variants]) => {
-        const knownVariants = Array.isArray(variants)
-            ? GAME_VARIANTS.filter((variant) => variants.includes(variant))
-            : [];
-        if (knownVariants.length > 0) {
-            result[id] = knownVariants;
+    Object.entries(collection).forEach(([id, caughtAt]) => {
+        if (!isPlainObject(caughtAt)) {
+            return;
+        }
+        const entry = {};
+        // In the order of GAME_VARIANTS, and only with dates that can be read
+        GAME_VARIANTS.forEach((variant) => {
+            const date = caughtAt[variant];
+            if (typeof date === "string" && !Number.isNaN(Date.parse(date))) {
+                entry[variant] = date;
+            }
+        });
+        if (Object.keys(entry).length > 0) {
+            result[id] = entry;
         }
     });
     return result;
@@ -155,14 +164,20 @@ function getCollectionId(image) {
     return `${image.type}_${image.key}`;
 }
 
-// { [id]: [variants] }, see the description of the saved data at the top
+// { [id]: { [variant]: date } }, see the description of the saved data at the top
 export function getCollection() {
     return getStoredData().collection;
 }
 
+// When the logo was first caught in each game: { [variant]: Date }, only for the games it has been caught in
+export function getCaughtDates(image, collection = getCollection()) {
+    const caughtAt = collection[getCollectionId(image)] ?? {};
+    return Object.fromEntries(Object.entries(caughtAt).map(([variant, date]) => [variant, new Date(date)]));
+}
+
 // The games the logo has been caught in
 export function getCaughtVariants(image, collection = getCollection()) {
-    return collection[getCollectionId(image)] ?? [];
+    return Object.keys(collection[getCollectionId(image)] ?? {});
 }
 
 // Caught in at least one of the games
@@ -175,18 +190,23 @@ export function isMastered(image, collection = getCollection()) {
     return getCaughtVariants(image, collection).length === GAME_VARIANTS.length;
 }
 
-// Marks the logo as caught in the game variant. Returns what changed:
+// Marks the logo as caught in the game variant, at date. Returns what changed:
 // isNew when the logo was not caught in any game before, isMastered when this made it caught in both.
-export function addToCollection(image, variant) {
+export function addToCollection(image, variant, date = new Date()) {
     const data = getStoredData();
     const id = getCollectionId(image);
-    const caughtBefore = data.collection[id] ?? [];
-    if (caughtBefore.includes(variant)) {
+    const caughtBefore = data.collection[id] ?? {};
+    if (variant in caughtBefore) {
         return { isNew: false, isMastered: false };
     }
-    data.collection[id] = GAME_VARIANTS.filter((knownVariant) => [...caughtBefore, variant].includes(knownVariant));
+    const caughtAt = { ...caughtBefore, [variant]: date.toISOString() };
+    // Kept in the order of GAME_VARIANTS
+    data.collection[id] = Object.fromEntries(
+        GAME_VARIANTS.filter((known) => known in caughtAt).map((known) => [known, caughtAt[known]])
+    );
     saveStoredData();
-    return { isNew: caughtBefore.length === 0, isMastered: data.collection[id].length === GAME_VARIANTS.length };
+    const caughtCount = Object.keys(caughtAt).length;
+    return { isNew: caughtCount === 1, isMastered: caughtCount === GAME_VARIANTS.length };
 }
 
 // Deletes records (for all game variants) and collected logos for one category. XP is kept.

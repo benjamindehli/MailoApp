@@ -12,7 +12,9 @@ export function createInitialState() {
         game: null,
         collection: {
             type: null,
-            isResetDialogOpen: false
+            isResetDialogOpen: false,
+            // The key of the logo shown in the detail dialog, or null when it is closed
+            detailImageKey: null
         }
     };
 }

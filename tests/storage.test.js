@@ -10,6 +10,7 @@ import {
     saveStoredScores,
     addToCollection,
     getCaughtVariants,
+    getCaughtDates,
     isCollected,
     isMastered,
     getCollectionProgress,
@@ -46,7 +47,10 @@ describe("loadStoredData", () => {
                     "guess-logo": { highScore: 3, longestStreak: 2 }
                 }
             },
-            collection: { fylke_agder: ["guess-name"], fylke_oslo: ["guess-name", "guess-logo"] },
+            collection: {
+                fylke_agder: { "guess-name": "2026-12-01T10:00:00.000Z" },
+                fylke_oslo: { "guess-name": "2026-12-01T10:00:00.000Z", "guess-logo": "2026-12-02T10:00:00.000Z" }
+            },
             xp: 120
         };
         assert.deepEqual(loadStoredData(createFakeStorage({ mailoapp: JSON.stringify(data) })), data);
@@ -62,14 +66,19 @@ describe("normalizeStoredData", () => {
         const data = normalizeStoredData({
             settings: { mode: "game", sound: "yes", confetti: false },
             scores: { a: 5, b: { "guess-name": { highScore: "3" } } },
-            collection: { fylke_oslo: ["guess-logo", "unknown", "guess-name"], fylke_agder: [], x: "guess-name" },
+            collection: {
+                fylke_oslo: { "guess-logo": "2026-12-02T10:00:00.000Z", unknown: "2026-12-01T10:00:00.000Z" },
+                fylke_agder: { "guess-name": "not a date", "guess-logo": 5 },
+                fylke_viken: {},
+                x: ["guess-name"]
+            },
             xp: "-5"
         });
         assert.deepEqual(data, {
             version: 1,
             settings: { sound: true, confetti: false },
             scores: { b: { "guess-name": { highScore: 3, longestStreak: 0 } } },
-            collection: { fylke_oslo: ["guess-name", "guess-logo"] },
+            collection: { fylke_oslo: { "guess-logo": "2026-12-02T10:00:00.000Z" } },
             xp: 0
         });
     });
@@ -92,12 +101,12 @@ describe("saving with localStorage", () => {
         assert.deepEqual(getStoredScores("fylke", "guess-logo"), { highScore: 5, longestStreak: 3 });
         assert.deepEqual(getStoredScores("fylke", "guess-name"), { highScore: 0, longestStreak: 0 });
 
-        addToCollection({ type: "fylke", key: "agder" }, "guess-name");
+        addToCollection({ type: "fylke", key: "agder" }, "guess-name", new Date("2026-12-20T10:15:00.000Z"));
         addStoredXp(35);
 
         assert.deepEqual(saved().settings, { ...DEFAULT_DATA.settings, sound: false });
         assert.deepEqual(saved().scores.fylke["guess-logo"], { highScore: 5, longestStreak: 3 });
-        assert.deepEqual(saved().collection.fylke_agder, ["guess-name"]);
+        assert.deepEqual(saved().collection.fylke_agder, { "guess-name": "2026-12-20T10:15:00.000Z" });
         assert.equal(saved().xp, 35);
     });
 
@@ -145,7 +154,7 @@ describe("saving with localStorage", () => {
         assert.deepEqual(getCollectionProgress("fylke"), { collected: 0, mastered: 0, total: 15 });
         assert.deepEqual(getStoredScores("kommune", "guess-name"), { highScore: 9, longestStreak: 9 });
         assert.equal(getCollectionProgress("kommune").collected, 1);
-        assert.deepEqual(saved().collection, { kommune_bergen: ["guess-name"] });
+        assert.deepEqual(Object.keys(saved().collection), ["kommune_bergen"]);
         assert.equal(getStoredXp(), xp, "XP belongs to the player, not the category");
     });
 
@@ -183,5 +192,21 @@ describe("saving with localStorage", () => {
         [second, ...rest].forEach((image) => addToCollection(image, "guess-name"));
         rest.forEach((image) => addToCollection(image, "guess-logo"));
         assert.equal(getCollectionProgressText("fylke"), "★★ Alle 15 mestret!");
+    });
+
+    test("remembers when a logo was first caught in each game", () => {
+        resetCategoryProgress("fylke");
+        const image = { type: "fylke", key: "rogaland" };
+        assert.deepEqual(getCaughtDates(image), {});
+
+        addToCollection(image, "guess-logo", new Date("2026-12-01T10:00:00.000Z"));
+        addToCollection(image, "guess-logo", new Date("2026-12-05T10:00:00.000Z"));
+        addToCollection(image, "guess-name", new Date("2026-12-03T10:00:00.000Z"));
+
+        assert.deepEqual(getCaughtDates(image), {
+            "guess-name": new Date("2026-12-03T10:00:00.000Z"),
+            "guess-logo": new Date("2026-12-01T10:00:00.000Z")
+        });
+        assert.deepEqual(getCaughtVariants(image), ["guess-name", "guess-logo"], "in the same order as the games");
     });
 });
