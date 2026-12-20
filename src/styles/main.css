@@ -580,11 +580,13 @@ button {
     padding: 24px;
     border: none;
     border-radius: 8px;
-    background: var(--navigation-bg);
+    /* The same tint as the bars, but on a solid color, so nothing behind shows through and the text is easy to read */
+    background: linear-gradient(0deg, rgba(209, 225, 255, 0.08), rgba(209, 225, 255, 0.08)), #16181d;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.6);
     color: var(--text-white);
     text-align: center;
     &::backdrop {
-        background: rgba(0, 0, 0, 0.6);
+        background: rgba(0, 0, 0, 0.7);
     }
     .dialog-title {
         margin: 0 0 8px;
