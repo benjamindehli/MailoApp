@@ -1,5 +1,26 @@
 // Small helpers shared by the screens
 
+import { GAME_VARIANT_GUESS_NAME, GAME_VARIANT_GUESS_LOGO } from "../storage.js";
+
+// The two games, with the same name and icon for every category
+export const GAMES = [
+    { variant: GAME_VARIANT_GUESS_NAME, name: "Gjett navn", icon: "guess-name" },
+    { variant: GAME_VARIANT_GUESS_LOGO, name: "Gjett bilde", icon: "guess-picture" }
+];
+
+export function getGame(variant) {
+    return GAMES.find((game) => game.variant === variant);
+}
+
+// The game's icon, in the color of the text around it (see .game-icon). Hidden from screen readers, since the
+// name of the game is always said too.
+export function createGameIcon(game) {
+    const iconElement = document.createElement("span");
+    iconElement.classList.add("game-icon", `game-icon-${game.icon}`);
+    iconElement.setAttribute("aria-hidden", "true");
+    return iconElement;
+}
+
 export function byId(id) {
     return document.getElementById(id);
 }

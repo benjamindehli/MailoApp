@@ -3,7 +3,7 @@
 //     #/                          the menu
 //     #/profil                    the player's level, collections and settings
 //     #/spill/fylke/gjett-navn    "Gjett navn" with Fylkesvåpen
-//     #/spill/fylke/gjett-logo    "Gjett våpen" with Fylkesvåpen (guess the picture: logo, arms or flag)
+//     #/spill/fylke/gjett-bilde   "Gjett bilde" with Fylkesvåpen: guess the picture for a name
 //     #/samling/fylke             Samling for Fylkesvåpen
 //
 // A route is an object: { screen: "menu" }, { screen: "profile" }, { screen: "game", type, variant }
@@ -13,7 +13,7 @@ import { getImageType } from "./dataHelpers.js";
 import { GAME_VARIANT_GUESS_NAME, GAME_VARIANT_GUESS_LOGO } from "./storage.js";
 
 const SCREEN_PATHS = { game: "spill", collection: "samling", profile: "profil" };
-const VARIANT_PATHS = { [GAME_VARIANT_GUESS_NAME]: "gjett-navn", [GAME_VARIANT_GUESS_LOGO]: "gjett-logo" };
+const VARIANT_PATHS = { [GAME_VARIANT_GUESS_NAME]: "gjett-navn", [GAME_VARIANT_GUESS_LOGO]: "gjett-bilde" };
 
 export const MENU_ROUTE = { screen: "menu" };
 export const PROFILE_ROUTE = { screen: "profile" };

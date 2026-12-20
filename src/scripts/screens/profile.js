@@ -2,19 +2,17 @@
 // confetti settings
 
 import { ACHIEVEMENTS, getAchievementProgress, getAchievementStats } from "../achievements.js";
-import { images, imageTypes, filterByType, getImageType, getImageTypeUrl, getImageName } from "../dataHelpers.js";
+import { images, imageTypes, filterByType, getImageTypeUrl } from "../dataHelpers.js";
 import { isEffectEnabled, setEffectEnabled, playCorrectSound, confettiFromElement } from "../effects.js";
 import { navigateTo, goBackToMenu } from "../router.js";
 import {
-    GAME_VARIANT_GUESS_NAME,
-    GAME_VARIANT_GUESS_LOGO,
     getPlayerStats,
     getStoredXp,
     getUnlockedAchievements,
     getCaughtCount,
     getCollectionProgress
 } from "../storage.js";
-import { byId, setHidden, setPressed, formatDate } from "./dom.js";
+import { byId, setHidden, setPressed, formatDate, GAMES, getGame, createGameIcon } from "./dom.js";
 import { renderLevelBar } from "./progressBars.js";
 
 const EFFECT_NAMES = { sound: "Lyd", confetti: "Konfetti" };
@@ -44,11 +42,13 @@ function createCollectionRow(imageType) {
 
     const textElement = createElement("span", "profile-collection-text");
     const countsElement = createElement("span", "profile-collection-counts");
-    countsElement.append(
-        createElement("span", "profile-collection-count-name"),
-        createElement("span", "profile-collection-count-logo"),
-        createElement("span", "profile-collection-count-mastered")
-    );
+    GAMES.forEach((game) => {
+        const countElement = createElement("span", "profile-collection-count");
+        countElement.dataset.variant = game.variant;
+        countElement.append(createGameIcon(game), createElement("span", "profile-collection-count-text"));
+        countsElement.append(countElement);
+    });
+    countsElement.append(createElement("span", "profile-collection-count-mastered"));
     textElement.append(createElement("span", "profile-collection-title", imageType.title), countsElement);
 
     const arrowElement = createElement("span", "profile-collection-arrow", "›");
@@ -155,22 +155,20 @@ function renderAchievements() {
     });
 }
 
-// E.g. "8 av 15 i Gjett navn", "3 av 15 i Gjett våpen" and "★★ 2 mestret"
+// E.g. "8 av 15 i Gjett navn", "3 av 15 i Gjett bilde" and "★★ 2 mestret"
 function renderCollections() {
     byId("profile-collections")
         .querySelectorAll(".profile-collection")
         .forEach((buttonElement) => {
             const { type } = buttonElement.dataset;
-            const imageType = getImageType(type);
             const total = filterByType(images, type).length;
-            const setText = (className, text) => {
-                buttonElement.querySelector(`.${className}`).textContent = text;
-            };
-            const nameCount = getCaughtCount(type, GAME_VARIANT_GUESS_NAME);
-            const logoCount = getCaughtCount(type, GAME_VARIANT_GUESS_LOGO);
-            setText("profile-collection-count-name", `${nameCount} av ${total} i Gjett navn`);
-            setText("profile-collection-count-logo", `${logoCount} av ${total} i Gjett ${getImageName(imageType)}`);
-            setText("profile-collection-count-mastered", `★★ ${getCollectionProgress(type).mastered} mestret`);
+            buttonElement.querySelectorAll(".profile-collection-count").forEach((countElement) => {
+                const { variant } = countElement.dataset;
+                const text = `${getCaughtCount(type, variant)} av ${total} i ${getGame(variant).name}`;
+                countElement.querySelector(".profile-collection-count-text").textContent = text;
+            });
+            const masteredElement = buttonElement.querySelector(".profile-collection-count-mastered");
+            masteredElement.textContent = `★★ ${getCollectionProgress(type).mastered} mestret`;
         });
 }
 

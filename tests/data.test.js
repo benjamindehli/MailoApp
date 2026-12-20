@@ -92,12 +92,6 @@ describe("logo data", () => {
         }
     });
 
-    test("every category has a name for its pictures, for the buttons and the collection", () => {
-        for (const imageType of imageTypes) {
-            assert.match(imageType.imageName ?? "", /^[a-zæøå]+$/, imageType.type);
-        }
-    });
-
     test("every category has enough logos for a full set of answers in the game", () => {
         for (const { type } of imageTypes) {
             assert.ok(filterByType(images, type).length >= 4, type);

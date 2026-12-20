@@ -31,7 +31,7 @@ describe("routes", () => {
     test("uses Norwegian words in the address", () => {
         assert.equal(
             getRouteHash({ screen: "game", type: "fylke", variant: "guess-logo" }),
-            "#/spill/fylke/gjett-logo"
+            "#/spill/fylke/gjett-bilde"
         );
         assert.equal(getRouteHash({ screen: "collection", type: "kommune" }), "#/samling/kommune");
         assert.equal(getRouteHash({ screen: "profile" }), "#/profil");
@@ -52,9 +52,9 @@ describe("routes", () => {
             "#/samling",
             "#/profil/fylke",
             "#/samling/finnes-ikke",
-            "#/samling/fylke/gjett-logo",
+            "#/samling/fylke/gjett-bilde",
             "#/spill/fylke/gjett-noe",
-            "#/spill/fylke/gjett-logo/ekstra",
+            "#/spill/fylke/gjett-bilde/ekstra",
             "#/collection/fylke"
         ];
         for (const hash of invalid) {

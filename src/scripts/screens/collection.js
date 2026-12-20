@@ -2,11 +2,9 @@
 // they were caught in, mastered ones (caught in both games) with a gold frame, and the rest as dark silhouettes.
 // Tapping a collected logo shows it larger, with when it was first caught in each game.
 
-import { images, filterByType, sortByTitle, getImageUrl, getImageType, getImageName } from "../dataHelpers.js";
+import { images, filterByType, sortByTitle, getImageUrl, getImageType } from "../dataHelpers.js";
 import { goBack, PROFILE_ROUTE } from "../router.js";
 import {
-    GAME_VARIANT_GUESS_NAME,
-    GAME_VARIANT_GUESS_LOGO,
     getCollection,
     getCaughtVariants,
     getCaughtDates,
@@ -16,7 +14,7 @@ import {
     getCollectionProgress,
     getCollectionProgressText
 } from "../storage.js";
-import { byId, setHidden, setDialogOpen, formatDate } from "./dom.js";
+import { byId, setHidden, setDialogOpen, formatDate, GAMES, getGame, createGameIcon } from "./dom.js";
 
 export function openCollection(store, type) {
     store.update((state) => {
@@ -77,32 +75,27 @@ export function initCollection(store) {
     });
 }
 
-// One mark per game, filled when the logo was caught in that game
-function createCaughtMarks(caughtVariants, imageType) {
-    const marksElement = document.createElement("div");
-    marksElement.classList.add("collection-item-marks");
-    // The alt text of the image says the same, for screen readers
-    marksElement.setAttribute("aria-hidden", "true");
-    const games = [
-        [GAME_VARIANT_GUESS_NAME, "Navn"],
-        [GAME_VARIANT_GUESS_LOGO, getImageName(imageType, true)]
-    ];
-    games.forEach(([variant, label]) => {
-        const markElement = document.createElement("span");
-        markElement.classList.add("collection-item-mark");
-        markElement.classList.toggle("caught", caughtVariants.includes(variant));
-        markElement.textContent = label;
-        marksElement.appendChild(markElement);
+// One badge per game at the bottom of the picture, with the game's icon: gold when the logo was caught in that
+// game, dim when not yet
+function createCaughtBadges(caughtVariants) {
+    const badgesElement = document.createElement("span");
+    badgesElement.classList.add("collection-item-badges");
+    GAMES.forEach((game) => {
+        const badgeElement = document.createElement("span");
+        badgeElement.classList.add("collection-item-badge");
+        badgeElement.classList.toggle("caught", caughtVariants.includes(game.variant));
+        badgeElement.append(createGameIcon(game));
+        badgesElement.appendChild(badgeElement);
     });
-    return marksElement;
+    return badgesElement;
 }
 
-function getCollectionItemLabel(image, caughtVariants, imageType) {
-    if (caughtVariants.length === 2) {
+// E.g. "Agder, mestret" or "Agder, samlet i Gjett navn". The badges are icons only, so this says the same.
+function getCollectionItemLabel(image, caughtVariants) {
+    if (caughtVariants.length === GAMES.length) {
         return `${image.title}, mestret`;
     }
-    const gameName = caughtVariants[0] === GAME_VARIANT_GUESS_NAME ? "navn" : getImageName(imageType);
-    return `${image.title}, samlet i Gjett ${gameName}`;
+    return `${image.title}, samlet i ${getGame(caughtVariants[0]).name}`;
 }
 
 function createItemImage(image, alt) {
@@ -121,7 +114,7 @@ function createItemName(text) {
 }
 
 // Collected logos are buttons that open the detail dialog. The rest are dark silhouettes with "?".
-function createCollectionItem(image, collection, imageType) {
+function createCollectionItem(image, collection) {
     if (!isCollected(image, collection)) {
         const itemElement = document.createElement("div");
         itemElement.classList.add("collection-item");
@@ -135,26 +128,21 @@ function createCollectionItem(image, collection, imageType) {
     itemElement.classList.add("collection-item", "collected");
     itemElement.classList.toggle("mastered", isMastered(image, collection));
     itemElement.dataset.key = image.key;
-    itemElement.setAttribute("aria-label", getCollectionItemLabel(image, caughtVariants, imageType));
-    itemElement.append(
-        createItemImage(image, ""),
-        createItemName(image.title),
-        createCaughtMarks(caughtVariants, imageType)
-    );
+    itemElement.setAttribute("aria-label", getCollectionItemLabel(image, caughtVariants));
+    const pictureElement = document.createElement("span");
+    pictureElement.classList.add("collection-item-picture");
+    pictureElement.append(createItemImage(image, ""), createCaughtBadges(caughtVariants));
+    itemElement.append(pictureElement, createItemName(image.title));
     return itemElement;
 }
 
-// One row per game: "Gjett navn  ✓ 20. des. 2026" or "Gjett våpen  Ikke samlet ennå"
-function createDetailGameRows(image, imageType) {
+// One row per game: "Gjett navn  ✓ 20. des. 2026" or "Gjett bilde  Ikke samlet ennå"
+function createDetailGameRows(image) {
     const caughtDates = getCaughtDates(image);
-    const games = [
-        [GAME_VARIANT_GUESS_NAME, "Gjett navn"],
-        [GAME_VARIANT_GUESS_LOGO, `Gjett ${getImageName(imageType)}`]
-    ];
-    return games.flatMap(([variant, gameName]) => {
-        const date = caughtDates[variant];
+    return GAMES.flatMap((game) => {
+        const date = caughtDates[game.variant];
         const termElement = document.createElement("dt");
-        termElement.textContent = gameName;
+        termElement.append(createGameIcon(game), game.name);
         const valueElement = document.createElement("dd");
         valueElement.classList.toggle("caught", Boolean(date));
         valueElement.textContent = date ? `✓ ${formatDate(date)}` : "Ikke samlet ennå";
@@ -170,13 +158,12 @@ function renderDetail(type, imageKey) {
     if (!isOpen) {
         return;
     }
-    const imageType = getImageType(type);
     const mastered = isMastered(image);
     byId("collection-detail").classList.toggle("mastered", mastered);
     byId("collection-detail-image").setAttribute("src", getImageUrl(image));
     byId("collection-detail-title").textContent = image.title;
     byId("collection-detail-status").textContent = mastered ? "★★ Mestret" : "★ Samlet";
-    byId("collection-detail-games").replaceChildren(...createDetailGameRows(image, imageType));
+    byId("collection-detail-games").replaceChildren(...createDetailGameRows(image));
 }
 
 // The grid is only made again when the category or the number of collected or mastered logos changes.
@@ -203,9 +190,7 @@ export function renderCollection(state) {
     const gridKey = `${type}:${collected}:${mastered}`;
     if (renderedGridKey !== gridKey) {
         const collection = getCollection();
-        const items = sortByTitle(filterByType(images, type)).map((image) =>
-            createCollectionItem(image, collection, imageType)
-        );
+        const items = sortByTitle(filterByType(images, type)).map((image) => createCollectionItem(image, collection));
         byId("collection-grid").replaceChildren(...items);
         renderedGridKey = gridKey;
     }

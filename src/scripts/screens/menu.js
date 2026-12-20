@@ -1,10 +1,10 @@
 // The menu: the player's level in the top bar, which leads to Profil, and one row per category with buttons for
 // the two games
 
-import { images, imageTypes, filterByType, getImageTypeUrl, getImageName } from "../dataHelpers.js";
+import { images, imageTypes, filterByType, getImageTypeUrl } from "../dataHelpers.js";
 import { navigateTo, PROFILE_ROUTE } from "../router.js";
-import { GAME_VARIANT_GUESS_NAME, GAME_VARIANT_GUESS_LOGO, getStoredScores, getCaughtCount } from "../storage.js";
-import { byId, setHidden } from "./dom.js";
+import { getStoredScores, getCaughtCount } from "../storage.js";
+import { byId, setHidden, GAMES, createGameIcon } from "./dom.js";
 import { renderLevelBar } from "./progressBars.js";
 
 export function showMenu(store) {
@@ -30,18 +30,20 @@ function createStat(className, iconName) {
     return statElement;
 }
 
-// route: where the button leads. Under the name of the game are the record and how many are caught in it.
-function createActionButton(imageType, label, route) {
+// Opens the game for the category. Under the game's icon and name are the record and how many are caught in it.
+function createActionButton(imageType, game) {
     const buttonElement = createElement("button", "image-type-action");
-    buttonElement.dataset.route = JSON.stringify(route);
-    buttonElement.dataset.label = `${label}, ${imageType.title}`;
+    buttonElement.dataset.route = JSON.stringify({ screen: "game", type: imageType.type, variant: game.variant });
+    buttonElement.dataset.label = `${game.name}, ${imageType.title}`;
     const statsElement = createElement("span", "image-type-action-stats");
     statsElement.setAttribute("aria-hidden", "true");
     statsElement.append(
         createStat("image-type-action-record", "trophy"),
         createStat("image-type-action-caught", "collection")
     );
-    buttonElement.append(createElement("span", "image-type-action-label", label), statsElement);
+    const labelElement = createElement("span", "image-type-action-label");
+    labelElement.append(createGameIcon(game), game.name);
+    buttonElement.append(labelElement, statsElement);
     return buttonElement;
 }
 
@@ -58,14 +60,7 @@ function createCategoryRow(imageType) {
     headerElement.append(iconElement, createElement("h2", "image-type-title", imageType.title));
 
     const actionsElement = createElement("div", "image-type-actions");
-    actionsElement.append(
-        createActionButton(imageType, "Gjett navn", { screen: "game", type, variant: GAME_VARIANT_GUESS_NAME }),
-        createActionButton(imageType, `Gjett ${getImageName(imageType)}`, {
-            screen: "game",
-            type,
-            variant: GAME_VARIANT_GUESS_LOGO
-        })
-    );
+    actionsElement.append(...GAMES.map((game) => createActionButton(imageType, game)));
 
     rowElement.append(headerElement, actionsElement);
     return rowElement;

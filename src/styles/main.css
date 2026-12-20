@@ -243,7 +243,10 @@ button {
             background-color: var(--navigation-active-bg);
         }
         .image-type-action-label {
-            /* Small enough that "Gjett våpen" fits on one line on the narrowest phones */
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            /* Small enough that the icon and "Gjett bilde" fit on one line on the narrowest phones */
             font-size: 14px;
             font-weight: 700;
             @media screen and (min-width: 350px) {
@@ -272,6 +275,23 @@ button {
             width: 15px;
             height: 15px;
         }
+    }
+}
+
+/* The icon for "Gjett navn" or "Gjett bilde", as big as the text and in its color. A mask, so one SVG works
+   on any background. */
+.game-icon {
+    flex: none;
+    display: inline-block;
+    width: 1.1em;
+    height: 1.1em;
+    background-color: currentColor;
+    mask: center / contain no-repeat;
+    &.game-icon-guess-name {
+        mask-image: url("../assets/icons/guess-name.svg");
+    }
+    &.game-icon-guess-picture {
+        mask-image: url("../assets/icons/guess-picture.svg");
     }
 }
 
@@ -470,6 +490,11 @@ button {
             margin-top: 2px;
             font-size: 13px;
             opacity: 0.85;
+        }
+        .profile-collection-count {
+            display: flex;
+            align-items: center;
+            gap: 5px;
         }
         .profile-collection-count-mastered {
             color: #fdd663;
@@ -698,23 +723,39 @@ button {
                 background-color: rgba(253, 214, 99, 0.15);
                 box-shadow: 0 0 10px rgba(253, 214, 99, 0.6);
             }
-            .collection-item-marks {
-                display: flex;
-                gap: 4px;
-                margin-top: 4px;
+            /* The picture, with the badges for the games at its bottom edge */
+            .collection-item-picture {
+                position: relative;
+                display: block;
             }
-            .collection-item-mark {
-                padding: 1px 6px;
-                border: 1px solid rgba(255, 255, 255, 0.5);
-                border-radius: 8px;
-                font-size: 11px;
+            .collection-item-badges {
+                position: absolute;
+                left: 0;
+                right: 0;
+                bottom: -8px;
+                display: flex;
+                justify-content: center;
+                gap: 4px;
+            }
+            .collection-item-badge {
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                width: 22px;
+                height: 22px;
+                border-radius: 50%;
+                font-size: 14px;
                 color: rgba(255, 255, 255, 0.6);
+                background-color: rgba(0, 0, 0, 0.75);
+                box-shadow: 0 1px 3px rgba(0, 0, 0, 0.5);
                 &.caught {
-                    border-color: #fdd663;
-                    background-color: #fdd663;
                     color: #000;
-                    font-weight: 700;
+                    background-color: #fdd663;
                 }
+            }
+            /* Room for the badges */
+            &.collected .collection-item-name {
+                margin-top: 12px;
             }
         }
     }
@@ -753,6 +794,9 @@ button {
         font-size: 16px;
         text-align: left;
         dt {
+            display: flex;
+            align-items: center;
+            gap: 6px;
             font-weight: 700;
         }
         dd {

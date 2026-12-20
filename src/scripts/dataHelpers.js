@@ -43,12 +43,6 @@ export function sortByTitle(array) {
     return sortByPropertyValue(array, "title");
 }
 
-// What the pictures in a category are called, e.g. "våpen", "logo" or "flagg". With a capital when capitalize.
-export function getImageName(imageType, capitalize = false) {
-    const name = imageType.imageName;
-    return capitalize ? name.charAt(0).toUpperCase() + name.slice(1) : name;
-}
-
 export function getImageType(type) {
     return imageTypes.find((imageType) => imageType.type === type);
 }
