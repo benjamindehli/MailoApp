@@ -235,6 +235,20 @@ export function getCaughtCount(type, variant) {
     return filterByType(images, type).filter((image) => getCaughtVariants(image, collection).includes(variant)).length;
 }
 
+// The filters in Samling: "all", "missing-guess-name" and "missing-guess-logo" (not caught in that game yet,
+// including the logos not caught at all), and "mastered"
+export const COLLECTION_FILTERS = ["all", ...GAME_VARIANTS.map((variant) => `missing-${variant}`), "mastered"];
+
+export function matchesCollectionFilter(image, filter, collection = getCollection()) {
+    if (filter === "mastered") {
+        return isMastered(image, collection);
+    }
+    if (filter.startsWith("missing-")) {
+        return !getCaughtVariants(image, collection).includes(filter.slice("missing-".length));
+    }
+    return true;
+}
+
 export function getCollectionProgress(type) {
     const collection = getCollection();
     const imagesOfType = filterByType(images, type);
@@ -269,17 +283,6 @@ export function addStoredXp(amount) {
     const data = getStoredData();
     data.xp += amount;
     saveStoredData();
-}
-
-// E.g. "★ 8 av 15 samlet · 3 mestret", "★ Alle 15 samlet · 3 mestret" or "★★ Alle 15 mestret!"
-export function getCollectionProgressText(type) {
-    const { collected, mastered, total } = getCollectionProgress(type);
-    if (mastered === total) {
-        return `★★ Alle ${total} mestret!`;
-    }
-    const collectedText = collected === total ? `★ Alle ${total} samlet` : `★ ${collected} av ${total} samlet`;
-    // A non-breaking space keeps "3 mestret" together when the text wraps
-    return mastered > 0 ? `${collectedText} · ${mastered}\u00a0mestret` : collectedText;
 }
 
 /* Achievements */

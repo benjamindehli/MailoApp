@@ -116,17 +116,19 @@
                     <img src="src/assets/icons/person.svg" alt="" />
                     <span class="label-text">Profil</span>
                 </button>
-                <div class="collection-header">
-                    <span id="collection-title" class="collection-title"></span>
-                    <span id="collection-screen-progress" class="collection-screen-progress"></span>
-                </div>
-                <button id="collection-reset-button">
-                    <img src="src/assets/icons/reset.svg" alt="" />
-                    <span class="label-text">Nullstill</span>
-                </button>
+                <h1 id="collection-title" class="collection-title"></h1>
             </nav>
+            <!-- Which logos to show. The buttons are made in collection.js. -->
+            <div id="collection-filters" class="collection-filters" role="group" aria-label="Vis"></div>
             <div id="collection-grid-container" class="collection-grid-container">
                 <div id="collection-grid" class="collection-grid"></div>
+                <p id="collection-empty" class="collection-empty hidden"></p>
+                <div class="collection-reset">
+                    <button id="collection-reset-button" class="collection-reset-button">
+                        <span class="collection-reset-icon" aria-hidden="true"></span>
+                        <span id="collection-reset-label"></span>
+                    </button>
+                </div>
             </div>
             <dialog id="collection-detail" class="dialog collection-detail" aria-labelledby="collection-detail-title">
                 <img id="collection-detail-image" class="collection-detail-image" alt="" />

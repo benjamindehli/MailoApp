@@ -17,7 +17,7 @@ import {
     resetCategoryProgress,
     getStoredXp,
     addStoredXp,
-    getCollectionProgressText,
+    matchesCollectionFilter,
     getPlayerStats,
     getCaughtCount
 } from "../src/scripts/storage.js";
@@ -163,6 +163,21 @@ describe("saving with localStorage", () => {
         assert.equal(getStoredXp(), xp, "XP belongs to the player, not the category");
     });
 
+    test("the filters in Samling pick the missing and mastered logos", () => {
+        resetCategoryProgress("fylke");
+        const [both, nameOnly, none] = filterByType(images, "fylke");
+        addToCollection(both, "guess-name");
+        addToCollection(both, "guess-logo");
+        addToCollection(nameOnly, "guess-name");
+        const matching = (filter) =>
+            [both, nameOnly, none].filter((image) => matchesCollectionFilter(image, filter)).map(({ key }) => key);
+
+        assert.deepEqual(matching("all"), [both.key, nameOnly.key, none.key]);
+        assert.deepEqual(matching("missing-guess-name"), [none.key]);
+        assert.deepEqual(matching("missing-guess-logo"), [nameOnly.key, none.key]);
+        assert.deepEqual(matching("mastered"), [both.key]);
+    });
+
     test("counts the logos caught in each game", () => {
         resetCategoryProgress("fylke");
         addToCollection({ type: "fylke", key: "oslo" }, "guess-name");
@@ -187,26 +202,6 @@ describe("saving with localStorage", () => {
         assert.equal(stats.mastered, 1);
         assert.equal(stats.total, images.length);
         assert.equal(stats.longestStreak, 12);
-    });
-
-    test("the progress text counts collected and mastered logos", () => {
-        resetCategoryProgress("fylke");
-        const [first, second, ...rest] = filterByType(images, "fylke");
-        assert.equal(getCollectionProgressText("fylke"), "★ 0 av 15 samlet");
-
-        addToCollection(first, "guess-name");
-        assert.equal(getCollectionProgressText("fylke"), "★ 1 av 15 samlet");
-
-        addToCollection(first, "guess-logo");
-        addToCollection(second, "guess-logo");
-        assert.equal(getCollectionProgressText("fylke"), "★ 2 av 15 samlet · 1\u00a0mestret");
-
-        rest.forEach((image) => addToCollection(image, "guess-name"));
-        assert.equal(getCollectionProgressText("fylke"), "★ Alle 15 samlet · 1\u00a0mestret");
-
-        [second, ...rest].forEach((image) => addToCollection(image, "guess-name"));
-        rest.forEach((image) => addToCollection(image, "guess-logo"));
-        assert.equal(getCollectionProgressText("fylke"), "★★ Alle 15 mestret!");
     });
 
     test("remembers when a logo was first caught in each game", () => {

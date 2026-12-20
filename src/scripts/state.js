@@ -17,6 +17,8 @@ export function createInitialState() {
         collection: {
             type: null,
             isResetDialogOpen: false,
+            // Which logos to show, one of COLLECTION_FILTERS in storage.js
+            filter: "all",
             // The key of the logo shown in the detail dialog, or null when it is closed
             detailImageKey: null
         }

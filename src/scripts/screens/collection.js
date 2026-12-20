@@ -1,6 +1,7 @@
 // The "Samling" screen: an album per category. Collected logos are shown with their name and which games
 // they were caught in, mastered ones (caught in both games) with a gold frame, and the rest as dark silhouettes.
-// Tapping a collected logo shows it larger, with when it was first caught in each game.
+// Tapping a collected logo shows it larger, with when it was first caught in each game. The filters at the top
+// show only the logos still missing in one of the games, or the mastered ones.
 
 import { images, filterByType, sortByTitle, getImageUrl, getImageType } from "../dataHelpers.js";
 import { goBack, PROFILE_ROUTE } from "../router.js";
@@ -12,15 +13,18 @@ import {
     isMastered,
     resetCategoryProgress,
     getCollectionProgress,
-    getCollectionProgressText
+    getCaughtCount,
+    COLLECTION_FILTERS,
+    matchesCollectionFilter
 } from "../storage.js";
-import { byId, setHidden, setDialogOpen, formatDate, GAMES, getGame, createGameIcon } from "./dom.js";
+import { byId, setHidden, setDialogOpen, setPressed, formatDate, GAMES, getGame, createGameIcon } from "./dom.js";
 
 export function openCollection(store, type) {
     store.update((state) => {
         state.collection.type = type;
         state.collection.isResetDialogOpen = false;
         state.collection.detailImageKey = null;
+        state.collection.filter = "all";
         state.screen = "collection";
     });
     byId("collection-grid-container").scrollTop = 0;
@@ -39,8 +43,47 @@ function setDetailImage(store, imageKey) {
     });
 }
 
+function setFilter(store, filter) {
+    store.update(({ collection }) => {
+        collection.filter = filter;
+    });
+    byId("collection-grid-container").scrollTop = 0;
+}
+
+// The game a "missing-..." filter is for, or undefined for the other filters
+function getFilterGame(filter) {
+    return GAMES.find((game) => filter === `missing-${game.variant}`);
+}
+
+// Each filter button has a label on top, with the game's icon for the missing ones, and a count under it
+function createFilterButton(filter) {
+    const buttonElement = document.createElement("button");
+    buttonElement.classList.add("collection-filter");
+    buttonElement.dataset.filter = filter;
+    const labelElement = document.createElement("span");
+    labelElement.classList.add("collection-filter-label");
+    const game = getFilterGame(filter);
+    if (game) {
+        labelElement.append(createGameIcon(game), "mangler");
+    } else {
+        labelElement.textContent = filter === "mastered" ? "★★ mestret" : "Alle";
+    }
+    const countElement = document.createElement("span");
+    countElement.classList.add("collection-filter-count");
+    buttonElement.append(labelElement, countElement);
+    return buttonElement;
+}
+
 export function initCollection(store) {
     byId("collection-back-button").addEventListener("click", () => goBack(PROFILE_ROUTE));
+    const filtersElement = byId("collection-filters");
+    filtersElement.append(...COLLECTION_FILTERS.map(createFilterButton));
+    filtersElement.addEventListener("click", (event) => {
+        const buttonElement = event.target.closest(".collection-filter");
+        if (buttonElement) {
+            setFilter(store, buttonElement.dataset.filter);
+        }
+    });
     byId("collection-reset-button").addEventListener("click", () => setResetDialogOpen(store, true));
     byId("reset-dialog-cancel-button").addEventListener("click", () => setResetDialogOpen(store, false));
     byId("reset-dialog-confirm-button").addEventListener("click", () => {
@@ -166,8 +209,40 @@ function renderDetail(type, imageKey) {
     byId("collection-detail-games").replaceChildren(...createDetailGameRows(image));
 }
 
-// The grid is only made again when the category or the number of collected or mastered logos changes.
-// Logos are only ever added to the collection, or all removed by a reset, so the numbers are enough.
+// The counts on the filter buttons, and what screen readers hear for each, e.g. "Mangler i Gjett navn, 7"
+function renderFilters(type, selectedFilter) {
+    const { collected, mastered, total } = getCollectionProgress(type);
+    byId("collection-filters")
+        .querySelectorAll(".collection-filter")
+        .forEach((buttonElement) => {
+            const { filter } = buttonElement.dataset;
+            const game = getFilterGame(filter);
+            let count = `${collected}/${total}`;
+            let label = `Alle, ${collected} av ${total} samlet`;
+            if (game) {
+                count = total - getCaughtCount(type, game.variant);
+                label = `Mangler i ${game.name}, ${count}`;
+            } else if (filter === "mastered") {
+                count = mastered;
+                label = `Mestret, ${count}`;
+            }
+            buttonElement.querySelector(".collection-filter-count").textContent = count;
+            buttonElement.setAttribute("aria-label", label);
+            setPressed(buttonElement, filter === selectedFilter);
+        });
+}
+
+// Shown instead of the grid when no logos match the filter
+function getEmptyText(filter) {
+    const game = getFilterGame(filter);
+    if (game) {
+        return `Alle er samlet i ${game.name}!`;
+    }
+    return "Ingen er mestret ennå. Samle en i begge spillene for å mestre den.";
+}
+
+// The grid is only made again when the category, the filter, or the number of collected or mastered logos
+// changes. Logos are only ever added to the collection, or all removed by a reset, so the numbers are enough.
 let renderedGridKey = null;
 
 export function renderCollection(state) {
@@ -182,16 +257,22 @@ export function renderCollection(state) {
     const { type } = state.collection;
     const imageType = getImageType(type);
 
+    const { filter } = state.collection;
     byId("collection-title").textContent = imageType.title;
-    byId("collection-screen-progress").textContent = getCollectionProgressText(type);
+    byId("collection-reset-label").textContent = `Nullstill ${imageType.title}`;
     byId("reset-dialog-title").textContent = `Nullstille ${imageType.title}?`;
+    renderFilters(type, filter);
 
     const { collected, mastered } = getCollectionProgress(type);
-    const gridKey = `${type}:${collected}:${mastered}`;
+    const gridKey = `${type}:${filter}:${collected}:${mastered}`;
     if (renderedGridKey !== gridKey) {
         const collection = getCollection();
-        const items = sortByTitle(filterByType(images, type)).map((image) => createCollectionItem(image, collection));
+        const items = sortByTitle(filterByType(images, type))
+            .filter((image) => matchesCollectionFilter(image, filter, collection))
+            .map((image) => createCollectionItem(image, collection));
         byId("collection-grid").replaceChildren(...items);
+        byId("collection-empty").textContent = getEmptyText(filter);
+        setHidden(byId("collection-empty"), items.length > 0);
         renderedGridKey = gridKey;
     }
     renderDetail(type, state.collection.detailImageKey);
