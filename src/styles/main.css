@@ -35,10 +35,13 @@
     scrollbar-color: rgba(255, 255, 255, 0.25) transparent;
     --text-white: #e8eaed;
     --navigation-bg: linear-gradient(0deg, rgba(209, 225, 255, 0.08), rgba(209, 225, 255, 0.08)), rgba(0, 0, 0, .75);
-    /* The same, as a strip at the top right, as wide as the scrollbar and as tall as the top bar. On a screen
-       that scrolls, it fills the room kept for the scrollbar next to the top bar. --scrollbar-width is set in
-       init.js. */
+    --navigation-line-color: rgba(255, 255, 255, 0.12);
+    /* The top bar, line at the bottom included, as a strip at the top right, as wide as the scrollbar. On a
+       screen that scrolls, it fills the room kept for the scrollbar next to the top bar. --scrollbar-width is
+       set in init.js. */
     --navigation-gutter-bg:
+        linear-gradient(var(--navigation-line-color), var(--navigation-line-color)) right 59px /
+            var(--scrollbar-width, 0px) 1px no-repeat,
         linear-gradient(rgba(209, 225, 255, 0.08), rgba(209, 225, 255, 0.08)) right top /
             var(--scrollbar-width, 0px) 60px no-repeat,
         linear-gradient(rgba(0, 0, 0, 0.75), rgba(0, 0, 0, 0.75)) right top / var(--scrollbar-width, 0px) 60px
@@ -569,8 +572,8 @@ button {
     padding: 0 6px;
     background: var(--navigation-bg);
     color: var(--text-white);
-    box-shadow: rgba(0, 0, 0, 0.2) 0px 2px 4px -1px, rgba(0, 0, 0, 0.14) 0px 4px 5px 0px,
-        rgba(0, 0, 0, 0.12) 0px 1px 10px 0px;
+    /* A thin line instead of a shadow, since --navigation-gutter-bg can draw the same line next to it */
+    border-bottom: 1px solid var(--navigation-line-color);
     .nav-start {
         grid-column: 1;
         justify-self: start;
