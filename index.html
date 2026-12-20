@@ -22,7 +22,8 @@
         <link rel="manifest" href="manifest.json" />
     </head>
     <body>
-        <!-- The menu and Profil are page screens: the top bar, and a column under it that scrolls if needed -->
+        <!-- The menu and Profil are page screens: the top bar, and a column under it. The whole screen scrolls,
+             with the top bar staying at the top and the column showing through it. -->
         <main id="image-types-menu-screen" class="page-screen image-types-menu-screen">
             <!-- Every top bar has the same three parts: the left end, a centered title, and the right end -->
             <nav class="main-navigation-bar">
@@ -46,10 +47,8 @@
                     </button>
                 </div>
             </nav>
-            <div class="page-scroll">
-                <div class="page-column">
-                    <ul id="image-types-menu" class="image-types-menu" aria-label="Kategorier"></ul>
-                </div>
+            <div class="page-column">
+                <ul id="image-types-menu" class="image-types-menu" aria-label="Kategorier"></ul>
             </div>
         </main>
         <main id="profile-screen" class="page-screen profile-screen hidden">
@@ -67,57 +66,55 @@
                     </button>
                 </div>
             </nav>
-            <div id="profile-content" class="page-scroll">
-                <div class="page-column">
-                    <section class="profile-card profile-level" aria-labelledby="profile-level-number">
-                        <h2 id="profile-level-number" class="profile-level-number"></h2>
-                        <div id="profile-level-bar" class="level-bar" role="progressbar" aria-valuemin="0">
-                            <div class="level-bar-fill"></div>
-                        </div>
-                        <div class="profile-level-xp">
-                            <span id="profile-level-xp"></span>
-                            <span id="profile-total-xp"></span>
-                        </div>
-                        <p id="profile-stats" class="profile-stats"></p>
-                    </section>
-                    <!-- Tabs for Samling and Prestasjoner. Which one is shown is in the state, see profile.js. -->
-                    <div class="profile-tabs" role="tablist" aria-label="Profil">
-                        <button
-                            id="profile-tab-collections"
-                            class="profile-tab"
-                            role="tab"
-                            aria-controls="profile-panel-collections"
-                            data-tab="collections"
-                        >
-                            Samling
-                        </button>
-                        <button
-                            id="profile-tab-achievements"
-                            class="profile-tab"
-                            role="tab"
-                            aria-controls="profile-panel-achievements"
-                            data-tab="achievements"
-                        >
-                            Prestasjoner <span id="profile-achievements-count" class="profile-tab-count"></span>
-                        </button>
+            <div class="page-column">
+                <section class="profile-card profile-level" aria-labelledby="profile-level-number">
+                    <h2 id="profile-level-number" class="profile-level-number"></h2>
+                    <div id="profile-level-bar" class="level-bar" role="progressbar" aria-valuemin="0">
+                        <div class="level-bar-fill"></div>
                     </div>
-                    <section
-                        id="profile-panel-collections"
-                        class="profile-card"
-                        role="tabpanel"
-                        aria-labelledby="profile-tab-collections"
+                    <div class="profile-level-xp">
+                        <span id="profile-level-xp"></span>
+                        <span id="profile-total-xp"></span>
+                    </div>
+                    <p id="profile-stats" class="profile-stats"></p>
+                </section>
+                <!-- Tabs for Samling and Prestasjoner. Which one is shown is in the state, see profile.js. -->
+                <div class="profile-tabs" role="tablist" aria-label="Profil">
+                    <button
+                        id="profile-tab-collections"
+                        class="profile-tab"
+                        role="tab"
+                        aria-controls="profile-panel-collections"
+                        data-tab="collections"
                     >
-                        <ul id="profile-collections" class="profile-collections"></ul>
-                    </section>
-                    <section
-                        id="profile-panel-achievements"
-                        class="profile-card"
-                        role="tabpanel"
-                        aria-labelledby="profile-tab-achievements"
+                        Samling
+                    </button>
+                    <button
+                        id="profile-tab-achievements"
+                        class="profile-tab"
+                        role="tab"
+                        aria-controls="profile-panel-achievements"
+                        data-tab="achievements"
                     >
-                        <ul id="profile-achievements" class="profile-achievements"></ul>
-                    </section>
+                        Prestasjoner <span id="profile-achievements-count" class="profile-tab-count"></span>
+                    </button>
                 </div>
+                <section
+                    id="profile-panel-collections"
+                    class="profile-card"
+                    role="tabpanel"
+                    aria-labelledby="profile-tab-collections"
+                >
+                    <ul id="profile-collections" class="profile-collections"></ul>
+                </section>
+                <section
+                    id="profile-panel-achievements"
+                    class="profile-card"
+                    role="tabpanel"
+                    aria-labelledby="profile-tab-achievements"
+                >
+                    <ul id="profile-achievements" class="profile-achievements"></ul>
+                </section>
             </div>
         </main>
         <main id="collection-screen" class="collection-screen hidden">
@@ -133,7 +130,7 @@
             </nav>
             <!-- Which logos to show. The buttons are made in collection.js. -->
             <div id="collection-filters" class="collection-filters" role="group" aria-label="Vis"></div>
-            <div id="collection-grid-container" class="collection-grid-container">
+            <div class="collection-grid-container">
                 <div id="collection-grid" class="collection-grid"></div>
                 <p id="collection-empty" class="collection-empty hidden"></p>
                 <div class="collection-reset">

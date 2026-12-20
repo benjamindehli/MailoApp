@@ -103,18 +103,12 @@ button {
     font-family: var(--font-default);
 }
 
-/* The menu and Profil: the top bar, and a column under it that scrolls if needed. The scrolling area is
-   as wide as the screen, so the scrollbar is at the edge, and the column is the same width on both. */
+/* The menu and Profil: the top bar, and a column under it. The whole screen scrolls, so the scrollbar is at
+   the edge, and the top bar stays at the top (see .main-navigation-bar) with the column showing through it. */
 .page-screen {
-    display: flex;
-    flex-direction: column;
     height: 100dvh;
+    overflow-y: auto;
     color: var(--text-white);
-    .page-scroll {
-        flex: 1;
-        min-height: 0;
-        overflow: auto;
-    }
     .page-column {
         display: flex;
         flex-direction: column;
@@ -551,6 +545,11 @@ button {
 /* The bar at the top of every screen: the left end (back, close or the app's name), a centered title, and the
    right end (actions). The two ends take the same space, so the title is in the middle. */
 .main-navigation-bar {
+    /* Stays at the top of a screen that scrolls, with what scrolls under it showing through, blurred */
+    position: sticky;
+    top: 0;
+    z-index: 2;
+    backdrop-filter: blur(12px);
     display: grid;
     grid-template-columns: 1fr minmax(0, auto) 1fr;
     align-items: center;
@@ -725,11 +724,11 @@ button {
     }
 }
 
+/* The whole screen scrolls, with the top bar and the filters staying at the top */
 .collection-screen {
     position: relative;
-    display: flex;
-    flex-direction: column;
     height: 100dvh;
+    overflow-y: auto;
     /* Four buttons in a row under the top bar: a label with a count under it. The pressed one is white. */
     .collection-filters {
         display: grid;
@@ -741,6 +740,11 @@ button {
         padding: 4px;
         background: var(--navigation-bg);
         border-radius: 4px;
+        /* Under the top bar, with the cards scrolling under both */
+        position: sticky;
+        top: 68px;
+        z-index: 1;
+        backdrop-filter: blur(12px);
         @media screen and (max-width: 700px) {
             width: calc(100% - 16px);
         }
@@ -783,11 +787,6 @@ button {
             font-weight: 700;
             font-variant-numeric: tabular-nums;
         }
-    }
-    .collection-grid-container {
-        flex: 1;
-        min-height: 0;
-        overflow: auto;
     }
     /* The cards, as many in a row as there is room for */
     .collection-grid {

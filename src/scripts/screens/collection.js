@@ -38,7 +38,7 @@ export function openCollection(store, type) {
         state.collection.filter = "all";
         state.screen = "collection";
     });
-    byId("collection-grid-container").scrollTop = 0;
+    byId("collection-screen").scrollTop = 0;
 }
 
 function setResetDialogOpen(store, isOpen) {
@@ -82,7 +82,7 @@ function setFilter(store, filter) {
     store.update(({ collection }) => {
         collection.filter = filter;
     });
-    byId("collection-grid-container").scrollTop = 0;
+    byId("collection-screen").scrollTop = 0;
 }
 
 // The game a "missing-..." filter is for, or undefined for the other filters
