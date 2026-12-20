@@ -35,6 +35,9 @@
     --navigation-active-bg: rgba(255, 255, 255, 0.16);
     --transition-bg: background-color 150ms cubic-bezier(0.4, 0, 0.2, 1) 0ms;
     --font-default: "Roboto", Arial, sans-serif;
+    /* Each game has its own color, for its icon and its badges in Samling */
+    --guess-name-color: #8ab4f8;
+    --guess-picture-color: #c58af9;
 }
 body {
     font-family: var(--font-default);
@@ -278,20 +281,34 @@ button {
     }
 }
 
-/* The icon for "Gjett navn" or "Gjett bilde", as big as the text and in its color. A mask, so one SVG works
-   on any background. */
+/* The icon for "Gjett navn" or "Gjett bilde": a tile in the game's color, sized by the text around it, with the
+   symbol in black on top. The symbol is a mask, so the same SVG can be any color. */
 .game-icon {
+    position: relative;
     flex: none;
     display: inline-block;
-    width: 1.1em;
-    height: 1.1em;
-    background-color: currentColor;
-    mask: center / contain no-repeat;
+    width: 1.35em;
+    height: 1.35em;
+    border-radius: 0.3em;
+    background-color: var(--game-color);
+    &::before {
+        content: "";
+        position: absolute;
+        inset: 0.2em;
+        background-color: #000;
+        mask: center / contain no-repeat;
+    }
     &.game-icon-guess-name {
-        mask-image: url("../assets/icons/guess-name.svg");
+        --game-color: var(--guess-name-color);
+        &::before {
+            mask-image: url("../assets/icons/guess-name.svg");
+        }
     }
     &.game-icon-guess-picture {
-        mask-image: url("../assets/icons/guess-picture.svg");
+        --game-color: var(--guess-picture-color);
+        &::before {
+            mask-image: url("../assets/icons/guess-picture.svg");
+        }
     }
 }
 
@@ -737,20 +754,26 @@ button {
                 justify-content: center;
                 gap: 4px;
             }
+            /* The game's icon as a round badge: in the game's color when caught in it, dark when not yet */
             .collection-item-badge {
-                display: flex;
-                align-items: center;
-                justify-content: center;
+                display: block;
                 width: 22px;
                 height: 22px;
                 border-radius: 50%;
-                font-size: 14px;
-                color: rgba(255, 255, 255, 0.6);
-                background-color: rgba(0, 0, 0, 0.75);
-                box-shadow: 0 1px 3px rgba(0, 0, 0, 0.5);
-                &.caught {
-                    color: #000;
-                    background-color: #fdd663;
+                box-shadow: 0 1px 3px rgba(0, 0, 0, 0.6);
+                .game-icon {
+                    width: 100%;
+                    height: 100%;
+                    border-radius: 50%;
+                    &::before {
+                        inset: 4px;
+                    }
+                }
+                &:not(.caught) .game-icon {
+                    background-color: rgba(0, 0, 0, 0.75);
+                    &::before {
+                        background-color: rgba(255, 255, 255, 0.5);
+                    }
                 }
             }
             /* Room for the badges */
@@ -789,15 +812,16 @@ button {
     .collection-detail-games {
         display: grid;
         grid-template-columns: auto 1fr;
-        gap: 8px 16px;
+        gap: 8px 10px;
         margin: 20px 0 24px;
-        font-size: 16px;
+        font-size: 15px;
         text-align: left;
         dt {
             display: flex;
             align-items: center;
             gap: 6px;
             font-weight: 700;
+            white-space: nowrap;
         }
         dd {
             margin: 0;
