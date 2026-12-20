@@ -499,6 +499,16 @@ button {
     }
 }
 
+/* A card turning over from its back (seen at 180°) to the front */
+@keyframes card-flip {
+    from {
+        transform: rotateY(180deg);
+    }
+    to {
+        transform: rotateY(0deg);
+    }
+}
+
 /* The bar at the top of every screen: the left end (back, close or the app's name), a centered title, and the
    right end (actions). The two ends take the same space, so the title is in the middle. */
 .main-navigation-bar {
@@ -1322,6 +1332,79 @@ button {
                 transition: width 1200ms ease-out 300ms;
             }
         }
+        /* The logos caught in the game, as small cards that flip over one by one */
+        .game-over-cards {
+            margin-top: 14px;
+        }
+        .game-over-cards-title {
+            margin: 0 0 6px;
+            font-size: 14px;
+            font-weight: 700;
+        }
+        .game-over-cards-list {
+            display: flex;
+            justify-content: center;
+            gap: 4px;
+            margin: 0;
+            padding: 0;
+            list-style: none;
+            perspective: 400px;
+        }
+        .game-over-card {
+            position: relative;
+            width: 44px;
+            height: 54px;
+            transform-style: preserve-3d;
+            /* After the dialog has opened, one card at a time */
+            animation: card-flip 600ms ease-out calc(500ms + var(--delay-index) * 180ms) both;
+            @media (prefers-reduced-motion: reduce) {
+                animation: none;
+            }
+            .game-over-card-back,
+            .game-over-card-front {
+                position: absolute;
+                inset: 0;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                border: 2px solid rgba(255, 255, 255, 0.2);
+                border-radius: 6px;
+                backface-visibility: hidden;
+            }
+            .game-over-card-back {
+                font-size: 22px;
+                font-weight: 700;
+                color: rgba(255, 255, 255, 0.5);
+                background-color: rgba(10, 12, 16, 0.8);
+                transform: rotateY(180deg);
+            }
+            .game-over-card-front {
+                background-color: var(--navigation-bg);
+                img {
+                    width: 34px;
+                    height: 42px;
+                    object-fit: contain;
+                }
+            }
+            &.mastered .game-over-card-front {
+                border-color: #fdd663;
+                background:
+                    linear-gradient(135deg, rgba(253, 214, 99, 0.35), rgba(253, 214, 99, 0) 60%),
+                    var(--navigation-bg);
+                box-shadow: 0 0 8px rgba(253, 214, 99, 0.5);
+            }
+            /* "+12": how many more were caught */
+            &.more {
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                font-size: 15px;
+                font-weight: 700;
+                border: 2px dashed rgba(255, 255, 255, 0.3);
+                border-radius: 6px;
+                animation-name: pop;
+            }
+        }
         .game-over-achievements {
             display: flex;
             flex-wrap: wrap;
@@ -1356,6 +1439,28 @@ button {
             margin: 12px 0 20px;
             font-size: 14px;
             opacity: 0.75;
+        }
+        /* Tighter on short screens, so the buttons fit without scrolling, also with cards and achievements.
+           Last, so it wins over the rules above. */
+        @media screen and (max-height: 640px) {
+            padding: 16px 20px;
+            .dialog-title {
+                margin: 0;
+                font-size: 28px;
+            }
+            .game-over-score-number {
+                font-size: 48px;
+            }
+            .game-over-new-record {
+                margin-top: 4px;
+                font-size: 18px;
+            }
+            .game-over-xp {
+                margin-top: 10px;
+            }
+            .dialog-button {
+                padding: 10px;
+            }
         }
     }
 }

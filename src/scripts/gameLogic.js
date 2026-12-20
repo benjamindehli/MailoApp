@@ -33,11 +33,12 @@ export function createGame(type, variant, imagesOfType, recordsAtStart) {
         lives: GAME_LIVES,
         isOver: false,
         recordsAtStart,
-        // XP earned in this game, the player's XP when it started, and the achievements unlocked,
-        // for the summary at the end
+        // XP earned in this game, the player's XP when it started, the achievements unlocked, and the logos
+        // caught that were new in the game or became mastered ({ image, isMastered }), for the summary at the end
         xpEarned: 0,
         xpAtStart: 0,
-        achievementsUnlocked: []
+        achievementsUnlocked: [],
+        cardsCaught: []
     };
 }
 

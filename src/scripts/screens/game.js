@@ -70,6 +70,9 @@ function saveRecordsIfImproved(game) {
 // Saves the catch, the XP and any achievements for a correct answer, and notes on game.answer what it led to
 function rewardCorrectAnswer(game) {
     const { isNew, isMastered } = addToCollection(game.question.image, game.variant);
+    if (isNew || isMastered) {
+        game.cardsCaught.push({ image: game.question.image, isMastered });
+    }
     const { collected, mastered, total } = getCollectionProgress(game.type);
     const rewards = getCorrectAnswerXp({
         streak: game.streak,
@@ -312,12 +315,72 @@ function createAchievementChip(achievement) {
     return chipElement;
 }
 
+// At most this many cards are shown at the end. With more, the last place says how many more, e.g. "+12".
+const GAME_OVER_MAX_CARDS = 5;
+
+// A small card that flips over from "?" to the logo. delayIndex: its place in the row, so they flip one by one.
+function createRevealCard({ image, isMastered }, delayIndex) {
+    const cardElement = document.createElement("li");
+    cardElement.classList.add("game-over-card");
+    cardElement.classList.toggle("mastered", isMastered);
+    cardElement.style.setProperty("--delay-index", delayIndex);
+    const backElement = document.createElement("span");
+    backElement.classList.add("game-over-card-back");
+    backElement.setAttribute("aria-hidden", "true");
+    backElement.textContent = "?";
+    const frontElement = document.createElement("span");
+    frontElement.classList.add("game-over-card-front");
+    const imageElement = document.createElement("img");
+    imageElement.setAttribute("src", getImageUrl(image));
+    imageElement.setAttribute("alt", isMastered ? `${image.title}, mestret` : image.title);
+    frontElement.append(imageElement);
+    cardElement.append(backElement, frontElement);
+    return cardElement;
+}
+
+// The game the cards have been made for, so they only flip once per game
+let revealedGameOver = null;
+
+// "3 nye i samlingen · 1 mestret", with the cards. Mastered first, since they are the rarest.
+function renderGameOverCards(game) {
+    const { cardsCaught } = game;
+    setHidden(byId("game-over-cards"), cardsCaught.length === 0);
+    if (revealedGameOver === game) {
+        return;
+    }
+    revealedGameOver = game;
+    const masteredCount = cardsCaught.filter(({ isMastered }) => isMastered).length;
+    const newCount = cardsCaught.length - masteredCount;
+    const parts = [];
+    if (newCount > 0) {
+        parts.push(`${newCount} ${newCount === 1 ? "ny" : "nye"} i samlingen`);
+    }
+    if (masteredCount > 0) {
+        parts.push(`★★ ${masteredCount} mestret`);
+    }
+    byId("game-over-cards-title").textContent = parts.join(" · ");
+
+    const sorted = [...cardsCaught].sort((a, b) => Number(b.isMastered) - Number(a.isMastered));
+    const shownCount = sorted.length > GAME_OVER_MAX_CARDS ? GAME_OVER_MAX_CARDS - 1 : sorted.length;
+    const cards = sorted.slice(0, shownCount).map(createRevealCard);
+    if (sorted.length > shownCount) {
+        const moreElement = document.createElement("li");
+        moreElement.classList.add("game-over-card", "more");
+        moreElement.style.setProperty("--delay-index", shownCount);
+        moreElement.textContent = `+${sorted.length - shownCount}`;
+        moreElement.setAttribute("aria-label", `og ${sorted.length - shownCount} til`);
+        cards.push(moreElement);
+    }
+    byId("game-over-cards-list").replaceChildren(...cards);
+}
+
 function renderGameOver(game) {
     const records = getStoredScores(game.type, game.variant);
     byId("game-over-score").textContent = game.score;
     byId("game-over-streak").textContent = `Flest på rad: ${game.bestStreak}`;
     setHidden(byId("game-over-new-record"), !isNewRecord(game));
     renderGameOverXp(game);
+    renderGameOverCards(game);
     byId("game-over-achievements").replaceChildren(...game.achievementsUnlocked.map(createAchievementChip));
     byId("game-over-records").textContent = `Rekord: ${records.highScore} poeng · ${records.longestStreak} på rad`;
 }
