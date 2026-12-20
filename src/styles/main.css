@@ -29,6 +29,10 @@
 }
 
 :root {
+    /* Dark scrollbars and other browser parts, to match the app */
+    color-scheme: dark;
+    /* A light thumb on no track, where the browser lets it be styled. Inherited by everything. */
+    scrollbar-color: rgba(255, 255, 255, 0.25) transparent;
     --text-white: #e8eaed;
     --navigation-bg: linear-gradient(0deg, rgba(209, 225, 255, 0.08), rgba(209, 225, 255, 0.08)), rgba(0, 0, 0, .75);
     --navigation-hover-bg: rgba(255, 255, 255, 0.08);
@@ -91,6 +95,8 @@ body::after {
 
 * {
     box-sizing: border-box;
+    /* Not inherited, so on every element */
+    scrollbar-width: thin;
 }
 
 button {
@@ -613,17 +619,15 @@ button {
         font-size: 17px;
         white-space: nowrap;
     }
-    /* The app's icon and name, in the menu */
+    /* The app's icon, in the menu */
     .nav-brand {
         display: flex;
         align-items: center;
-        gap: 8px;
         margin: 0;
         padding-left: 8px;
-        font-size: 20px;
         img {
-            width: 32px;
-            height: 32px;
+            width: 36px;
+            height: 36px;
         }
     }
     /* The player's avatar in the menu: the XP towards the next level as a gold ring, and the level in a badge */
