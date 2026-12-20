@@ -44,6 +44,11 @@
     --guess-name-color: #8ab4f8;
     --guess-picture-color: #c58af9;
 }
+html,
+body {
+    /* No pull-to-refresh (it could reload the app in the middle of a game) and no bounce of the whole page */
+    overscroll-behavior: none;
+}
 body {
     font-family: var(--font-default);
     margin: 0;
@@ -51,6 +56,15 @@ body {
     /* Zooming with two fingers is allowed, but tapping the screen quickly twice should not zoom */
     touch-action: manipulation;
     background-color: #000;
+    /* Like an app: no flash on tap (the buttons have their own pressed look), no text selection, and no
+       "save image" menu when holding a finger on a logo */
+    -webkit-tap-highlight-color: transparent;
+    -webkit-user-select: none;
+    user-select: none;
+    -webkit-touch-callout: none;
+}
+img {
+    -webkit-user-drag: none;
 }
 
 body::before,

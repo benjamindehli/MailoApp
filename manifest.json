@@ -2,12 +2,12 @@
     "name": "Mailo App",
     "short_name": "Mailo App",
     "theme_color": "#000000",
-    "lang": "no-NB",
+    "lang": "nb",
     "background_color": "#000000",
     "display": "standalone",
     "orientation": "any",
     "scope": "/MailoApp/",
-    "id": "/index.html",
+    "id": "/MailoApp/",
     "start_url": "/MailoApp/index.html",
     "icons": [
         {
