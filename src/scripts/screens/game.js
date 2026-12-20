@@ -24,6 +24,7 @@ import {
     addStoredXp
 } from "../storage.js";
 import { byId, setHidden, setImageSource, setDialogOpen } from "./dom.js";
+import { renderLevelBar } from "./progressBars.js";
 
 const GAME_DELAY_AFTER_CORRECT_MS = 900;
 const GAME_DELAY_AFTER_WRONG_MS = 2200;
@@ -36,7 +37,7 @@ let nextQuestionTimeoutId = null;
 export function startGame(store, type, variant) {
     clearTimeout(nextQuestionTimeoutId);
     const game = createGame(type, variant, filterByType(images, type), getStoredScores(type, variant));
-    game.levelAtStart = getLevelProgress(getStoredXp()).level;
+    game.xpAtStart = getStoredXp();
     nextQuestion(game);
     store.update((state) => {
         state.game = game;
@@ -268,21 +269,52 @@ function createXpBadge(answer) {
     return badgeElement;
 }
 
+// The game the XP bar has been animated for, so it only fills up once per game
+let animatedGameOver = null;
+
+// "+745 XP" and the level, with a bar that fills up from where the player was when the game started
+function renderGameOverXp(game) {
+    const barElement = byId("game-over-level-bar");
+    const { level } = renderLevelBar(barElement);
+    const start = getLevelProgress(game.xpAtStart);
+    const isLevelUp = level > start.level;
+    byId("game-over-xp").textContent = `+${game.xpEarned} XP`;
+    byId("game-over-level").textContent = isLevelUp ? `⬆ Nivå ${level}!` : `Nivå ${level}`;
+    byId("game-over-level").classList.toggle("up", isLevelUp);
+    if (animatedGameOver === game) {
+        return;
+    }
+    animatedGameOver = game;
+    // From the start of the level if the game gave a new level, otherwise from the XP the game started with
+    const fillElement = barElement.querySelector(".level-bar-fill");
+    const endWidth = fillElement.style.width;
+    fillElement.style.transition = "none";
+    fillElement.style.width = isLevelUp ? "0%" : `${(start.xpIntoLevel / start.xpForNextLevel) * 100}%`;
+    // Reading the size makes the browser use the start width before the transition is turned back on
+    fillElement.getBoundingClientRect();
+    fillElement.style.transition = "";
+    fillElement.style.width = endWidth;
+}
+
+// A gold chip for each achievement unlocked in the game
+function createAchievementChip(achievement) {
+    const chipElement = document.createElement("li");
+    chipElement.classList.add("game-over-achievement");
+    const iconElement = document.createElement("img");
+    iconElement.setAttribute("src", "src/assets/icons/trophy.svg");
+    iconElement.setAttribute("alt", "");
+    chipElement.append(iconElement, achievement.title);
+    return chipElement;
+}
+
 function renderGameOver(game) {
     const records = getStoredScores(game.type, game.variant);
     byId("game-over-score").textContent = game.score;
-    byId("game-over-streak").textContent = game.bestStreak;
-    byId("game-over-high-score").textContent = records.highScore;
-    byId("game-over-longest-streak").textContent = records.longestStreak;
-    byId("game-over-xp").textContent = `+${game.xpEarned}`;
-    const { level } = getLevelProgress(getStoredXp());
-    byId("game-over-level").textContent = level > game.levelAtStart ? `⬆ ${level}` : level;
-    const hasAchievements = game.achievementsUnlocked.length > 0;
-    setHidden(byId("game-over-achievements-term"), !hasAchievements);
-    setHidden(byId("game-over-achievements"), !hasAchievements);
-    // Only the number, so the dialog fits on small phones. The names were shown during the game.
-    byId("game-over-achievements").textContent = `🏆 ${game.achievementsUnlocked.length} nye`;
+    byId("game-over-streak").textContent = `Flest på rad: ${game.bestStreak}`;
     setHidden(byId("game-over-new-record"), !isNewRecord(game));
+    renderGameOverXp(game);
+    byId("game-over-achievements").replaceChildren(...game.achievementsUnlocked.map(createAchievementChip));
+    byId("game-over-records").textContent = `Rekord: ${records.highScore} poeng · ${records.longestStreak} på rad`;
 }
 
 // The answer buttons are only made again for a new question

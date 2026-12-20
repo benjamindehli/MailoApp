@@ -200,23 +200,24 @@
             <div id="game-achievements" class="game-achievements" role="status"></div>
             <dialog id="game-over" class="dialog game-over" aria-labelledby="game-over-title">
                 <h2 id="game-over-title" class="dialog-title">Ferdig!</h2>
+                <!-- The result first, then the XP, the new achievements and the records -->
+                <p class="game-over-score">
+                    <span id="game-over-score" class="game-over-score-number"></span>
+                    <span class="game-over-score-label">poeng</span>
+                </p>
+                <p id="game-over-streak" class="game-over-streak"></p>
                 <div id="game-over-new-record" class="game-over-new-record hidden">🎉 Ny rekord! 🎉</div>
-                <dl class="game-over-results">
-                    <dt>Poeng</dt>
-                    <dd id="game-over-score"></dd>
-                    <dt>Flest på rad</dt>
-                    <dd id="game-over-streak"></dd>
-                    <dt>Rekord poeng</dt>
-                    <dd id="game-over-high-score"></dd>
-                    <dt>Rekord på rad</dt>
-                    <dd id="game-over-longest-streak"></dd>
-                    <dt>XP</dt>
-                    <dd id="game-over-xp"></dd>
-                    <dt>Nivå</dt>
-                    <dd id="game-over-level"></dd>
-                    <dt id="game-over-achievements-term" class="hidden">Prestasjoner</dt>
-                    <dd id="game-over-achievements" class="hidden"></dd>
-                </dl>
+                <div class="game-over-xp">
+                    <div class="game-over-xp-text">
+                        <span id="game-over-xp"></span>
+                        <span id="game-over-level" class="game-over-level"></span>
+                    </div>
+                    <div id="game-over-level-bar" class="level-bar" aria-hidden="true">
+                        <div class="level-bar-fill"></div>
+                    </div>
+                </div>
+                <ul id="game-over-achievements" class="game-over-achievements" aria-label="Nye prestasjoner"></ul>
+                <p id="game-over-records" class="game-over-records"></p>
                 <div class="dialog-buttons">
                     <button id="game-over-play-again-button" class="dialog-button primary" autofocus>Spill igjen</button>
                     <button id="game-over-menu-button" class="dialog-button">Velg kategori</button>

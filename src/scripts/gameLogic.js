@@ -33,10 +33,10 @@ export function createGame(type, variant, imagesOfType, recordsAtStart) {
         lives: GAME_LIVES,
         isOver: false,
         recordsAtStart,
-        // XP earned in this game, the player's level when it started, and the achievements unlocked,
+        // XP earned in this game, the player's XP when it started, and the achievements unlocked,
         // for the summary at the end
         xpEarned: 0,
-        levelAtStart: 1,
+        xpAtStart: 0,
         achievementsUnlocked: []
     };
 }

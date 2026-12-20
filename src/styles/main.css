@@ -1158,25 +1158,91 @@ button {
         }
     }
     .game-over {
+        .game-over-score {
+            display: flex;
+            align-items: baseline;
+            justify-content: center;
+            gap: 8px;
+            margin: 8px 0 0;
+        }
+        .game-over-score-number {
+            font-size: 64px;
+            font-weight: 700;
+            line-height: 1;
+        }
+        .game-over-score-label {
+            font-size: 22px;
+        }
+        .game-over-streak {
+            margin: 4px 0 0;
+            font-size: 16px;
+            opacity: 0.8;
+        }
         .game-over-new-record {
-            margin-bottom: 8px;
-            font-size: 26px;
+            margin-top: 8px;
+            font-size: 22px;
             font-weight: 700;
             color: #fdd663;
             animation: pop 600ms ease-out;
         }
-        .game-over-results {
-            display: grid;
-            grid-template-columns: 1fr auto;
-            gap: 8px 16px;
-            margin: 16px 0 24px;
-            font-size: 20px;
-            text-align: left;
-            dd {
-                margin: 0;
+        .game-over-xp {
+            margin-top: 16px;
+            padding: 10px 12px;
+            border-radius: 8px;
+            background-color: rgba(255, 255, 255, 0.06);
+            .game-over-xp-text {
+                display: flex;
+                justify-content: space-between;
+                margin-bottom: 6px;
+                font-size: 17px;
                 font-weight: 700;
-                text-align: right;
             }
+            .game-over-level.up {
+                color: #fdd663;
+            }
+            .level-bar {
+                height: 10px;
+                border-radius: 5px;
+            }
+            /* Fills up slowly, a moment after the dialog opens */
+            .level-bar-fill {
+                transition: width 1200ms ease-out 300ms;
+            }
+        }
+        .game-over-achievements {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 6px;
+            margin: 12px 0 0;
+            padding: 0;
+            list-style: none;
+            &:empty {
+                display: none;
+            }
+        }
+        .game-over-achievement {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            padding: 4px 10px 4px 6px;
+            border-radius: 14px;
+            font-size: 14px;
+            font-weight: 700;
+            color: #000;
+            background: linear-gradient(135deg, #fdd663, #f4c702 50%, #ffb300);
+            animation: pop 600ms ease-out;
+            img {
+                width: 18px;
+                height: 18px;
+                /* The trophy is gold, so it is made dark to show on the gold chip */
+                filter: brightness(0);
+            }
+        }
+        .game-over-records {
+            margin: 12px 0 20px;
+            font-size: 14px;
+            opacity: 0.75;
         }
     }
 }
