@@ -1,11 +1,11 @@
-// The menu: the player's level in the top bar, which leads to Profil, and one row per category with buttons for
-// the two games
+// The menu: the player's avatar and level in the top bar, which leads to Profil, and one row per category with
+// buttons for the two games
 
 import { images, imageTypes, filterByType, getImageTypeUrl } from "../dataHelpers.js";
+import { getLevelProgress } from "../progression.js";
 import { navigateTo, PROFILE_ROUTE } from "../router.js";
-import { getStoredScores, getCaughtCount } from "../storage.js";
+import { getStoredScores, getCaughtCount, getStoredXp } from "../storage.js";
 import { byId, setHidden, GAMES, createGameIcon } from "./dom.js";
-import { renderLevelBar } from "./progressBars.js";
 
 export function showMenu(store) {
     store.update((state) => {
@@ -79,10 +79,12 @@ export function initMenu(store) {
     byId("player-level").addEventListener("click", () => navigateTo(PROFILE_ROUTE));
 }
 
+// The avatar in the top bar: the XP towards the next level as a ring (see .player-avatar-ring), and the level
 function renderPlayerLevel() {
-    const { level, xpIntoLevel, xpForNextLevel } = renderLevelBar(byId("player-level-bar"));
-    byId("player-level-number").textContent = `Nivå ${level}`;
-    // The bar is inside a button, so the button's label says it all
+    const { level, xpIntoLevel, xpForNextLevel } = getLevelProgress(getStoredXp());
+    byId("player-avatar-ring").style.setProperty("--progress", xpIntoLevel / xpForNextLevel);
+    byId("player-level-number").textContent = level;
+    // The ring and the badge are only pictures, so the button's label says it all
     byId("player-level").setAttribute(
         "aria-label",
         `Profil. Nivå ${level}, ${xpIntoLevel} av ${xpForNextLevel} XP til nivå ${level + 1}`

@@ -104,27 +104,6 @@ button {
     flex-direction: column;
     height: 100dvh;
     color: var(--text-white);
-    .main-navigation-bar button {
-        flex: 0 0 auto;
-    }
-    .page-title {
-        flex: 1;
-        min-width: 0;
-        margin: 0;
-        padding: 0 12px;
-        font-size: 20px;
-        text-align: left;
-    }
-    /* The gear that opens Innstillinger, at the right end of the top bar */
-    .main-navigation-bar .settings-button {
-        align-self: stretch;
-        align-items: center;
-        padding: 0 16px;
-        img {
-            width: 26px;
-            height: 26px;
-        }
-    }
     .page-scroll {
         flex: 1;
         min-height: 0;
@@ -146,29 +125,6 @@ button {
 }
 
 .image-types-menu-screen {
-    /* The player's level in the top bar. Opens Profil. */
-    .main-navigation-bar .player-level {
-        flex-wrap: nowrap;
-        align-items: center;
-        gap: 8px;
-        padding: 8px 16px;
-        .player-level-text {
-            display: flex;
-            flex-direction: column;
-            align-items: flex-start;
-            gap: 4px;
-        }
-        .player-level-number {
-            font-size: 16px;
-            font-weight: 700;
-            color: #fdd663;
-            white-space: nowrap;
-        }
-        .level-bar {
-            width: 64px;
-            height: 5px;
-        }
-    }
     /* One card per category, two columns when there is room */
     .image-types-menu {
         display: grid;
@@ -531,28 +487,58 @@ button {
     }
 }
 
-/* The bar at the top of every screen */
+/* The bar at the top of every screen: the left end (back, close or the app's name), a centered title, and the
+   right end (actions). The two ends take the same space, so the title is in the middle. */
 .main-navigation-bar {
-    display: flex;
-    position: relative;
-    justify-content: space-between;
+    display: grid;
+    grid-template-columns: 1fr minmax(0, auto) 1fr;
     align-items: center;
-    background-color: rgb(25, 118, 210);
+    gap: 8px;
+    height: 60px;
+    padding: 0 6px;
     background: var(--navigation-bg);
     color: var(--text-white);
-    text-align: center;
-    height: 64px;
     box-shadow: rgba(0, 0, 0, 0.2) 0px 2px 4px -1px, rgba(0, 0, 0, 0.14) 0px 4px 5px 0px,
         rgba(0, 0, 0, 0.12) 0px 1px 10px 0px;
-    button {
-        flex: 1;
+    .nav-start {
+        grid-column: 1;
+        justify-self: start;
         display: flex;
-        justify-content: center;
-        flex-wrap: wrap;
-        padding: 12px;
-        border: none;
-        background-color: transparent;
+        align-items: center;
+        min-width: 0;
+    }
+    .nav-title {
+        grid-column: 2;
+        min-width: 0;
+        margin: 0;
+        font-size: 18px;
+        font-weight: 700;
+        text-align: center;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+        @media screen and (min-width: 350px) {
+            font-size: 20px;
+        }
+    }
+    .nav-end {
+        grid-column: 3;
+        justify-self: end;
+        display: flex;
+        align-items: center;
+        gap: 2px;
+    }
+    button {
+        display: flex;
+        align-items: center;
+        gap: 2px;
+        height: 48px;
+        padding: 0 12px;
+        font: inherit;
         color: var(--text-white);
+        border: none;
+        border-radius: 24px;
+        background-color: transparent;
         cursor: pointer;
         transition: var(--transition-bg);
         &:hover {
@@ -561,14 +547,72 @@ button {
         &:active {
             background-color: var(--navigation-active-bg);
         }
-    }
-    .label-text {
-        display: block;
-        width: 100%;
-        font-size: 12px;
-        @media screen and (min-width: 350px) {
-            font-size: 14px;
+        img {
+            width: 26px;
+            height: 26px;
         }
+    }
+    /* "‹ Meny": the arrow and the name of the screen it goes back to */
+    .nav-back-button {
+        padding: 0 14px 0 4px;
+        font-size: 17px;
+        white-space: nowrap;
+    }
+    /* The app's icon and name, in the menu */
+    .nav-brand {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        margin: 0;
+        padding-left: 8px;
+        font-size: 20px;
+        img {
+            width: 32px;
+            height: 32px;
+        }
+    }
+    /* The player's avatar in the menu: the XP towards the next level as a gold ring, and the level in a badge */
+    .player-avatar {
+        position: relative;
+        padding: 0 8px;
+    }
+    .player-avatar-ring {
+        position: relative;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        background: conic-gradient(#fdd663 calc(var(--progress, 0) * 1turn), rgba(255, 255, 255, 0.2) 0);
+        /* The inside of the ring */
+        &::before {
+            content: "";
+            position: absolute;
+            inset: 3px;
+            border-radius: 50%;
+            background-color: #22252c;
+        }
+        img {
+            position: relative;
+            width: 22px;
+            height: 22px;
+        }
+    }
+    .player-avatar-level {
+        position: absolute;
+        right: 2px;
+        bottom: 2px;
+        min-width: 20px;
+        height: 20px;
+        padding: 0 5px;
+        border-radius: 10px;
+        font-size: 12px;
+        font-weight: 700;
+        line-height: 20px;
+        color: #000;
+        background-color: #fdd663;
+        box-shadow: 0 1px 3px rgba(0, 0, 0, 0.5);
     }
 }
 
@@ -627,21 +671,6 @@ button {
     display: flex;
     flex-direction: column;
     height: 100dvh;
-    .main-navigation-bar button {
-        flex: 0 0 auto;
-        padding: 12px;
-    }
-    .collection-title {
-        flex: 1;
-        min-width: 0;
-        margin: 0;
-        padding: 0 12px;
-        font-size: 20px;
-        text-align: left;
-        overflow: hidden;
-        text-overflow: ellipsis;
-        white-space: nowrap;
-    }
     /* Four buttons in a row under the top bar: a label with a count under it. The pressed one is white. */
     .collection-filters {
         display: grid;
@@ -966,18 +995,27 @@ button {
     height: 100dvh;
     /* Keep the "pop" animation on answer buttons from causing scrollbars */
     overflow: hidden;
-    .main-navigation-bar .game-stat {
-        flex: 1;
+    /* The score and the streak in the middle of the top bar, each an icon and a number */
+    .game-stats {
         display: flex;
-        flex-wrap: wrap;
         justify-content: center;
-        align-content: center;
-        height: 100%;
-        .game-stat-value {
-            width: 100%;
-            font-size: 22px;
-            font-weight: 700;
+        gap: 18px;
+    }
+    .game-stat {
+        display: flex;
+        align-items: center;
+        gap: 5px;
+        font-size: 22px;
+        font-variant-numeric: tabular-nums;
+        img {
+            width: 24px;
+            height: 24px;
         }
+    }
+    .game-lives {
+        padding-right: 10px;
+        font-size: 22px;
+        letter-spacing: 2px;
     }
     .game-heart {
         color: #ff5a6e;

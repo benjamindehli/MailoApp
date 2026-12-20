@@ -218,6 +218,7 @@ function renderStats(game) {
         return heartElement;
     });
     byId("game-lives").replaceChildren(...hearts);
+    byId("game-lives").setAttribute("aria-label", `${game.lives} liv`);
 }
 
 function renderAnswer(game) {

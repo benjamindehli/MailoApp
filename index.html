@@ -24,21 +24,27 @@
     <body>
         <!-- The menu and Profil are page screens: the top bar, and a column under it that scrolls if needed -->
         <main id="image-types-menu-screen" class="page-screen image-types-menu-screen">
+            <!-- Every top bar has the same three parts: the left end, a centered title, and the right end -->
             <nav class="main-navigation-bar">
-                <h1 class="page-title">Mailo</h1>
-                <!-- Opens Profil. The label is set in renderPlayerLevel, since it includes the level. -->
-                <button id="player-level" class="player-level">
-                    <img src="src/assets/icons/person.svg" alt="" />
-                    <span class="player-level-text">
-                        <span id="player-level-number" class="player-level-number"></span>
-                        <span id="player-level-bar" class="level-bar">
-                            <span class="level-bar-fill"></span>
+                <div class="nav-start">
+                    <h1 class="nav-brand">
+                        <img src="src/assets/appIcons/appicon.svg" alt="" />
+                        Mailo
+                    </h1>
+                </div>
+                <div class="nav-end">
+                    <!-- Opens Profil: the avatar with the XP as a ring around it, and the level in a badge. The label
+                         is set in renderPlayerLevel, since it includes the level. -->
+                    <button id="player-level" class="player-avatar">
+                        <span id="player-avatar-ring" class="player-avatar-ring">
+                            <img src="src/assets/icons/person.svg" alt="" />
                         </span>
-                    </span>
-                </button>
-                <button class="settings-button" aria-label="Innstillinger">
-                    <img src="src/assets/icons/settings.svg" alt="" />
-                </button>
+                        <span id="player-level-number" class="player-avatar-level"></span>
+                    </button>
+                    <button class="settings-button" aria-label="Innstillinger">
+                        <img src="src/assets/icons/settings.svg" alt="" />
+                    </button>
+                </div>
             </nav>
             <div class="page-scroll">
                 <div class="page-column">
@@ -48,14 +54,18 @@
         </main>
         <main id="profile-screen" class="page-screen profile-screen hidden">
             <nav class="main-navigation-bar">
-                <button id="profile-back-button">
-                    <img src="src/assets/icons/list.svg" alt="" />
-                    <span class="label-text">Kategori</span>
-                </button>
-                <h1 class="page-title">Profil</h1>
-                <button class="settings-button" aria-label="Innstillinger">
-                    <img src="src/assets/icons/settings.svg" alt="" />
-                </button>
+                <div class="nav-start">
+                    <button id="profile-back-button" class="nav-back-button">
+                        <img src="src/assets/icons/back.svg" alt="" />
+                        <span>Meny</span>
+                    </button>
+                </div>
+                <h1 class="nav-title">Profil</h1>
+                <div class="nav-end">
+                    <button class="settings-button" aria-label="Innstillinger">
+                        <img src="src/assets/icons/settings.svg" alt="" />
+                    </button>
+                </div>
             </nav>
             <div id="profile-content" class="page-scroll">
                 <div class="page-column">
@@ -112,11 +122,14 @@
         </main>
         <main id="collection-screen" class="collection-screen hidden">
             <nav class="main-navigation-bar">
-                <button id="collection-back-button">
-                    <img src="src/assets/icons/person.svg" alt="" />
-                    <span class="label-text">Profil</span>
-                </button>
-                <h1 id="collection-title" class="collection-title"></h1>
+                <div class="nav-start">
+                    <button id="collection-back-button" class="nav-back-button">
+                        <img src="src/assets/icons/back.svg" alt="" />
+                        <span>Profil</span>
+                    </button>
+                </div>
+                <h1 id="collection-title" class="nav-title"></h1>
+                <div class="nav-end"></div>
             </nav>
             <!-- Which logos to show. The buttons are made in collection.js. -->
             <div id="collection-filters" class="collection-filters" role="group" aria-label="Vis"></div>
@@ -172,21 +185,24 @@
         </dialog>
         <main id="game-screen" class="game-screen hidden">
             <nav class="main-navigation-bar">
-                <button id="game-show-image-types-menu-screen">
-                    <img src="src/assets/icons/list.svg" alt="" />
-                    <span class="label-text">Kategori</span>
-                </button>
-                <div class="game-stat">
-                    <span id="game-score" class="game-stat-value">0</span>
-                    <span class="label-text">Poeng</span>
+                <div class="nav-start">
+                    <button id="game-show-image-types-menu-screen" class="nav-close-button" aria-label="Avslutt">
+                        <img src="src/assets/icons/close.svg" alt="" />
+                    </button>
                 </div>
-                <div class="game-stat">
-                    <span id="game-streak" class="game-stat-value">0</span>
-                    <span class="label-text">På rad</span>
+                <!-- The icons' alt text says what the numbers are, e.g. "Poeng 3" -->
+                <div class="nav-title game-stats">
+                    <span class="game-stat">
+                        <img src="src/assets/icons/score.svg" alt="Poeng" />
+                        <span id="game-score">0</span>
+                    </span>
+                    <span class="game-stat">
+                        <img src="src/assets/icons/streak.svg" alt="På rad" />
+                        <span id="game-streak">0</span>
+                    </span>
                 </div>
-                <div class="game-stat">
-                    <span id="game-lives" class="game-stat-value game-lives"></span>
-                    <span class="label-text">Liv</span>
+                <div class="nav-end">
+                    <span id="game-lives" class="game-lives" role="img"></span>
                 </div>
             </nav>
             <div id="game-question-title" class="game-question-title"></div>
