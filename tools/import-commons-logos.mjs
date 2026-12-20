@@ -10,6 +10,8 @@
 // Only files that Commons marks as public domain are imported: the licence of every file is checked on Commons
 // first, and the import stops if one is not public domain. Logos already in src/data/images are kept, so a
 // run that is stopped by Commons' rate limit can be started again. Use --refresh to download them all again.
+// Logos with an "edited" note in the manifest (e.g. the name under the emblem removed) were changed by hand after
+// the download, so they are kept even with --refresh. Delete such a file to download the original again.
 //
 // Writes the logos to src/data/images/<type>_<key>.svg, replaces the entries of the type in images.json, and
 // adds or updates the category in imageTypes.json. The category icon, src/data/imageTypes/type_<type>.svg,
@@ -116,9 +118,9 @@ readdirSync(imagesDir)
     .forEach((fileName) => unlinkSync(join(imagesDir, fileName)));
 
 let downloaded = 0;
-for (const { key, file } of logos) {
+for (const { key, file, edited } of logos) {
     const target = join(imagesDir, `${type}_${key}.svg`);
-    if (existsSync(target) && !refresh) {
+    if (existsSync(target) && (!refresh || edited)) {
         continue;
     }
     if (downloaded > 0) {
