@@ -1,6 +1,11 @@
 {
     "name": "Mailo App",
     "short_name": "Mailo App",
+    "description": "Quiz om kommunevåpen, flagg, land, logoer og trafikkskilt. Gjett navn og bilde, og samle dem alle.",
+    "categories": [
+        "games",
+        "education"
+    ],
     "theme_color": "#000000",
     "lang": "nb",
     "background_color": "#000000",
@@ -205,6 +210,43 @@
             "sizes": "150x150",
             "type": "image/svg+xml",
             "purpose": "maskable"
+        }
+    ],
+    "screenshots": [
+        {
+            "src": "src/assets/screenshots/narrow-menu.webp",
+            "sizes": "780x1688",
+            "type": "image/webp",
+            "form_factor": "narrow",
+            "label": "Velg kategori og spill"
+        },
+        {
+            "src": "src/assets/screenshots/narrow-game.webp",
+            "sizes": "780x1688",
+            "type": "image/webp",
+            "form_factor": "narrow",
+            "label": "Gjett navnet på flagget"
+        },
+        {
+            "src": "src/assets/screenshots/narrow-samling.webp",
+            "sizes": "780x1688",
+            "type": "image/webp",
+            "form_factor": "narrow",
+            "label": "Samlingen med kort du har fanget"
+        },
+        {
+            "src": "src/assets/screenshots/wide-menu.webp",
+            "sizes": "1280x800",
+            "type": "image/webp",
+            "form_factor": "wide",
+            "label": "Alle kategoriene"
+        },
+        {
+            "src": "src/assets/screenshots/wide-game.webp",
+            "sizes": "1280x800",
+            "type": "image/webp",
+            "form_factor": "wide",
+            "label": "Gjett bildet for navnet"
         }
     ]
 }

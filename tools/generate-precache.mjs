@@ -16,8 +16,8 @@ const outputFile = join(rootDir, "precache-manifest.js");
 
 const includedFiles = ["index.html"];
 const includedDirs = ["src"];
-// Icons the browser itself fetches when installing the app or showing a tab are not needed offline
-const excludedDirs = ["src/assets/appIcons", "src/assets/favicons"];
+// Icons and screenshots the browser itself fetches when installing the app or showing a tab are not needed offline
+const excludedDirs = ["src/assets/appIcons", "src/assets/favicons", "src/assets/screenshots"];
 const excludedFileNames = [".DS_Store"];
 
 function toUrlPath(path) {
