@@ -18,9 +18,11 @@
 // must be made by hand. Afterwards: make a new similarImages.json with tools/similar-images.html, then run
 // npm run precache.
 
-import { readFileSync, writeFileSync, existsSync, readdirSync, unlinkSync } from "node:fs";
-import { join } from "node:path";
-import { fileURLToPath } from "node:url";
+import { writeFileSync, existsSync } from "node:fs";
+import {
+    getImagePath, getImageTypeIconPath, imageTypesFile, readJson, removeStaleImages, replaceImagesOfType,
+    sortByTitle, writeJsonLines
+} from "./import-helpers.mjs";
 
 const API = "https://commons.wikimedia.org/w/api.php";
 // Commons asks scripts to say what they are
@@ -28,20 +30,15 @@ const HEADERS = { "User-Agent": "MailoApp-logo-import/1.0 (tools/import-commons-
 // Commons limits how fast files may be downloaded, so there is a pause between them
 const DOWNLOAD_PAUSE_MS = 5000;
 
-const rootDir = fileURLToPath(new URL("..", import.meta.url));
-const imagesDir = join(rootDir, "src/data/images");
-const imagesFile = join(rootDir, "src/data/images.json");
-const imageTypesFile = join(rootDir, "src/data/imageTypes.json");
-
 const manifestPath = process.argv[2];
 const refresh = process.argv.includes("--refresh");
 if (!manifestPath || !existsSync(manifestPath)) {
     console.error("Usage: node tools/import-commons-logos.mjs <manifest.json> [--refresh]");
     process.exit(1);
 }
-const manifest = JSON.parse(readFileSync(manifestPath, "utf8"));
+const manifest = readJson(manifestPath);
 const { type, title, darkLogos, logos } = manifest;
-if (!existsSync(join(rootDir, `src/data/imageTypes/type_${type}.svg`))) {
+if (!existsSync(getImageTypeIconPath(type))) {
     console.error(`Make the category icon src/data/imageTypes/type_${type}.svg first.`);
     process.exit(1);
 }
@@ -113,7 +110,7 @@ if (problems.length > 0) {
 
 let downloaded = 0;
 for (const { key, file, edited } of logos) {
-    const target = join(imagesDir, `${type}_${key}.svg`);
+    const target = getImagePath(type, key);
     if (existsSync(target) && (!refresh || edited)) {
         continue;
     }
@@ -131,22 +128,14 @@ for (const { key, file, edited } of logos) {
 
 // Logos of the type that are no longer in the manifest are removed. Only now, after the downloads, so a run that
 // stops halfway leaves the logos images.json still lists.
-const keys = new Set(logos.map(({ key }) => key));
-readdirSync(imagesDir)
-    .filter((fileName) => fileName.startsWith(`${type}_`) && !keys.has(fileName.slice(type.length + 1, -4)))
-    .forEach((fileName) => unlinkSync(join(imagesDir, fileName)));
-
-const entries = logos
-    .map(({ key, title: logoTitle }) => ({ key, title: logoTitle, type }))
-    .sort((a, b) => a.title.localeCompare(b.title, "nb"));
-const images = JSON.parse(readFileSync(imagesFile, "utf8")).filter((image) => image.type !== type).concat(entries);
-writeFileSync(imagesFile, `[\n${images.map((image) => `    ${JSON.stringify(image)}`).join(",\n")}\n]\n`);
+removeStaleImages(type, logos.map(({ key }) => key));
+replaceImagesOfType(type, sortByTitle(logos.map(({ key, title: logoTitle }) => ({ key, title: logoTitle, type }))));
 
 const imageType = { type, title, ...(darkLogos ? { darkLogos } : {}) };
-const imageTypes = JSON.parse(readFileSync(imageTypesFile, "utf8"));
+const imageTypes = readJson(imageTypesFile);
 const index = imageTypes.findIndex((existing) => existing.type === type);
 imageTypes.splice(index === -1 ? imageTypes.length : index, index === -1 ? 0 : 1, imageType);
-writeFileSync(imageTypesFile, `[\n${imageTypes.map((entry) => `    ${JSON.stringify(entry)}`).join(",\n")}\n]\n`);
+writeJsonLines(imageTypesFile, imageTypes);
 
 console.log(`Imported ${logos.length} logos for ${title} (${downloaded} downloaded, the rest were already there).`);
 console.log("Next: make a new similarImages.json with tools/similar-images.html, then run npm run precache.");

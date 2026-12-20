@@ -13,9 +13,11 @@
 // with names from the Unicode CLDR data in Node for the rest. Afterwards: make a new similarImages.json with
 // tools/similar-images.html, then run npm run precache.
 
-import { readFileSync, writeFileSync, readdirSync, unlinkSync, existsSync } from "node:fs";
-import { join } from "node:path";
-import { fileURLToPath } from "node:url";
+import { writeFileSync, existsSync } from "node:fs";
+import {
+    getImagePath, getImageTypeIconPath, getRegionName, readImages, readJson, removeStaleImages, replaceImagesOfType,
+    sortByTitle
+} from "./import-helpers.mjs";
 
 const TYPE = "land";
 const EARTH_RADIUS_KM = 6371;
@@ -33,10 +35,6 @@ const MAX_GAP_KM = {
 };
 const FILL = "#e8eaed";
 
-const rootDir = fileURLToPath(new URL("..", import.meta.url));
-const imagesDir = join(rootDir, "src/data/images");
-const imagesFile = join(rootDir, "src/data/images.json");
-
 const sourceFile = process.argv[2];
 if (!sourceFile || !existsSync(sourceFile)) {
     console.error("Usage: node tools/import-country-shapes.mjs <path to ne_50m_admin_0_countries.geojson>");
@@ -44,9 +42,8 @@ if (!sourceFile || !existsSync(sourceFile)) {
 }
 
 const toRadians = (degrees) => (degrees * Math.PI) / 180;
-const existingImages = JSON.parse(readFileSync(imagesFile, "utf8"));
+const existingImages = readImages();
 const flagNames = new Map(existingImages.filter(({ type }) => type === "flagg").map(({ key, title }) => [key, title]));
-const regionNames = new Intl.DisplayNames(["nb"], { type: "region", fallback: "none" });
 
 // The polygons of a country, each a list of rings (the outline, then any holes) of [longitude, latitude]. A
 // country across the date line (Russia, Fiji) gets longitudes over 180 instead of negative ones.
@@ -158,14 +155,14 @@ function createSvg(polygons) {
 }
 
 function getName(code) {
-    const name = flagNames.get(code) ?? regionNames.of(code.toUpperCase());
+    const name = flagNames.get(code) ?? getRegionName(code);
     if (!name) {
         throw new Error(`No Norwegian name for ${code}`);
     }
     return name;
 }
 
-const features = JSON.parse(readFileSync(sourceFile, "utf8")).features;
+const features = readJson(sourceFile).features;
 const countries = [];
 const leftOut = [];
 features
@@ -179,21 +176,16 @@ features
         }
         countries.push({ key: code.toLowerCase(), title: getName(code.toLowerCase()), type: TYPE, svg });
     });
-countries.sort((a, b) => a.title.localeCompare(b.title, "nb"));
+sortByTitle(countries);
 
 // Replace the silhouettes from an earlier import. The old ones that are left over are removed after the writing,
 // so a run that stops halfway leaves the silhouettes images.json still lists.
-countries.forEach(({ key, svg }) => writeFileSync(join(imagesDir, `${TYPE}_${key}.svg`), svg));
-const keys = new Set(countries.map(({ key }) => key));
-readdirSync(imagesDir)
-    .filter((fileName) => fileName.startsWith(`${TYPE}_`) && !keys.has(fileName.slice(TYPE.length + 1, -4)))
-    .forEach((fileName) => unlinkSync(join(imagesDir, fileName)));
+countries.forEach(({ key, svg }) => writeFileSync(getImagePath(TYPE, key), svg));
+removeStaleImages(TYPE, countries.map(({ key }) => key));
 const norway = countries.find(({ key }) => key === "no");
-writeFileSync(join(rootDir, `src/data/imageTypes/type_${TYPE}.svg`), norway.svg.replace(FILL, "#81c995"));
+writeFileSync(getImageTypeIconPath(TYPE), norway.svg.replace(FILL, "#81c995"));
 
-const entries = countries.map(({ key, title, type }) => ({ key, title, type }));
-const images = existingImages.filter((image) => image.type !== TYPE).concat(entries);
-writeFileSync(imagesFile, `[\n${images.map((image) => `    ${JSON.stringify(image)}`).join(",\n")}\n]\n`);
+replaceImagesOfType(TYPE, countries.map(({ key, title, type }) => ({ key, title, type })), existingImages);
 
 console.log(`Made ${countries.length} silhouettes. Left out as too small: ${leftOut.length}.`);
 console.log("Next: add the category to imageTypes.json if it is not there, make a new similarImages.json with");

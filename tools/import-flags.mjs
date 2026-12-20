@@ -8,9 +8,11 @@
 // and uses the Norwegian flag as the category icon. Norwegian names come from the Unicode CLDR data in Node.
 // Afterwards: make a new similarImages.json with tools/similar-images.html, then run npm run precache.
 
-import { readFileSync, writeFileSync, copyFileSync, readdirSync, unlinkSync, existsSync } from "node:fs";
+import { copyFileSync, existsSync } from "node:fs";
 import { join } from "node:path";
-import { fileURLToPath } from "node:url";
+import {
+    getImagePath, getImageTypeIconPath, getRegionName, readJson, removeStaleImages, replaceImagesOfType, sortByTitle
+} from "./import-helpers.mjs";
 
 const TYPE = "flagg";
 
@@ -38,46 +40,32 @@ const NAMES = {
     mo: "Macao"
 };
 
-const rootDir = fileURLToPath(new URL("..", import.meta.url));
-const imagesDir = join(rootDir, "src/data/images");
-const imagesFile = join(rootDir, "src/data/images.json");
-
 const sourceDir = process.argv[2];
 if (!sourceDir || !existsSync(join(sourceDir, "countries.json"))) {
     console.error("Usage: node tools/import-flags.mjs <path to a clone of hampusborgos/country-flags>");
     process.exit(1);
 }
 
-const regionNames = new Intl.DisplayNames(["nb"], { type: "region", fallback: "none" });
 function getName(code) {
-    if (NAMES[code]) {
-        return NAMES[code];
-    }
-    const name = regionNames.of(code.toUpperCase());
+    const name = NAMES[code] ?? getRegionName(code);
     if (!name) {
         throw new Error(`No Norwegian name for ${code}. Add it to NAMES in tools/import-flags.mjs.`);
     }
     return name;
 }
 
-const codes = Object.keys(JSON.parse(readFileSync(join(sourceDir, "countries.json"), "utf8")))
+const codes = Object.keys(readJson(join(sourceDir, "countries.json")))
     .map((code) => code.toLowerCase())
     .filter((code) => !SAME_FLAG_AS_ANOTHER.includes(code));
-const flags = codes
-    .map((code) => ({ key: code, title: getName(code), type: TYPE }))
-    .sort((a, b) => a.title.localeCompare(b.title, "nb"));
+const flags = sortByTitle(codes.map((code) => ({ key: code, title: getName(code), type: TYPE })));
 
 // Replace the flags from an earlier import. The old ones that are left over are removed after the copying, so a
 // run that stops halfway leaves the flags images.json still lists.
-flags.forEach(({ key }) => copyFileSync(join(sourceDir, "svg", `${key}.svg`), join(imagesDir, `${TYPE}_${key}.svg`)));
-copyFileSync(join(sourceDir, "svg", "no.svg"), join(rootDir, `src/data/imageTypes/type_${TYPE}.svg`));
-const keys = new Set(flags.map(({ key }) => key));
-readdirSync(imagesDir)
-    .filter((fileName) => fileName.startsWith(`${TYPE}_`) && !keys.has(fileName.slice(TYPE.length + 1, -4)))
-    .forEach((fileName) => unlinkSync(join(imagesDir, fileName)));
-
-const images = JSON.parse(readFileSync(imagesFile, "utf8")).filter((image) => image.type !== TYPE).concat(flags);
-writeFileSync(imagesFile, `[\n${images.map((image) => `    ${JSON.stringify(image)}`).join(",\n")}\n]\n`);
+flags.forEach(({ key }) => copyFileSync(join(sourceDir, "svg", `${key}.svg`), getImagePath(TYPE, key)));
+copyFileSync(join(sourceDir, "svg", "no.svg"), getImageTypeIconPath(TYPE));
+removeStaleImages(TYPE, flags.map(({ key }) => key));
+replaceImagesOfType(TYPE, flags);
 
 console.log(`Imported ${flags.length} flags, left out ${SAME_FLAG_AS_ANOTHER.length} with the same flag as another.`);
-console.log("Next: make a new similarImages.json with tools/similar-images.html, then run npm run precache.");
+console.log("Next: add the category to imageTypes.json if it is not there, make a new similarImages.json with");
+console.log("tools/similar-images.html, then run npm run precache.");

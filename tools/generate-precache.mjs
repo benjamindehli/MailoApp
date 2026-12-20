@@ -3,8 +3,7 @@
 //
 // Run after changing any file the app uses, before deploying:
 //     node tools/generate-precache.mjs
-// Check that the list is up to date without writing anything (exits with 1 if not):
-//     node tools/generate-precache.mjs --check
+// tests/precache.test.js fails when the list is out of date.
 
 import { createHash } from "node:crypto";
 import { readFileSync, readdirSync, writeFileSync, existsSync } from "node:fs";
@@ -56,14 +55,6 @@ ${lines}
 function main() {
     const manifest = buildPrecacheManifest();
     const current = existsSync(outputFile) ? readFileSync(outputFile, "utf8") : null;
-    if (process.argv.includes("--check")) {
-        if (manifest !== current) {
-            console.error("precache-manifest.js is out of date. Run: node tools/generate-precache.mjs");
-            process.exit(1);
-        }
-        console.log("precache-manifest.js is up to date");
-        return;
-    }
     writeFileSync(outputFile, manifest);
     console.log(manifest === current ? "precache-manifest.js was already up to date" : "Wrote precache-manifest.js");
 }
