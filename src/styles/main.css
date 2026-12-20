@@ -1076,6 +1076,19 @@ button {
 
 /* Innstillinger: one row per setting, with a switch that shows if it is on */
 .settings-dialog {
+    /* "Installer appen", or how to add the app to the home screen on iPhone */
+    .settings-install {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+        margin: 0 0 24px;
+        .settings-install-text {
+            margin: 0;
+            font-size: 16px;
+            line-height: 1.4;
+            color: rgba(232, 234, 237, 0.85);
+        }
+    }
     .settings-toggles {
         display: flex;
         flex-direction: column;
@@ -1097,8 +1110,9 @@ button {
         border: none;
         background-color: rgba(255, 255, 255, 0.06);
         cursor: pointer;
-        &:not(:last-child) {
-            border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+        /* A line between the switches. Above each one, so a hidden last switch (Vibrasjon) leaves no line. */
+        &:not(:first-child) {
+            border-top: 1px solid rgba(255, 255, 255, 0.15);
         }
         &:hover {
             background-color: var(--navigation-hover-bg);
