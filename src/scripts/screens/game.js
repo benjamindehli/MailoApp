@@ -9,7 +9,9 @@ import {
     clearConfetti,
     confettiFromElement,
     celebrate,
-    celebrateAchievement
+    celebrateAchievement,
+    vibrate,
+    VIBRATION
 } from "../effects.js";
 import { unlockReachedAchievements } from "../achievements.js";
 import { createGame, nextQuestion, answerQuestion, isGameLost, isNewRecord, GAME_LIVES } from "../gameLogic.js";
@@ -119,10 +121,14 @@ function playCorrectAnswerEffects(answer, buttonElement) {
         celebrateAchievement();
     } else if (isCategoryComplete || answer.newLevel) {
         celebrate();
-    } else if (answer.isMastered) {
-        playMasteredSound();
-    } else if (answer.isNewInCollection) {
-        playNewInCollectionSound();
+    } else {
+        // The celebrations above vibrate too, in their own way
+        vibrate(VIBRATION.correct);
+        if (answer.isMastered) {
+            playMasteredSound();
+        } else if (answer.isNewInCollection) {
+            playNewInCollectionSound();
+        }
     }
 }
 
@@ -149,6 +155,7 @@ function handleAnswer(store, title) {
         playCorrectAnswerEffects(game.answer, findAnswerButton(title));
     } else {
         playWrongSound();
+        vibrate(VIBRATION.wrong);
     }
     const hasNews = isCorrect && (game.answer.newLevel || game.answer.achievements.length > 0);
     let delay = GAME_DELAY_AFTER_CORRECT_MS;

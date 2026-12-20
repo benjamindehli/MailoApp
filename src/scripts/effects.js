@@ -1,9 +1,9 @@
 import { getStoredSettings, saveStoredSettings } from "./storage.js";
 
-// Sounds (generated with the Web Audio API, no sound files needed) and confetti.
-// Both can be turned off in Innstillinger.
+// Sounds (generated with the Web Audio API, no sound files needed), confetti and vibration.
+// Each can be turned off in Innstillinger.
 
-// effect is "sound" or "confetti"
+// effect is "sound", "confetti" or "vibration"
 export function isEffectEnabled(effect) {
     const enabled = getStoredSettings()[effect];
     if (effect === "confetti" && enabled === null) {
@@ -280,9 +280,33 @@ function confettiCelebration() {
 export function celebrate() {
     playFanfareSound();
     confettiCelebration();
+    vibrate(VIBRATION.celebrate);
 }
 
 export function celebrateAchievement() {
     playAchievementSound();
     confettiCelebration();
+    vibrate(VIBRATION.celebrate);
+}
+
+/* Vibration */
+
+// Patterns in milliseconds: vibrate, pause, vibrate, ... A tick for a right answer, two firm buzzes for a wrong
+// one, and a little drum roll for a celebration.
+export const VIBRATION = {
+    correct: 15,
+    wrong: [60, 70, 60],
+    celebrate: [25, 60, 25, 60, 90]
+};
+
+// Phones that can vibrate from a web page: Android, but not iPhone or iPad. Desktop browsers can have the
+// function without anything to vibrate, so a touch screen is required too.
+export function canVibrate() {
+    return typeof navigator?.vibrate === "function" && Boolean(window.matchMedia?.("(pointer: coarse)").matches);
+}
+
+export function vibrate(pattern) {
+    if (canVibrate() && isEffectEnabled("vibration")) {
+        navigator.vibrate(pattern);
+    }
 }

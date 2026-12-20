@@ -27,7 +27,7 @@ import { images, filterByType } from "../src/scripts/dataHelpers.js";
 
 const DEFAULT_DATA = {
     version: 1,
-    settings: { sound: true, confetti: null },
+    settings: { sound: true, confetti: null, vibration: true },
     scores: {},
     collection: {},
     xp: 0,
@@ -45,7 +45,7 @@ describe("loadStoredData", () => {
     test("gives back the data that was saved", () => {
         const data = {
             version: 1,
-            settings: { sound: false, confetti: true },
+            settings: { sound: false, confetti: true, vibration: false },
             scores: {
                 fylke: {
                     "guess-name": { highScore: 7, longestStreak: 4 },
@@ -71,7 +71,7 @@ describe("loadStoredData", () => {
 describe("normalizeStoredData", () => {
     test("replaces invalid values with defaults and drops invalid entries", () => {
         const data = normalizeStoredData({
-            settings: { mode: "game", sound: "yes", confetti: false },
+            settings: { mode: "game", sound: "yes", confetti: false, vibration: 1 },
             scores: { a: 5, b: { "guess-name": { highScore: "3" } } },
             collection: {
                 fylke_oslo: { "guess-logo": "2026-12-02T10:00:00.000Z", unknown: "2026-12-01T10:00:00.000Z" },
@@ -85,7 +85,7 @@ describe("normalizeStoredData", () => {
         });
         assert.deepEqual(data, {
             version: 1,
-            settings: { sound: true, confetti: false },
+            settings: { sound: true, confetti: false, vibration: true },
             scores: { b: { "guess-name": { highScore: 3, longestStreak: 0 } } },
             collection: { fylke_oslo: { "guess-logo": "2026-12-02T10:00:00.000Z" } },
             xp: 0,

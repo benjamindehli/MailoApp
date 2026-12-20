@@ -7,7 +7,7 @@ const GAME_VARIANTS = [GAME_VARIANT_GUESS_NAME, GAME_VARIANT_GUESS_LOGO];
 // Everything the app saves is kept in one object in localStorage:
 // {
 //     version: 1,
-//     settings: { sound, confetti },
+//     settings: { sound, confetti, vibration },
 //     scores: { [type]: { [variant]: { highScore, longestStreak } } },
 //     collection: { "fylke_agder": { "guess-name": "2026-12-20T10:15:00.000Z", "guess-logo": "..." }, ... },
 //     xp: 0,
@@ -108,7 +108,8 @@ export function normalizeStoredData(data) {
         version: STORAGE_VERSION,
         settings: {
             sound: typeof settings.sound === "boolean" ? settings.sound : true,
-            confetti: typeof settings.confetti === "boolean" ? settings.confetti : null
+            confetti: typeof settings.confetti === "boolean" ? settings.confetti : null,
+            vibration: typeof settings.vibration === "boolean" ? settings.vibration : true
         },
         scores: normalizeScores(data?.scores),
         collection: normalizeCollection(data?.collection),

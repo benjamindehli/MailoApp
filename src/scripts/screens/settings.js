@@ -1,8 +1,16 @@
-// Innstillinger: a dialog with the sound and confetti switches, opened with the gear in the top bar of the menu
-// and Profil
+// Innstillinger: a dialog with the sound, confetti and vibration switches, opened with the gear in the top bar of
+// the menu and Profil
 
-import { isEffectEnabled, setEffectEnabled, playCorrectSound, confettiFromElement } from "../effects.js";
-import { byId, setDialogOpen, setPressed } from "./dom.js";
+import {
+    isEffectEnabled,
+    setEffectEnabled,
+    playCorrectSound,
+    confettiFromElement,
+    canVibrate,
+    vibrate,
+    VIBRATION
+} from "../effects.js";
+import { byId, setDialogOpen, setHidden, setPressed } from "./dom.js";
 
 // The screens with the gear in their top bar
 const SCREENS_WITH_SETTINGS = ["menu", "profile"];
@@ -18,6 +26,8 @@ export function initSettings(store) {
         buttonElement.addEventListener("click", () => setSettingsOpen(store, true));
     });
     const dialogElement = byId("settings-dialog");
+    // Only where the phone can vibrate from a web page, so there is no switch that does nothing
+    setHidden(dialogElement.querySelector('[data-effect="vibration"]'), !canVibrate());
     byId("settings-close-button").addEventListener("click", () => setSettingsOpen(store, false));
     // A click on the dialog element itself, and not on anything inside it, is a click on the backdrop
     dialogElement.addEventListener("click", (event) => {
@@ -42,6 +52,8 @@ export function initSettings(store) {
                 playCorrectSound();
             } else if (enabled && effect === "confetti") {
                 confettiFromElement(buttonElement);
+            } else if (enabled && effect === "vibration") {
+                vibrate(VIBRATION.celebrate);
             }
         });
     });
