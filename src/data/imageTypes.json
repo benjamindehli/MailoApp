@@ -3,5 +3,5 @@
     {"type":"kommune","title":"Kommunevåpen"},
     {"type":"politisk-parti","title":"Politiske partier"},
     {"type":"flagg","title":"Flagg"},
-    {"type":"bilmerke","title":"Bilmerker","logoBackground":"light"}
+    {"type":"bilmerke","title":"Bilmerker","darkLogos":true}
 ]

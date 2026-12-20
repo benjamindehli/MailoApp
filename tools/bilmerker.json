@@ -2,7 +2,7 @@
     "_comment": "Bilmerker: logos from Wikimedia Commons, only files marked public domain there. Imported with tools/import-commons-logos.mjs, which checks the licence again. The logos are trademarks of their owners.",
     "type": "bilmerke",
     "title": "Bilmerker",
-    "logoBackground": "light",
+    "darkLogos": true,
     "logos": [
         {
             "key": "audi",

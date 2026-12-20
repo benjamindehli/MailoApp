@@ -1,6 +1,6 @@
 // Imports a category of logos from Wikimedia Commons, described by a manifest such as tools/bilmerker.json:
 //
-//     { "type": "bilmerke", "title": "Bilmerker", "logoBackground": "light",
+//     { "type": "bilmerke", "title": "Bilmerker", "darkLogos": true,
 //       "logos": [{ "key": "audi", "title": "Audi", "file": "Audi-Logo 2016.svg", "license": "Public domain" }] }
 //
 //     node tools/import-commons-logos.mjs tools/bilmerker.json
@@ -38,7 +38,7 @@ if (!manifestPath || !existsSync(manifestPath)) {
     process.exit(1);
 }
 const manifest = JSON.parse(readFileSync(manifestPath, "utf8"));
-const { type, title, logoBackground, logos } = manifest;
+const { type, title, darkLogos, logos } = manifest;
 if (!existsSync(join(rootDir, `src/data/imageTypes/type_${type}.svg`))) {
     console.error(`Make the category icon src/data/imageTypes/type_${type}.svg first.`);
     process.exit(1);
@@ -139,7 +139,7 @@ const entries = logos
 const images = JSON.parse(readFileSync(imagesFile, "utf8")).filter((image) => image.type !== type).concat(entries);
 writeFileSync(imagesFile, `[\n${images.map((image) => `    ${JSON.stringify(image)}`).join(",\n")}\n]\n`);
 
-const imageType = { type, title, ...(logoBackground ? { logoBackground } : {}) };
+const imageType = { type, title, ...(darkLogos ? { darkLogos } : {}) };
 const imageTypes = JSON.parse(readFileSync(imageTypesFile, "utf8"));
 const index = imageTypes.findIndex((existing) => existing.type === type);
 imageTypes.splice(index === -1 ? imageTypes.length : index, index === -1 ? 0 : 1, imageType);

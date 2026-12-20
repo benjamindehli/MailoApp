@@ -47,10 +47,10 @@ export function getImageType(type) {
     return imageTypes.find((imageType) => imageType.type === type);
 }
 
-// Categories with "logoBackground": "light" in imageTypes.json have dark logos, e.g. black car emblems, which
-// are shown on a light plate so they can be seen on the dark app
-export function hasLightLogoBackground(type) {
-    return getImageType(type)?.logoBackground === "light";
+// Categories with "darkLogos": true in imageTypes.json have logos that can be dark, e.g. black car emblems.
+// They get a soft light outline (see .dark-logos in main.css), so they can be seen on the dark app.
+export function hasDarkLogos(type) {
+    return getImageType(type)?.darkLogos === true;
 }
 
 function getImagePath() {

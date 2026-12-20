@@ -1,6 +1,6 @@
 // The "Spill" screen: guess the name of a logo, or the logo for a name, until three wrong answers
 
-import { images, filterByType, getImageUrl, hasLightLogoBackground } from "../dataHelpers.js";
+import { images, filterByType, getImageUrl, hasDarkLogos } from "../dataHelpers.js";
 import {
     playCorrectSound,
     playNewInCollectionSound,
@@ -432,7 +432,7 @@ export function renderGame(state) {
     const game = state.game;
     const isGuessLogo = game.variant === GAME_VARIANT_GUESS_LOGO;
     byId("game-screen").classList.toggle("guess-logo", isGuessLogo);
-    byId("game-screen").classList.toggle("light-logos", hasLightLogoBackground(game.type));
+    byId("game-screen").classList.toggle("dark-logos", hasDarkLogos(game.type));
     renderStats(game);
 
     if (renderedQuestion !== game.question) {

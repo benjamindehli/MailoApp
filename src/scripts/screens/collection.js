@@ -10,7 +10,7 @@ import {
     sortByTitle,
     getImageUrl,
     getImageType,
-    hasLightLogoBackground
+    hasDarkLogos
 } from "../dataHelpers.js";
 import { goBack, PROFILE_ROUTE } from "../router.js";
 import {
@@ -346,7 +346,7 @@ export function renderCollection(state) {
     }
     const { type } = state.collection;
     const imageType = getImageType(type);
-    byId("collection-screen").classList.toggle("light-logos", hasLightLogoBackground(type));
+    byId("collection-screen").classList.toggle("dark-logos", hasDarkLogos(type));
 
     const { filter } = state.collection;
     byId("collection-title").textContent = imageType.title;
