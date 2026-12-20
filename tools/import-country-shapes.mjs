@@ -181,11 +181,13 @@ features
     });
 countries.sort((a, b) => a.title.localeCompare(b.title, "nb"));
 
-// Replace the silhouettes from an earlier import
-readdirSync(imagesDir)
-    .filter((fileName) => fileName.startsWith(`${TYPE}_`))
-    .forEach((fileName) => unlinkSync(join(imagesDir, fileName)));
+// Replace the silhouettes from an earlier import. The old ones that are left over are removed after the writing,
+// so a run that stops halfway leaves the silhouettes images.json still lists.
 countries.forEach(({ key, svg }) => writeFileSync(join(imagesDir, `${TYPE}_${key}.svg`), svg));
+const keys = new Set(countries.map(({ key }) => key));
+readdirSync(imagesDir)
+    .filter((fileName) => fileName.startsWith(`${TYPE}_`) && !keys.has(fileName.slice(TYPE.length + 1, -4)))
+    .forEach((fileName) => unlinkSync(join(imagesDir, fileName)));
 const norway = countries.find(({ key }) => key === "no");
 writeFileSync(join(rootDir, `src/data/imageTypes/type_${TYPE}.svg`), norway.svg.replace(FILL, "#81c995"));
 

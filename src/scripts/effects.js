@@ -253,7 +253,11 @@ function animateConfetti() {
     }
 }
 
+// The last burst of a celebration comes a little later, see confettiCelebration
+let laterBurstTimeoutId = null;
+
 export function clearConfetti() {
+    clearTimeout(laterBurstTimeoutId);
     confettiParticles = [];
     if (confettiAnimationId) {
         cancelAnimationFrame(confettiAnimationId);
@@ -274,7 +278,10 @@ function confettiCelebration() {
     const height = window.innerHeight;
     launchConfetti(0, height, 70, { power: 18, spread: Math.PI / 3, direction: -Math.PI / 2 + 0.4 });
     launchConfetti(width, height, 70, { power: 18, spread: Math.PI / 3, direction: -Math.PI / 2 - 0.4 });
-    setTimeout(() => launchConfetti(width / 2, height * 0.4, 60, { power: 12, spread: Math.PI * 1.5 }), 250);
+    clearTimeout(laterBurstTimeoutId);
+    laterBurstTimeoutId = setTimeout(() => {
+        launchConfetti(width / 2, height * 0.4, 60, { power: 12, spread: Math.PI * 1.5 });
+    }, 250);
 }
 
 export function celebrate() {

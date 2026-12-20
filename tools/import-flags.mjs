@@ -67,12 +67,14 @@ const flags = codes
     .map((code) => ({ key: code, title: getName(code), type: TYPE }))
     .sort((a, b) => a.title.localeCompare(b.title, "nb"));
 
-// Replace the flags from an earlier import
-readdirSync(imagesDir)
-    .filter((fileName) => fileName.startsWith(`${TYPE}_`))
-    .forEach((fileName) => unlinkSync(join(imagesDir, fileName)));
+// Replace the flags from an earlier import. The old ones that are left over are removed after the copying, so a
+// run that stops halfway leaves the flags images.json still lists.
 flags.forEach(({ key }) => copyFileSync(join(sourceDir, "svg", `${key}.svg`), join(imagesDir, `${TYPE}_${key}.svg`)));
 copyFileSync(join(sourceDir, "svg", "no.svg"), join(rootDir, `src/data/imageTypes/type_${TYPE}.svg`));
+const keys = new Set(flags.map(({ key }) => key));
+readdirSync(imagesDir)
+    .filter((fileName) => fileName.startsWith(`${TYPE}_`) && !keys.has(fileName.slice(TYPE.length + 1, -4)))
+    .forEach((fileName) => unlinkSync(join(imagesDir, fileName)));
 
 const images = JSON.parse(readFileSync(imagesFile, "utf8")).filter((image) => image.type !== TYPE).concat(flags);
 writeFileSync(imagesFile, `[\n${images.map((image) => `    ${JSON.stringify(image)}`).join(",\n")}\n]\n`);

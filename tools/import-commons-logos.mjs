@@ -111,12 +111,6 @@ if (problems.length > 0) {
     process.exit(1);
 }
 
-// Logos of the type that are no longer in the manifest are removed
-const keys = new Set(logos.map(({ key }) => key));
-readdirSync(imagesDir)
-    .filter((fileName) => fileName.startsWith(`${type}_`) && !keys.has(fileName.slice(type.length + 1, -4)))
-    .forEach((fileName) => unlinkSync(join(imagesDir, fileName)));
-
 let downloaded = 0;
 for (const { key, file, edited } of logos) {
     const target = join(imagesDir, `${type}_${key}.svg`);
@@ -134,6 +128,13 @@ for (const { key, file, edited } of logos) {
     writeFileSync(target, svg);
     downloaded++;
 }
+
+// Logos of the type that are no longer in the manifest are removed. Only now, after the downloads, so a run that
+// stops halfway leaves the logos images.json still lists.
+const keys = new Set(logos.map(({ key }) => key));
+readdirSync(imagesDir)
+    .filter((fileName) => fileName.startsWith(`${type}_`) && !keys.has(fileName.slice(type.length + 1, -4)))
+    .forEach((fileName) => unlinkSync(join(imagesDir, fileName)));
 
 const entries = logos
     .map(({ key, title: logoTitle }) => ({ key, title: logoTitle, type }))

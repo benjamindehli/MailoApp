@@ -55,43 +55,63 @@ self.addEventListener("activate", (event) => {
 // A changed file gets a new hash in precache-manifest.js, so it is fetched again when the new version is installed.
 const cacheFirstPaths = ["/src/data/images/", "/src/data/imageTypes/", "/src/assets/"];
 
-async function cacheFirst(request) {
-    const cachedResponse = await caches.match(request);
-    if (cachedResponse) {
-        return cachedResponse;
-    }
-    const response = await fetch(request);
+// Stores a response for offline use. Through event.waitUntil, so the browser does not stop the service worker
+// before it is stored.
+function storeInCache(event, response) {
     if (response.ok) {
-        const cache = await caches.open(cacheName);
-        cache.put(request, response.clone());
+        const copy = response.clone();
+        event.waitUntil(caches.open(cacheName).then((cache) => cache.put(event.request, copy)));
     }
     return response;
 }
 
-// Everything else (index.html, scripts, styles, data) is fetched from the network first so updates show up right away.
-// The fresh copy is stored, so the app works offline with the latest version it has seen.
-async function networkFirst(request) {
-    try {
-        const response = await fetch(request);
-        if (response.ok) {
-            const cache = await caches.open(cacheName);
-            cache.put(request, response.clone());
-        }
-        return response;
-    } catch (error) {
-        const cachedResponse = await caches.match(request);
-        if (cachedResponse) {
-            return cachedResponse;
-        }
-        // Opening the app offline from e.g. /MailoApp/ instead of /MailoApp/index.html
-        if (request.mode === "navigate") {
-            const cachedIndex = await caches.match("index.html");
-            if (cachedIndex) {
-                return cachedIndex;
-            }
-        }
-        throw error;
+async function cacheFirst(event) {
+    const cachedResponse = await caches.match(event.request);
+    return cachedResponse ?? storeInCache(event, await fetch(event.request));
+}
+
+// The stored copy of a file. Opening the app offline from e.g. /MailoApp/ instead of /MailoApp/index.html
+// gives the stored index.html.
+async function findInCache(request) {
+    const cachedResponse = await caches.match(request);
+    if (cachedResponse || request.mode !== "navigate") {
+        return cachedResponse;
     }
+    return caches.match("index.html");
+}
+
+// How long to wait for the network before the stored copy is used, so the app starts on a weak connection too.
+// After a wait like that, stored copies are used right away for a while: the app loads in a chain (index.html,
+// the scripts, the scripts they import, the data), and each step should not wait again.
+const NETWORK_TIMEOUT_MS = 3000;
+const SLOW_NETWORK_MS = 30000;
+let slowNetworkUntil = 0;
+
+// Everything else (index.html, scripts, styles, data) is fetched from the network first so updates show up right away.
+// The fresh copy is stored, so the app works offline with the latest version it has seen. If the network is gone or
+// slow, the stored copy is used. An answer that comes too late is still stored for the next time.
+async function networkFirst(event) {
+    const startedAt = Date.now();
+    const fromNetwork = fetch(event.request).then((response) => {
+        // A quick answer means the network is fine again
+        if (Date.now() - startedAt < NETWORK_TIMEOUT_MS) {
+            slowNetworkUntil = 0;
+        }
+        return storeInCache(event, response);
+    });
+    event.waitUntil(fromNetwork.catch(() => {}));
+    const cachedResponse = await findInCache(event.request);
+    if (!cachedResponse) {
+        return fromNetwork;
+    }
+    const waitMs = Date.now() < slowNetworkUntil ? 0 : NETWORK_TIMEOUT_MS;
+    const timeout = new Promise((resolve) => {
+        setTimeout(() => {
+            slowNetworkUntil = Date.now() + SLOW_NETWORK_MS;
+            resolve(cachedResponse);
+        }, waitMs);
+    });
+    return Promise.race([fromNetwork.catch(() => cachedResponse), timeout]);
 }
 
 self.addEventListener("fetch", (event) => {
@@ -101,5 +121,5 @@ self.addEventListener("fetch", (event) => {
         return;
     }
     const isCacheFirst = cacheFirstPaths.some((path) => url.pathname.includes(path));
-    event.respondWith(isCacheFirst ? cacheFirst(request) : networkFirst(request));
+    event.respondWith(isCacheFirst ? cacheFirst(event) : networkFirst(event));
 });
