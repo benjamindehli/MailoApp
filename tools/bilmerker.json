@@ -1,0 +1,254 @@
+{
+    "_comment": "Bilmerker: logos from Wikimedia Commons, only files marked public domain there. Imported with tools/import-commons-logos.mjs, which checks the licence again. The logos are trademarks of their owners.",
+    "type": "bilmerke",
+    "title": "Bilmerker",
+    "logoBackground": "light",
+    "logos": [
+        {
+            "key": "audi",
+            "title": "Audi",
+            "file": "Audi-Logo 2016.svg",
+            "license": "Public domain"
+        },
+        {
+            "key": "bmw",
+            "title": "BMW",
+            "file": "BMW.svg",
+            "license": "Public domain"
+        },
+        {
+            "key": "bugatti",
+            "title": "Bugatti",
+            "file": "Bugatti logo.svg",
+            "license": "Public domain"
+        },
+        {
+            "key": "byd",
+            "title": "BYD",
+            "file": "BYD Auto 2022 logo.svg",
+            "license": "Public domain"
+        },
+        {
+            "key": "cadillac",
+            "title": "Cadillac",
+            "file": "Cadillac Logo 2021.svg",
+            "license": "Public domain"
+        },
+        {
+            "key": "chevrolet",
+            "title": "Chevrolet",
+            "file": "Chevrolet-logo.svg",
+            "license": "Public domain"
+        },
+        {
+            "key": "chrysler",
+            "title": "Chrysler",
+            "file": "Chrysler logo alt.svg",
+            "license": "Public domain"
+        },
+        {
+            "key": "citroen",
+            "title": "Citroën",
+            "file": "Logo della Citroën.svg",
+            "license": "Public domain"
+        },
+        {
+            "key": "dacia",
+            "title": "Dacia",
+            "file": "Dacia-Logo-2021.svg",
+            "license": "Public domain"
+        },
+        {
+            "key": "fiat",
+            "title": "Fiat",
+            "file": "Fiat Automobiles logo.svg",
+            "license": "Public domain"
+        },
+        {
+            "key": "ford",
+            "title": "Ford",
+            "file": "Ford logo.svg",
+            "license": "Public domain"
+        },
+        {
+            "key": "honda",
+            "title": "Honda",
+            "file": "Honda auto logo.svg",
+            "license": "Public domain"
+        },
+        {
+            "key": "hyundai",
+            "title": "Hyundai",
+            "file": "Hyundai Motor Company logo.svg",
+            "license": "Public domain"
+        },
+        {
+            "key": "infiniti",
+            "title": "Infiniti",
+            "file": "Infiniti logo 1989 - no text.svg",
+            "license": "Public domain"
+        },
+        {
+            "key": "jeep",
+            "title": "Jeep",
+            "file": "Jeep logo.svg",
+            "license": "Public domain"
+        },
+        {
+            "key": "kia",
+            "title": "Kia",
+            "file": "KIA logo3.svg",
+            "license": "Public domain"
+        },
+        {
+            "key": "land-rover",
+            "title": "Land Rover",
+            "file": "Land Rover 1978 logo.svg",
+            "license": "Public domain"
+        },
+        {
+            "key": "lexus",
+            "title": "Lexus",
+            "file": "Lexus Logo.svg",
+            "license": "Public domain"
+        },
+        {
+            "key": "maserati",
+            "title": "Maserati",
+            "file": "Maserati logo 2.svg",
+            "license": "Public domain"
+        },
+        {
+            "key": "mazda",
+            "title": "Mazda",
+            "file": "Mazda logo 2024.svg",
+            "license": "Public domain"
+        },
+        {
+            "key": "mclaren",
+            "title": "McLaren",
+            "file": "Mclaren Logo 2021.svg",
+            "license": "Public domain"
+        },
+        {
+            "key": "mercedes-benz",
+            "title": "Mercedes-Benz",
+            "file": "Mercedes-Benz free logo.svg",
+            "license": "Public domain"
+        },
+        {
+            "key": "mg",
+            "title": "MG",
+            "file": "MG Motor 2021 logo.svg",
+            "license": "Public domain"
+        },
+        {
+            "key": "mini",
+            "title": "Mini",
+            "file": "MINI logo.svg",
+            "license": "Public domain"
+        },
+        {
+            "key": "mitsubishi",
+            "title": "Mitsubishi",
+            "file": "Mitsubishi logo.svg",
+            "license": "Public domain"
+        },
+        {
+            "key": "nio",
+            "title": "NIO",
+            "file": "NIO logo emblem.svg",
+            "license": "Public domain"
+        },
+        {
+            "key": "nissan",
+            "title": "Nissan",
+            "file": "Nissan 2020 logo.svg",
+            "license": "Public domain"
+        },
+        {
+            "key": "opel",
+            "title": "Opel",
+            "file": "Opel logo 2023.svg",
+            "license": "Public domain"
+        },
+        {
+            "key": "peugeot",
+            "title": "Peugeot",
+            "file": "Peugeot logo.svg",
+            "license": "Public domain"
+        },
+        {
+            "key": "polestar",
+            "title": "Polestar",
+            "file": "Polestar logo 2020.svg",
+            "license": "Public domain"
+        },
+        {
+            "key": "renault",
+            "title": "Renault",
+            "file": "Renault 2021 Text.svg",
+            "license": "Public domain"
+        },
+        {
+            "key": "rolls-royce",
+            "title": "Rolls-Royce",
+            "file": "Rolls-Royce Motor Cars logo.svg",
+            "license": "Public domain"
+        },
+        {
+            "key": "seat",
+            "title": "SEAT",
+            "file": "SEAT Logo from 2017.svg",
+            "license": "Public domain"
+        },
+        {
+            "key": "skoda",
+            "title": "Škoda",
+            "file": "Škoda Auto 2022 text logo.svg",
+            "license": "Public domain"
+        },
+        {
+            "key": "smart",
+            "title": "Smart",
+            "file": "Smart logo.svg",
+            "license": "Public domain"
+        },
+        {
+            "key": "subaru",
+            "title": "Subaru",
+            "file": "Subaru logo.svg",
+            "license": "Public domain"
+        },
+        {
+            "key": "suzuki",
+            "title": "Suzuki",
+            "file": "Suzuki logo 2025 (symbol).svg",
+            "license": "Public domain"
+        },
+        {
+            "key": "tesla",
+            "title": "Tesla",
+            "file": "Tesla T symbol.svg",
+            "license": "Public domain"
+        },
+        {
+            "key": "toyota",
+            "title": "Toyota",
+            "file": "Toyota EU.svg",
+            "license": "Public domain"
+        },
+        {
+            "key": "volkswagen",
+            "title": "Volkswagen",
+            "file": "Volkswagen logo 2019.svg",
+            "license": "Public domain"
+        },
+        {
+            "key": "volvo",
+            "title": "Volvo",
+            "file": "Volvo logo.svg",
+            "license": "Public domain"
+        }
+    ]
+}

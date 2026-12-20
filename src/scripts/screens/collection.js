@@ -4,7 +4,14 @@
 // collected logos before and after it. The filters at the top show only the logos still missing in one of the
 // games, or the mastered ones.
 
-import { images, filterByType, sortByTitle, getImageUrl, getImageType } from "../dataHelpers.js";
+import {
+    images,
+    filterByType,
+    sortByTitle,
+    getImageUrl,
+    getImageType,
+    hasLightLogoBackground
+} from "../dataHelpers.js";
 import { goBack, PROFILE_ROUTE } from "../router.js";
 import {
     getCollection,
@@ -339,6 +346,7 @@ export function renderCollection(state) {
     }
     const { type } = state.collection;
     const imageType = getImageType(type);
+    byId("collection-screen").classList.toggle("light-logos", hasLightLogoBackground(type));
 
     const { filter } = state.collection;
     byId("collection-title").textContent = imageType.title;

@@ -36,6 +36,8 @@
     --text-white: #e8eaed;
     --navigation-bg: linear-gradient(0deg, rgba(209, 225, 255, 0.08), rgba(209, 225, 255, 0.08)), rgba(0, 0, 0, .75);
     --navigation-line-color: rgba(255, 255, 255, 0.12);
+    /* Behind the logos in categories with dark logos, see .light-logos */
+    --logo-plate-color: #e8eaed;
     --navigation-hover-bg: rgba(255, 255, 255, 0.08);
     --navigation-active-bg: rgba(255, 255, 255, 0.16);
     --transition-bg: background-color 150ms cubic-bezier(0.4, 0, 0.2, 1) 0ms;
@@ -552,6 +554,35 @@ button {
     to {
         opacity: 0;
         transform: translateY(-36px);
+    }
+}
+
+/* Logos in a category with "logoBackground": "light" (see hasLightLogoBackground) on a light plate, so dark
+   logos can be seen. Not the dark silhouettes of the logos not collected yet. */
+.light-logos {
+    .game-image,
+    .game-answer-button img,
+    .game-over-card-front img,
+    .collection-item.collected img,
+    .collection-detail-image {
+        border-radius: 8px;
+        background-color: var(--logo-plate-color);
+    }
+    .game-image {
+        padding: 24px;
+        border-radius: 16px;
+    }
+    .game-answer-button img,
+    .collection-detail-image {
+        padding: 8px;
+    }
+    .collection-item.collected img,
+    .game-over-card-front img {
+        padding: 4px;
+    }
+    /* Mastered keeps its gold frame, around the plate */
+    .collection-detail.mastered .collection-detail-image {
+        background-color: var(--logo-plate-color);
     }
 }
 
