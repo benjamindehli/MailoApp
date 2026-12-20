@@ -24,7 +24,7 @@ import {
     getStoredXp,
     addStoredXp
 } from "../storage.js";
-import { byId, setHidden, setImageSource, setDialogOpen } from "./dom.js";
+import { byId, setHidden, setImageSource, setDialogOpen, createMasteredIcon } from "./dom.js";
 import { renderLevelBar } from "./progressBars.js";
 
 const GAME_DELAY_AFTER_CORRECT_MS = 900;
@@ -213,7 +213,7 @@ function createAnswerButton(image, isGuessLogo) {
 // The game and number of caught logos last shown, so the count only pops when a logo is caught, not on every render
 let renderedCaught = { game: null, count: 0 };
 
-// The count of logos caught in the game pops, and "+1" (or "★★" for a mastered one) floats up from it
+// The count of logos caught in the game pops, and "+1" (or the mastered icon for a mastered one) floats up from it
 function popCaughtStat(isMastered) {
     const statElement = byId("game-caught-stat");
     statElement.classList.remove("pop");
@@ -224,7 +224,7 @@ function popCaughtStat(isMastered) {
     floatElement.classList.add("game-caught-float");
     floatElement.classList.toggle("mastered", isMastered);
     floatElement.setAttribute("aria-hidden", "true");
-    floatElement.textContent = isMastered ? "★★" : "+1";
+    floatElement.append(isMastered ? createMasteredIcon() : "+1");
     floatElement.addEventListener("animationend", () => floatElement.remove());
     statElement.append(floatElement);
 }
@@ -385,9 +385,13 @@ function renderGameOverCards(game) {
         parts.push(`${newCount} ${newCount === 1 ? "ny" : "nye"} i samlingen`);
     }
     if (masteredCount > 0) {
-        parts.push(`★★ ${masteredCount} mestret`);
+        parts.push(createMasteredIcon(), `${masteredCount} mestret`);
     }
-    byId("game-over-cards-title").textContent = parts.join(" · ");
+    // " · " between the new and the mastered, which starts with its icon
+    if (newCount > 0 && masteredCount > 0) {
+        parts.splice(1, 0, " · ");
+    }
+    byId("game-over-cards-title").replaceChildren(...parts);
 
     const sorted = [...cardsCaught].sort((a, b) => Number(b.isMastered) - Number(a.isMastered));
     const shownCount = sorted.length > GAME_OVER_MAX_CARDS ? GAME_OVER_MAX_CARDS - 1 : sorted.length;

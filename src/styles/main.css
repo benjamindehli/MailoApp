@@ -262,6 +262,13 @@ button {
             mask-image: url("../assets/icons/guess-picture.svg");
         }
     }
+    /* Not a game, but mastered: caught in both games. Gold, as everything about mastered. */
+    &.game-icon-mastered {
+        --game-color: #fdd663;
+        &::before {
+            mask-image: url("../assets/icons/mastered.svg");
+        }
+    }
 }
 
 /* The XP towards the next level, in the menu and in Profil */
@@ -488,6 +495,9 @@ button {
             }
         }
         .profile-collection-count-mastered {
+            display: flex;
+            align-items: center;
+            gap: 5px;
             color: #fdd663;
             white-space: nowrap;
         }
@@ -959,6 +969,10 @@ button {
         hyphens: auto;
     }
     .collection-detail-status {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 6px;
         font-size: 18px;
         font-weight: 700;
         color: #fdd663;
@@ -1123,7 +1137,7 @@ button {
             animation: caught-pop 500ms ease-out;
         }
     }
-    /* "+1" or "★★", floating up from the count and fading away */
+    /* "+1" or the mastered icon, floating up from the count and fading away */
     .game-caught-float {
         position: absolute;
         top: 100%;
@@ -1399,6 +1413,10 @@ button {
             margin-top: 14px;
         }
         .game-over-cards-title {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 5px;
             margin: 0 0 6px;
             font-size: 14px;
             font-weight: 700;

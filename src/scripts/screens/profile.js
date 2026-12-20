@@ -10,7 +10,7 @@ import {
     getCaughtCount,
     getCollectionProgress
 } from "../storage.js";
-import { byId, setHidden, formatDate, GAMES, getGame, createGameIcon } from "./dom.js";
+import { byId, setHidden, formatDate, GAMES, getGame, createGameIcon, createMasteredIcon } from "./dom.js";
 import { renderLevelBar } from "./progressBars.js";
 
 export function showProfile(store) {
@@ -46,7 +46,9 @@ function createCollectionRow(imageType) {
         countElement.append(createGameIcon(game), createElement("span", "profile-collection-count-text"));
         countsElement.append(countElement);
     });
-    countsElement.append(createElement("span", "profile-collection-count-mastered"));
+    const masteredElement = createElement("span", "profile-collection-count-mastered");
+    masteredElement.append(createMasteredIcon(), createElement("span", "profile-collection-count-text"));
+    countsElement.append(masteredElement);
     textElement.append(createElement("span", "profile-collection-title", imageType.title), countsElement);
 
     const arrowElement = createElement("span", "profile-collection-arrow", "›");
@@ -163,7 +165,7 @@ function renderAchievements() {
     });
 }
 
-// E.g. "8/15" in Gjett navn, "3/15" in Gjett bilde and "★★ 2", with the label
+// E.g. "8/15" in Gjett navn, "3/15" in Gjett bilde and 2 mestret, with the label
 // "Fylkesvåpen. 8 av 15 i Gjett navn, 3 av 15 i Gjett bilde, 2 mestret"
 function renderCollections() {
     byId("profile-collections")
@@ -179,7 +181,8 @@ function renderCollections() {
                 labels.push(`${caught} av ${total} i ${getGame(variant).name}`);
             });
             const { mastered } = getCollectionProgress(type);
-            buttonElement.querySelector(".profile-collection-count-mastered").textContent = `★★ ${mastered}`;
+            const masteredElement = buttonElement.querySelector(".profile-collection-count-mastered");
+            masteredElement.querySelector(".profile-collection-count-text").textContent = mastered;
             const title = buttonElement.querySelector(".profile-collection-title").textContent;
             buttonElement.setAttribute("aria-label", `${title}. ${labels.join(", ")}, ${mastered} mestret`);
         });

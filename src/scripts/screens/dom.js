@@ -21,6 +21,12 @@ export function createGameIcon(game) {
     return iconElement;
 }
 
+// The icon for mastered (caught in both games): a gold tile with a star, the same size as the games' icons.
+// Hidden from screen readers, since "mestret" is always said too.
+export function createMasteredIcon() {
+    return createGameIcon({ icon: "mastered" });
+}
+
 export function byId(id) {
     return document.getElementById(id);
 }

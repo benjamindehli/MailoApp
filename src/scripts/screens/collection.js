@@ -18,7 +18,17 @@ import {
     COLLECTION_FILTERS,
     matchesCollectionFilter
 } from "../storage.js";
-import { byId, setHidden, setDialogOpen, setPressed, formatDate, GAMES, getGame, createGameIcon } from "./dom.js";
+import {
+    byId,
+    setHidden,
+    setDialogOpen,
+    setPressed,
+    formatDate,
+    GAMES,
+    getGame,
+    createGameIcon,
+    createMasteredIcon
+} from "./dom.js";
 
 export function openCollection(store, type) {
     store.update((state) => {
@@ -90,8 +100,10 @@ function createFilterButton(filter) {
     const game = getFilterGame(filter);
     if (game) {
         labelElement.append(createGameIcon(game), "mangler");
+    } else if (filter === "mastered") {
+        labelElement.append(createMasteredIcon(), "mestret");
     } else {
-        labelElement.textContent = filter === "mastered" ? "★★ mestret" : "Alle";
+        labelElement.textContent = "Alle";
     }
     const countElement = document.createElement("span");
     countElement.classList.add("collection-filter-count");
@@ -275,7 +287,8 @@ function renderDetail(collectionState) {
     byId("collection-detail").classList.toggle("mastered", mastered);
     byId("collection-detail-image").setAttribute("src", getImageUrl(image));
     byId("collection-detail-title").textContent = image.title;
-    byId("collection-detail-status").textContent = mastered ? "★★ Mestret" : "★ Samlet";
+    const statusElement = byId("collection-detail-status");
+    statusElement.replaceChildren(...(mastered ? [createMasteredIcon(), "Mestret"] : ["Samlet"]));
     byId("collection-detail-games").replaceChildren(...createDetailGameRows(image));
 }
 
