@@ -1,0 +1,693 @@
+{
+    "_comment": "Trafikkskilt: Norwegian road signs from Wikimedia Commons, only files marked public domain there. The names are the signs' Norwegian names, close to those in skiltforskriften. Imported with tools/import-commons-logos.mjs, which checks the licence again.",
+    "type": "trafikkskilt",
+    "title": "Trafikkskilt",
+    "logos": [
+        {
+            "key": "100-1",
+            "title": "Farlig sving til høyre",
+            "file": "NO road sign 100.1.svg",
+            "license": "Public domain",
+            "sign": "100.1"
+        },
+        {
+            "key": "100-2",
+            "title": "Farlig sving til venstre",
+            "file": "NO road sign 100.2.svg",
+            "license": "Public domain",
+            "sign": "100.2"
+        },
+        {
+            "key": "102-1",
+            "title": "Farlige svinger, først til høyre",
+            "file": "NO road sign 102.1.svg",
+            "license": "Public domain",
+            "sign": "102.1"
+        },
+        {
+            "key": "102-2",
+            "title": "Farlige svinger, først til venstre",
+            "file": "NO road sign 102.2.svg",
+            "license": "Public domain",
+            "sign": "102.2"
+        },
+        {
+            "key": "104-1",
+            "title": "Bratt bakke",
+            "file": "NO road sign 104.1.svg",
+            "license": "Public domain",
+            "sign": "104.1"
+        },
+        {
+            "key": "106-1",
+            "title": "Smalere veg",
+            "file": "NO road sign 106.1.svg",
+            "license": "Public domain",
+            "sign": "106.1"
+        },
+        {
+            "key": "108",
+            "title": "Ujevn veg",
+            "file": "NO road sign 108.svg",
+            "license": "Public domain",
+            "sign": "108"
+        },
+        {
+            "key": "109",
+            "title": "Fartshump",
+            "file": "NO road sign 109.svg",
+            "license": "Public domain",
+            "sign": "109"
+        },
+        {
+            "key": "110",
+            "title": "Vegarbeid",
+            "file": "NO road sign 110.svg",
+            "license": "Public domain",
+            "sign": "110"
+        },
+        {
+            "key": "112",
+            "title": "Steinsprut",
+            "file": "NO road sign 112.svg",
+            "license": "Public domain",
+            "sign": "112"
+        },
+        {
+            "key": "114-1",
+            "title": "Rasfare",
+            "file": "NO road sign 114.1.svg",
+            "license": "Public domain",
+            "sign": "114.1"
+        },
+        {
+            "key": "116",
+            "title": "Glatt kjørebane",
+            "file": "NO road sign 116.svg",
+            "license": "Public domain",
+            "sign": "116"
+        },
+        {
+            "key": "117",
+            "title": "Farlig vegskulder",
+            "file": "NO road sign 117.svg",
+            "license": "Public domain",
+            "sign": "117"
+        },
+        {
+            "key": "118",
+            "title": "Bevegelig bru",
+            "file": "NO road sign 118.svg",
+            "license": "Public domain",
+            "sign": "118"
+        },
+        {
+            "key": "120",
+            "title": "Kai, strand eller ferjeleie",
+            "file": "NO road sign 120.svg",
+            "license": "Public domain",
+            "sign": "120"
+        },
+        {
+            "key": "122",
+            "title": "Tunnel",
+            "file": "NO road sign 122.svg",
+            "license": "Public domain",
+            "sign": "122"
+        },
+        {
+            "key": "124",
+            "title": "Farlig vegkryss",
+            "file": "NO road sign 124.svg",
+            "license": "Public domain",
+            "sign": "124"
+        },
+        {
+            "key": "126",
+            "title": "Rundkjøring",
+            "file": "NO road sign 126.svg",
+            "license": "Public domain",
+            "sign": "126"
+        },
+        {
+            "key": "132",
+            "title": "Trafikklyssignal",
+            "file": "NO road sign 132.svg",
+            "license": "Public domain",
+            "sign": "132"
+        },
+        {
+            "key": "134",
+            "title": "Planovergang med bom",
+            "file": "NO road sign 134.svg",
+            "license": "Public domain",
+            "sign": "134"
+        },
+        {
+            "key": "135",
+            "title": "Planovergang uten bom",
+            "file": "NO road sign 135.svg",
+            "license": "Public domain",
+            "sign": "135"
+        },
+        {
+            "key": "140",
+            "title": "Gangfelt",
+            "file": "NO road sign 140.svg",
+            "license": "Public domain",
+            "sign": "140"
+        },
+        {
+            "key": "142",
+            "title": "Barn",
+            "file": "NO road sign 142.svg",
+            "license": "Public domain",
+            "sign": "142"
+        },
+        {
+            "key": "144",
+            "title": "Syklende",
+            "file": "NO road sign 144.svg",
+            "license": "Public domain",
+            "sign": "144"
+        },
+        {
+            "key": "146-1",
+            "title": "Elg",
+            "file": "NO road sign 146.1.svg",
+            "license": "Public domain",
+            "sign": "146.1"
+        },
+        {
+            "key": "146-2",
+            "title": "Rein",
+            "file": "NO road sign 146.2.svg",
+            "license": "Public domain",
+            "sign": "146.2"
+        },
+        {
+            "key": "146-3",
+            "title": "Hjort",
+            "file": "NO road sign 146.3.svg",
+            "license": "Public domain",
+            "sign": "146.3"
+        },
+        {
+            "key": "146-4",
+            "title": "Ku",
+            "file": "NO road sign 146.4.svg",
+            "license": "Public domain",
+            "sign": "146.4"
+        },
+        {
+            "key": "146-5",
+            "title": "Sau",
+            "file": "NO road sign 146.5.svg",
+            "license": "Public domain",
+            "sign": "146.5"
+        },
+        {
+            "key": "148",
+            "title": "Møtende trafikk",
+            "file": "NO road sign 148.svg",
+            "license": "Public domain",
+            "sign": "148"
+        },
+        {
+            "key": "149",
+            "title": "Kø",
+            "file": "NO road sign 149.svg",
+            "license": "Public domain",
+            "sign": "149"
+        },
+        {
+            "key": "150",
+            "title": "Lavtflyende fly",
+            "file": "NO road sign 150.svg",
+            "license": "Public domain",
+            "sign": "150"
+        },
+        {
+            "key": "152",
+            "title": "Sidevind",
+            "file": "NO road sign 152.svg",
+            "license": "Public domain",
+            "sign": "152"
+        },
+        {
+            "key": "155",
+            "title": "Ridende",
+            "file": "NO road sign 155.svg",
+            "license": "Public domain",
+            "sign": "155"
+        },
+        {
+            "key": "156",
+            "title": "Annen fare",
+            "file": "NO road sign 156.svg",
+            "license": "Public domain",
+            "sign": "156"
+        },
+        {
+            "key": "202",
+            "title": "Vikeplikt",
+            "file": "NO road sign 202.svg",
+            "license": "Public domain",
+            "sign": "202"
+        },
+        {
+            "key": "204",
+            "title": "Stopp",
+            "file": "NO road sign 204.svg",
+            "license": "Public domain",
+            "sign": "204"
+        },
+        {
+            "key": "206",
+            "title": "Forkjørsveg",
+            "file": "NO road sign 206.svg",
+            "license": "Public domain",
+            "sign": "206"
+        },
+        {
+            "key": "208",
+            "title": "Slutt på forkjørsveg",
+            "file": "NO road sign 208.svg",
+            "license": "Public domain",
+            "sign": "208"
+        },
+        {
+            "key": "210",
+            "title": "Forkjørskryss",
+            "file": "NO road sign 210.svg",
+            "license": "Public domain",
+            "sign": "210"
+        },
+        {
+            "key": "212",
+            "title": "Vikeplikt for møtende",
+            "file": "NO road sign 212.svg",
+            "license": "Public domain",
+            "sign": "212"
+        },
+        {
+            "key": "214",
+            "title": "Møtende har vikeplikt",
+            "file": "NO road sign 214.svg",
+            "license": "Public domain",
+            "sign": "214"
+        },
+        {
+            "key": "302",
+            "title": "Innkjøring forbudt",
+            "file": "NO road sign 302.svg",
+            "license": "Public domain",
+            "sign": "302"
+        },
+        {
+            "key": "306-0",
+            "title": "Forbudt for alle kjøretøy",
+            "file": "NO road sign 306.0.svg",
+            "license": "Public domain",
+            "sign": "306.0"
+        },
+        {
+            "key": "306-1",
+            "title": "Forbudt for motorvogn",
+            "file": "NO road sign 306.1.svg",
+            "license": "Public domain",
+            "sign": "306.1"
+        },
+        {
+            "key": "306-4",
+            "title": "Forbudt for motorsykkel og moped",
+            "file": "NO road sign 306.4.svg",
+            "license": "Public domain",
+            "sign": "306.4"
+        },
+        {
+            "key": "306-5",
+            "title": "Forbudt for lastebil og trekkbil",
+            "file": "NO road sign 306.5.svg",
+            "license": "Public domain",
+            "sign": "306.5"
+        },
+        {
+            "key": "306-6",
+            "title": "Forbudt for syklende",
+            "file": "NO road sign 306.6.svg",
+            "license": "Public domain",
+            "sign": "306.6"
+        },
+        {
+            "key": "306-7",
+            "title": "Forbudt for gående",
+            "file": "NO road sign 306.7.svg",
+            "license": "Public domain",
+            "sign": "306.7"
+        },
+        {
+            "key": "306-8",
+            "title": "Forbudt for gående og syklende",
+            "file": "NO road sign 306.8.svg",
+            "license": "Public domain",
+            "sign": "306.8"
+        },
+        {
+            "key": "306-9",
+            "title": "Forbudt for ridende",
+            "file": "NO road sign 306.9.svg",
+            "license": "Public domain",
+            "sign": "306.9"
+        },
+        {
+            "key": "308",
+            "title": "Forbudt for farlig gods",
+            "file": "NO road sign 308.svg",
+            "license": "Public domain",
+            "sign": "308"
+        },
+        {
+            "key": "330-1",
+            "title": "Forbudt for høyresving",
+            "file": "NO road sign 330.1.svg",
+            "license": "Public domain",
+            "sign": "330.1"
+        },
+        {
+            "key": "330-2",
+            "title": "Forbudt for venstresving",
+            "file": "NO road sign 330.2.svg",
+            "license": "Public domain",
+            "sign": "330.2"
+        },
+        {
+            "key": "332",
+            "title": "Forbudt for å snu",
+            "file": "NO road sign 332.svg",
+            "license": "Public domain",
+            "sign": "332"
+        },
+        {
+            "key": "334",
+            "title": "Forbikjøring forbudt",
+            "file": "NO road sign 334.svg",
+            "license": "Public domain",
+            "sign": "334"
+        },
+        {
+            "key": "335",
+            "title": "Forbikjøring forbudt for lastebil",
+            "file": "NO road sign 335.svg",
+            "license": "Public domain",
+            "sign": "335"
+        },
+        {
+            "key": "336",
+            "title": "Slutt på forbikjøringsforbud",
+            "file": "NO road sign 336.svg",
+            "license": "Public domain",
+            "sign": "336"
+        },
+        {
+            "key": "362-60",
+            "title": "Fartsgrense",
+            "file": "NO road sign 362.60.svg",
+            "license": "Public domain",
+            "sign": "362.60"
+        },
+        {
+            "key": "364-60",
+            "title": "Slutt på fartsgrense",
+            "file": "NO road sign 364.60.svg",
+            "license": "Public domain",
+            "sign": "364.60"
+        },
+        {
+            "key": "366",
+            "title": "Fartsgrensesone",
+            "file": "NO road sign 366.svg",
+            "license": "Public domain",
+            "sign": "366"
+        },
+        {
+            "key": "368",
+            "title": "Slutt på fartsgrensesone",
+            "file": "NO road sign 368.svg",
+            "license": "Public domain",
+            "sign": "368"
+        },
+        {
+            "key": "370",
+            "title": "Stans forbudt",
+            "file": "NO road sign 370.svg",
+            "license": "Public domain",
+            "sign": "370"
+        },
+        {
+            "key": "372",
+            "title": "Parkering forbudt",
+            "file": "NO road sign 372.svg",
+            "license": "Public domain",
+            "sign": "372"
+        },
+        {
+            "key": "402-1",
+            "title": "Påbudt kjøreretning til høyre",
+            "file": "NO road sign 402.1.svg",
+            "license": "Public domain",
+            "sign": "402.1"
+        },
+        {
+            "key": "402-2",
+            "title": "Påbudt kjøreretning til venstre",
+            "file": "NO road sign 402.2.svg",
+            "license": "Public domain",
+            "sign": "402.2"
+        },
+        {
+            "key": "402-3",
+            "title": "Påbudt kjøreretning rett fram",
+            "file": "NO road sign 402.3.svg",
+            "license": "Public domain",
+            "sign": "402.3"
+        },
+        {
+            "key": "404-1",
+            "title": "Påbudt kjørefelt til høyre",
+            "file": "NO road sign 404.1.svg",
+            "license": "Public domain",
+            "sign": "404.1"
+        },
+        {
+            "key": "406",
+            "title": "Påbudt rundkjøring",
+            "file": "NO road sign 406.svg",
+            "license": "Public domain",
+            "sign": "406"
+        },
+        {
+            "key": "502",
+            "title": "Motorveg",
+            "file": "NO road sign 502.svg",
+            "license": "Public domain",
+            "sign": "502"
+        },
+        {
+            "key": "503",
+            "title": "Motortrafikkveg",
+            "file": "NO road sign 503.svg",
+            "license": "Public domain",
+            "sign": "503"
+        },
+        {
+            "key": "504",
+            "title": "Slutt på motorveg",
+            "file": "NO road sign 504.svg",
+            "license": "Public domain",
+            "sign": "504"
+        },
+        {
+            "key": "505",
+            "title": "Slutt på motortrafikkveg",
+            "file": "NO road sign 505.svg",
+            "license": "Public domain",
+            "sign": "505"
+        },
+        {
+            "key": "508-1",
+            "title": "Kollektivfelt",
+            "file": "NO road sign 508.1.svg",
+            "license": "Public domain",
+            "sign": "508.1"
+        },
+        {
+            "key": "512",
+            "title": "Holdeplass for buss",
+            "file": "NO road sign 512.svg",
+            "license": "Public domain",
+            "sign": "512"
+        },
+        {
+            "key": "518",
+            "title": "Gangveg",
+            "file": "NO road sign 518.svg",
+            "license": "Public domain",
+            "sign": "518"
+        },
+        {
+            "key": "520",
+            "title": "Sykkelveg",
+            "file": "NO road sign 520.svg",
+            "license": "Public domain",
+            "sign": "520"
+        },
+        {
+            "key": "522",
+            "title": "Gang- og sykkelveg",
+            "file": "NO road sign 522.svg",
+            "license": "Public domain",
+            "sign": "522"
+        },
+        {
+            "key": "524",
+            "title": "Møteplass",
+            "file": "NO road sign 524.svg",
+            "license": "Public domain",
+            "sign": "524"
+        },
+        {
+            "key": "526-1",
+            "title": "Envegskjøring",
+            "file": "NO road sign 526.1.svg",
+            "license": "Public domain",
+            "sign": "526.1"
+        },
+        {
+            "key": "527-1",
+            "title": "Blindveg",
+            "file": "NO road sign 527.1.svg",
+            "license": "Public domain",
+            "sign": "527.1"
+        },
+        {
+            "key": "540",
+            "title": "Gatetun",
+            "file": "NO road sign 540.svg",
+            "license": "Public domain",
+            "sign": "540"
+        },
+        {
+            "key": "542",
+            "title": "Slutt på gatetun",
+            "file": "NO road sign 542.svg",
+            "license": "Public domain",
+            "sign": "542"
+        },
+        {
+            "key": "548",
+            "title": "Gågate",
+            "file": "NO road sign 548.svg",
+            "license": "Public domain",
+            "sign": "548"
+        },
+        {
+            "key": "550",
+            "title": "Slutt på gågate",
+            "file": "NO road sign 550.svg",
+            "license": "Public domain",
+            "sign": "550"
+        },
+        {
+            "key": "552",
+            "title": "Parkering",
+            "file": "NO road sign 552.svg",
+            "license": "Public domain",
+            "sign": "552"
+        },
+        {
+            "key": "556-1",
+            "title": "Automatisk trafikkontroll",
+            "file": "NO road sign 556.1.svg",
+            "license": "Public domain",
+            "sign": "556.1"
+        },
+        {
+            "key": "558",
+            "title": "Videoovervåking",
+            "file": "NO road sign 558.svg",
+            "license": "Public domain",
+            "sign": "558"
+        },
+        {
+            "key": "602",
+            "title": "Førstehjelp",
+            "file": "NO road sign 602.svg",
+            "license": "Public domain",
+            "sign": "602"
+        },
+        {
+            "key": "605",
+            "title": "Nødtelefon",
+            "file": "NO road sign 605.svg",
+            "license": "Public domain",
+            "sign": "605"
+        },
+        {
+            "key": "606",
+            "title": "Brannslokningsapparat",
+            "file": "NO road sign 606.svg",
+            "license": "Public domain",
+            "sign": "606"
+        },
+        {
+            "key": "608",
+            "title": "Verksted",
+            "file": "NO road sign 608.svg",
+            "license": "Public domain",
+            "sign": "608"
+        },
+        {
+            "key": "610-1",
+            "title": "Drivstoff",
+            "file": "NO road sign 610.1.svg",
+            "license": "Public domain",
+            "sign": "610.1"
+        },
+        {
+            "key": "612",
+            "title": "Toalett",
+            "file": "NO road sign 612.svg",
+            "license": "Public domain",
+            "sign": "612"
+        },
+        {
+            "key": "613-1",
+            "title": "Rasteplass",
+            "file": "NO road sign 613.1.svg",
+            "license": "Public domain",
+            "sign": "613.1"
+        },
+        {
+            "key": "616",
+            "title": "Spisested",
+            "file": "NO road sign 616.svg",
+            "license": "Public domain",
+            "sign": "616"
+        },
+        {
+            "key": "618",
+            "title": "Campingplass",
+            "file": "NO road sign 618.svg",
+            "license": "Public domain",
+            "sign": "618"
+        },
+        {
+            "key": "624",
+            "title": "Vandrerhjem",
+            "file": "NO road sign 624.svg",
+            "license": "Public domain",
+            "sign": "624"
+        }
+    ]
+}
