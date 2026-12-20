@@ -1,0 +1,320 @@
+{
+    "_comment": "Merkevarer: symbol logos (no brand name written out) from Wikimedia Commons, only files marked public domain there. Imported with tools/import-commons-logos.mjs, which checks the licence again. The logos are trademarks of their owners.",
+    "type": "merkevare",
+    "title": "Merkevarer",
+    "darkLogos": true,
+    "logos": [
+        {
+            "key": "adidas",
+            "title": "Adidas",
+            "file": "Adidas 2022 logo.svg",
+            "license": "Public domain"
+        },
+        {
+            "key": "android",
+            "title": "Android",
+            "file": "Android Robot Head 2023.svg",
+            "license": "Public domain"
+        },
+        {
+            "key": "apple",
+            "title": "Apple",
+            "file": "Apple logo black.svg",
+            "license": "Public domain"
+        },
+        {
+            "key": "apple-music",
+            "title": "Apple Music",
+            "file": "Apple Music icon.svg",
+            "license": "Public domain"
+        },
+        {
+            "key": "bluetooth",
+            "title": "Bluetooth",
+            "file": "Bluetooth figure mark (2016).svg",
+            "license": "Public domain"
+        },
+        {
+            "key": "circle-k",
+            "title": "Circle K",
+            "file": "Circle K logo.svg",
+            "license": "Public domain"
+        },
+        {
+            "key": "de-olympiske-ringene",
+            "title": "De olympiske ringene",
+            "file": "Olympic rings without rims.svg",
+            "license": "Public domain"
+        },
+        {
+            "key": "domino-s",
+            "title": "Domino's",
+            "file": "Domino's pizza logo.svg",
+            "license": "Public domain"
+        },
+        {
+            "key": "dropbox",
+            "title": "Dropbox",
+            "file": "Dropbox Icon.svg",
+            "license": "Public domain"
+        },
+        {
+            "key": "excel",
+            "title": "Excel",
+            "file": "Microsoft Office Excel (2025–present).svg",
+            "license": "Public domain"
+        },
+        {
+            "key": "facebook",
+            "title": "Facebook",
+            "file": "2021 Facebook icon.svg",
+            "license": "Public domain"
+        },
+        {
+            "key": "gmail",
+            "title": "Gmail",
+            "file": "Gmail icon (2020).svg",
+            "license": "Public domain"
+        },
+        {
+            "key": "google",
+            "title": "Google",
+            "file": "Google \"G\" logo.svg",
+            "license": "Public domain"
+        },
+        {
+            "key": "google-chrome",
+            "title": "Google Chrome",
+            "file": "Google Chrome icon (February 2022).svg",
+            "license": "Public domain"
+        },
+        {
+            "key": "google-disk",
+            "title": "Google Disk",
+            "file": "Google Drive icon (2020).svg",
+            "license": "Public domain"
+        },
+        {
+            "key": "google-foto",
+            "title": "Google Foto",
+            "file": "Google Photos icon (2020-2025).svg",
+            "license": "Public domain"
+        },
+        {
+            "key": "gucci",
+            "title": "Gucci",
+            "file": "1960s Gucci Logo.svg",
+            "license": "Public domain"
+        },
+        {
+            "key": "instagram",
+            "title": "Instagram",
+            "file": "Instagram logo 2016.svg",
+            "license": "Public domain"
+        },
+        {
+            "key": "louis-vuitton",
+            "title": "Louis Vuitton",
+            "file": "Louis Vuitton SVG Monogram Logo.svg",
+            "license": "Public domain"
+        },
+        {
+            "key": "lufthansa",
+            "title": "Lufthansa",
+            "file": "Lufthansa DDR Logo.svg",
+            "license": "Public domain"
+        },
+        {
+            "key": "mastercard",
+            "title": "Mastercard",
+            "file": "Mastercard 2019 logo.svg",
+            "license": "Public domain"
+        },
+        {
+            "key": "mcdonald-s",
+            "title": "McDonald's",
+            "file": "McDonald's Golden Arches.svg",
+            "license": "Public domain"
+        },
+        {
+            "key": "messenger",
+            "title": "Messenger",
+            "file": "Facebook Messenger logo 2020.svg",
+            "license": "Public domain"
+        },
+        {
+            "key": "minecraft",
+            "title": "Minecraft",
+            "file": "Minecraft cube.svg",
+            "license": "Public domain"
+        },
+        {
+            "key": "netflix",
+            "title": "Netflix",
+            "file": "Netflix 2016 N logo.svg",
+            "license": "Public domain"
+        },
+        {
+            "key": "nike",
+            "title": "Nike",
+            "file": "Logo NIKE.svg",
+            "license": "Public domain"
+        },
+        {
+            "key": "nintendo-switch",
+            "title": "Nintendo Switch",
+            "file": "Nintendo Switch Logo (without text).svg",
+            "license": "Public domain"
+        },
+        {
+            "key": "opera",
+            "title": "Opera",
+            "file": "Opera 2015 icon.svg",
+            "license": "Public domain"
+        },
+        {
+            "key": "outlook",
+            "title": "Outlook",
+            "file": "Microsoft Outlook Icon (2025–present).svg",
+            "license": "Public domain"
+        },
+        {
+            "key": "paypal",
+            "title": "PayPal",
+            "file": "PayPal Logo Icon 2014.svg",
+            "license": "Public domain"
+        },
+        {
+            "key": "pinterest",
+            "title": "Pinterest",
+            "file": "Pinterest circle.svg",
+            "license": "Public domain"
+        },
+        {
+            "key": "powerpoint",
+            "title": "PowerPoint",
+            "file": "Microsoft Office PowerPoint (2025–present).svg",
+            "license": "Public domain"
+        },
+        {
+            "key": "reddit",
+            "title": "Reddit",
+            "file": "Snoo.svg",
+            "license": "Public domain"
+        },
+        {
+            "key": "reebok",
+            "title": "Reebok",
+            "file": "Reebok red logo.svg",
+            "license": "Public domain"
+        },
+        {
+            "key": "roblox",
+            "title": "Roblox",
+            "file": "Roblox icon - 2017.svg",
+            "license": "Public domain"
+        },
+        {
+            "key": "shazam",
+            "title": "Shazam",
+            "file": "Shazam icon.svg",
+            "license": "Public domain"
+        },
+        {
+            "key": "signal",
+            "title": "Signal",
+            "file": "Signal-Logo-Ultramarine (2024).svg",
+            "license": "Public domain"
+        },
+        {
+            "key": "slack",
+            "title": "Slack",
+            "file": "Slack icon 2019.svg",
+            "license": "Public domain"
+        },
+        {
+            "key": "spotify",
+            "title": "Spotify",
+            "file": "Spotify icon.svg",
+            "license": "Public domain"
+        },
+        {
+            "key": "steam",
+            "title": "Steam",
+            "file": "Steam icon logo.svg",
+            "license": "Public domain"
+        },
+        {
+            "key": "telegram",
+            "title": "Telegram",
+            "file": "Telegram logo.svg",
+            "license": "Public domain"
+        },
+        {
+            "key": "telenor",
+            "title": "Telenor",
+            "file": "Telenor logo.svg",
+            "license": "Public domain"
+        },
+        {
+            "key": "threads",
+            "title": "Threads",
+            "file": "Threads (app) logo.svg",
+            "license": "Public domain"
+        },
+        {
+            "key": "tiktok",
+            "title": "TikTok",
+            "file": "TikTok Logo.svg",
+            "license": "Public domain"
+        },
+        {
+            "key": "twitch",
+            "title": "Twitch",
+            "file": "Twitch Glitch Logo Purple.svg",
+            "license": "Public domain"
+        },
+        {
+            "key": "usb",
+            "title": "USB",
+            "file": "USB icon.svg",
+            "license": "Public domain"
+        },
+        {
+            "key": "whatsapp",
+            "title": "WhatsApp",
+            "file": "WhatsApp Logo green.svg",
+            "license": "Public domain"
+        },
+        {
+            "key": "windows",
+            "title": "Windows",
+            "file": "Windows logo - 2021 (Black).svg",
+            "license": "Public domain"
+        },
+        {
+            "key": "word",
+            "title": "Word",
+            "file": "Microsoft Office Word (2025–present).svg",
+            "license": "Public domain"
+        },
+        {
+            "key": "x",
+            "title": "X",
+            "file": "X logo 2023.svg",
+            "license": "Public domain"
+        },
+        {
+            "key": "xiaomi",
+            "title": "Xiaomi",
+            "file": "Xiaomi Auto Logo.svg",
+            "license": "Public domain"
+        },
+        {
+            "key": "youtube",
+            "title": "YouTube",
+            "file": "YouTube social red squircle (2024).svg",
+            "license": "Public domain"
+        }
+    ]
+}
