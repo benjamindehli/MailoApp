@@ -1,7 +1,8 @@
 // The "Samling" screen: an album per category. Collected logos are shown with their name and which games
 // they were caught in, mastered ones (caught in both games) with a gold frame, and the rest as dark silhouettes.
-// Tapping a collected logo shows it larger, with when it was first caught in each game. The filters at the top
-// show only the logos still missing in one of the games, or the mastered ones.
+// Tapping a collected logo shows it larger, with when it was first caught in each game, and arrows to flip to the
+// collected logos before and after it. The filters at the top show only the logos still missing in one of the
+// games, or the mastered ones.
 
 import { images, filterByType, sortByTitle, getImageUrl, getImageType } from "../dataHelpers.js";
 import { goBack, PROFILE_ROUTE } from "../router.js";
@@ -41,6 +42,30 @@ function setDetailImage(store, imageKey) {
     store.update(({ collection }) => {
         collection.detailImageKey = imageKey;
     });
+}
+
+// The logos the detail dialog can flip between: the collected ones on the screen, in the same order as the
+// grid. Each with its number in the category, as on the cards.
+function getDetailImages({ type, filter }) {
+    const collection = getCollection();
+    return sortByTitle(filterByType(images, type))
+        .map((image, index) => ({ image, number: index + 1 }))
+        .filter(({ image }) => isCollected(image, collection) && matchesCollectionFilter(image, filter, collection));
+}
+
+// step: -1 for the logo before, 1 for the one after. Nothing happens at the ends.
+function showNeighbour(store, step) {
+    const detailImages = getDetailImages(store.state.collection);
+    const index = detailImages.findIndex(({ image }) => image.key === store.state.collection.detailImageKey);
+    const neighbour = detailImages[index + step];
+    if (index === -1 || !neighbour) {
+        return;
+    }
+    setDetailImage(store, neighbour.image.key);
+    // A button that is disabled at the end loses the focus, so it moves to the other arrow
+    if (document.activeElement?.disabled) {
+        byId(step < 0 ? "collection-detail-next" : "collection-detail-previous").focus();
+    }
 }
 
 function setFilter(store, filter) {
@@ -109,6 +134,30 @@ export function initCollection(store) {
     detailElement.addEventListener("click", (event) => {
         if (event.target === detailElement) {
             setDetailImage(store, null);
+        }
+    });
+    byId("collection-detail-previous").addEventListener("click", () => showNeighbour(store, -1));
+    byId("collection-detail-next").addEventListener("click", () => showNeighbour(store, 1));
+    detailElement.addEventListener("keydown", (event) => {
+        const step = { ArrowLeft: -1, ArrowRight: 1 }[event.key];
+        if (step) {
+            event.preventDefault();
+            showNeighbour(store, step);
+        }
+    });
+    // A swipe sideways on the dialog flips too, as in a photo album
+    let swipeStartX = null;
+    detailElement.addEventListener("touchstart", (event) => {
+        swipeStartX = event.touches.length === 1 ? event.touches[0].clientX : null;
+    });
+    detailElement.addEventListener("touchend", (event) => {
+        if (swipeStartX === null) {
+            return;
+        }
+        const distance = event.changedTouches[0].clientX - swipeStartX;
+        swipeStartX = null;
+        if (Math.abs(distance) > 50) {
+            showNeighbour(store, distance < 0 ? 1 : -1);
         }
     });
     detailElement.addEventListener("close", () => {
@@ -208,14 +257,20 @@ function createDetailGameRows(image) {
     });
 }
 
-function renderDetail(type, imageKey) {
-    const image = filterByType(images, type).find(({ key }) => key === imageKey);
+function renderDetail(collectionState) {
+    const detailImages = getDetailImages(collectionState);
+    const index = detailImages.findIndex(({ image }) => image.key === collectionState.detailImageKey);
     // Closed if the logo is gone or not collected, e.g. after a reset or with an old key
-    const isOpen = Boolean(image) && isCollected(image);
+    const isOpen = index !== -1;
     setDialogOpen(byId("collection-detail"), isOpen);
     if (!isOpen) {
         return;
     }
+    const { image, number } = detailImages[index];
+    const total = filterByType(images, collectionState.type).length;
+    byId("collection-detail-number").textContent = `Nr. ${number} av ${total}`;
+    byId("collection-detail-previous").disabled = index === 0;
+    byId("collection-detail-next").disabled = index === detailImages.length - 1;
     const mastered = isMastered(image);
     byId("collection-detail").classList.toggle("mastered", mastered);
     byId("collection-detail-image").setAttribute("src", getImageUrl(image));
@@ -291,5 +346,5 @@ export function renderCollection(state) {
         setHidden(byId("collection-empty"), items.length > 0);
         renderedGridKey = gridKey;
     }
-    renderDetail(type, state.collection.detailImageKey);
+    renderDetail(state.collection);
 }

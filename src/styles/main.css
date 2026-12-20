@@ -861,11 +861,57 @@ button {
 
 /* A collected logo, shown larger with when it was first caught in each game. Uses .dialog for the box. */
 .collection-detail {
+    .collection-detail-number {
+        margin: -8px 0 8px;
+        font-size: 14px;
+        font-variant-numeric: tabular-nums;
+        opacity: 0.7;
+    }
+    /* The logo, with an arrow on each side to flip to the one before and after */
+    .collection-detail-viewer {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        margin-bottom: 16px;
+    }
+    .collection-detail-arrow {
+        display: flex;
+        flex: none;
+        align-items: center;
+        justify-content: center;
+        width: 44px;
+        height: 44px;
+        padding: 0;
+        border: none;
+        border-radius: 50%;
+        background-color: rgba(255, 255, 255, 0.1);
+        cursor: pointer;
+        transition: var(--transition-bg);
+        &:hover {
+            background-color: rgba(255, 255, 255, 0.2);
+        }
+        &:active {
+            background-color: rgba(255, 255, 255, 0.3);
+        }
+        &:disabled {
+            opacity: 0.25;
+            cursor: default;
+            background-color: rgba(255, 255, 255, 0.1);
+        }
+        &.next img {
+            transform: scaleX(-1);
+        }
+        img {
+            width: 28px;
+            height: 28px;
+        }
+    }
     .collection-detail-image {
         display: block;
+        min-width: 0;
         width: 160px;
         height: 180px;
-        margin: 0 auto 16px;
         object-fit: contain;
     }
     &.mastered .collection-detail-image {
