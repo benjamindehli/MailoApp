@@ -22,6 +22,11 @@ function findKey(object, value) {
     return Object.keys(object).find((key) => object[key] === value);
 }
 
+// Whether the hash is a game's address. Unlike parseRoute, this works before the data is loaded.
+export function isGameHash(hash) {
+    return hash.replace(/^#\/?/, "").split("/")[0] === SCREEN_PATHS.game;
+}
+
 // Returns null if the hash is not a valid route
 export function parseRoute(hash) {
     const [screenPath, type, variantPath, ...rest] = hash.replace(/^#\/?/, "").split("/").filter(Boolean);

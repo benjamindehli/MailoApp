@@ -46,6 +46,8 @@ self.addEventListener("activate", (event) => {
                         .map((name) => caches.delete(name))
                 )
             )
+            // Take over open pages right away, so they can reload with the new version (see init.js)
+            .then(() => self.clients.claim())
     );
 });
 
