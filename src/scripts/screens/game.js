@@ -210,9 +210,38 @@ function createAnswerButton(image, isGuessLogo) {
     return buttonElement;
 }
 
+// The game and number of caught logos last shown, so the count only pops when a logo is caught, not on every render
+let renderedCaught = { game: null, count: 0 };
+
+// The count of logos caught in the game pops, and "+1" (or "★★" for a mastered one) floats up from it
+function popCaughtStat(isMastered) {
+    const statElement = byId("game-caught-stat");
+    statElement.classList.remove("pop");
+    // Reading the size restarts the animation when two catches come close together
+    statElement.getBoundingClientRect();
+    statElement.classList.add("pop");
+    const floatElement = document.createElement("span");
+    floatElement.classList.add("game-caught-float");
+    floatElement.classList.toggle("mastered", isMastered);
+    floatElement.setAttribute("aria-hidden", "true");
+    floatElement.textContent = isMastered ? "★★" : "+1";
+    floatElement.addEventListener("animationend", () => floatElement.remove());
+    statElement.append(floatElement);
+}
+
+function renderCaughtStat(game) {
+    const count = game.cardsCaught.length;
+    byId("game-caught").textContent = count;
+    if (renderedCaught.game === game && count > renderedCaught.count) {
+        popCaughtStat(game.cardsCaught[count - 1].isMastered);
+    }
+    renderedCaught = { game, count };
+}
+
 function renderStats(game) {
     byId("game-score").textContent = game.score;
     byId("game-streak").textContent = game.streak;
+    renderCaughtStat(game);
     const hearts = Array.from({ length: GAME_LIVES }, (_, index) => {
         const heartElement = document.createElement("span");
         heartElement.textContent = "♥";

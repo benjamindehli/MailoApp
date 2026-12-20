@@ -499,6 +499,29 @@ button {
     }
 }
 
+/* The count of caught logos growing for a moment, in green */
+@keyframes caught-pop {
+    40% {
+        transform: scale(1.3);
+        color: #81c995;
+    }
+}
+
+/* Starts under the count and rises past it while fading */
+@keyframes caught-float {
+    from {
+        opacity: 0;
+        transform: translateY(4px);
+    }
+    20% {
+        opacity: 1;
+    }
+    to {
+        opacity: 0;
+        transform: translateY(-36px);
+    }
+}
+
 /* A card turning over from its back (seen at 180°) to the front */
 @keyframes card-flip {
     from {
@@ -1085,6 +1108,7 @@ button {
         gap: 18px;
     }
     .game-stat {
+        position: relative;
         display: flex;
         align-items: center;
         gap: 5px;
@@ -1094,11 +1118,49 @@ button {
             width: 24px;
             height: 24px;
         }
+        /* The logos caught in the game. Pops when one is caught. */
+        &.caught.pop {
+            animation: caught-pop 500ms ease-out;
+        }
+    }
+    /* "+1" or "★★", floating up from the count and fading away */
+    .game-caught-float {
+        position: absolute;
+        top: 100%;
+        right: -4px;
+        font-size: 16px;
+        font-weight: 700;
+        color: #81c995;
+        white-space: nowrap;
+        pointer-events: none;
+        animation: caught-float 1100ms ease-out forwards;
+        &.mastered {
+            color: #fdd663;
+        }
     }
     .game-lives {
         padding-right: 10px;
         font-size: 22px;
         letter-spacing: 2px;
+    }
+    /* Smaller on narrow phones, so all three stats fit between the close button and the hearts */
+    @media screen and (max-width: 360px) {
+        .game-stats {
+            gap: 12px;
+        }
+        .game-stat {
+            gap: 4px;
+            font-size: 20px;
+            img {
+                width: 20px;
+                height: 20px;
+            }
+        }
+        .game-lives {
+            padding-right: 6px;
+            font-size: 18px;
+            letter-spacing: 1px;
+        }
     }
     .game-heart {
         color: #ff5a6e;
