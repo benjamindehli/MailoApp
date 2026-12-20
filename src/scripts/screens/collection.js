@@ -118,8 +118,8 @@ export function initCollection(store) {
     });
 }
 
-// One badge per game at the bottom of the picture, with the game's icon: gold when the logo was caught in that
-// game, dim when not yet
+// One badge per game, with the game's icon: in the game's color when the logo was caught in that game, dim when
+// not yet
 function createCaughtBadges(caughtVariants) {
     const badgesElement = document.createElement("span");
     badgesElement.classList.add("collection-item-badges");
@@ -133,12 +133,13 @@ function createCaughtBadges(caughtVariants) {
     return badgesElement;
 }
 
-// E.g. "Agder, mestret" or "Agder, samlet i Gjett navn". The badges are icons only, so this says the same.
-function getCollectionItemLabel(image, caughtVariants) {
+// E.g. "Nr. 1, Agder, mestret" or "Nr. 2, Akershus, samlet i Gjett navn". The badges are icons only, so this
+// says the same.
+function getCollectionItemLabel(image, number, caughtVariants) {
     if (caughtVariants.length === GAMES.length) {
-        return `${image.title}, mestret`;
+        return `Nr. ${number}, ${image.title}, mestret`;
     }
-    return `${image.title}, samlet i ${getGame(caughtVariants[0]).name}`;
+    return `Nr. ${number}, ${image.title}, samlet i ${getGame(caughtVariants[0]).name}`;
 }
 
 function createItemImage(image, alt) {
@@ -156,14 +157,31 @@ function createItemName(text) {
     return nameElement;
 }
 
-// Collected logos are buttons that open the detail dialog. The rest are dark silhouettes with "?".
-function createCollectionItem(image, collection) {
+// The top row of a card: its number in the category, and the badges for the games it was caught in
+function createCardTop(number, caughtVariants) {
+    const topElement = document.createElement("span");
+    topElement.classList.add("collection-item-top");
+    const numberElement = document.createElement("span");
+    numberElement.classList.add("collection-item-number");
+    numberElement.textContent = `Nr. ${number}`;
+    topElement.append(numberElement);
+    if (caughtVariants.length > 0) {
+        topElement.append(createCaughtBadges(caughtVariants));
+    }
+    return topElement;
+}
+
+// Every logo is a card of the same size, like in a collector's album. number: its place in the category, in
+// alphabetical order, so it stays the same with any filter. Collected logos are buttons that open the detail
+// dialog, and the rest are dark cards with the silhouette and "???".
+function createCollectionItem(image, number, collection) {
     if (!isCollected(image, collection)) {
         const itemElement = document.createElement("div");
         itemElement.classList.add("collection-item");
-        const nameElement = createItemName("?");
+        const nameElement = createItemName("???");
         nameElement.setAttribute("aria-hidden", "true");
-        itemElement.append(createItemImage(image, "Ikke samlet ennå"), nameElement);
+        itemElement.append(createCardTop(number, []), createItemImage(image, `Nr. ${number}, ikke samlet ennå`));
+        itemElement.append(nameElement);
         return itemElement;
     }
     const caughtVariants = getCaughtVariants(image, collection);
@@ -171,11 +189,8 @@ function createCollectionItem(image, collection) {
     itemElement.classList.add("collection-item", "collected");
     itemElement.classList.toggle("mastered", isMastered(image, collection));
     itemElement.dataset.key = image.key;
-    itemElement.setAttribute("aria-label", getCollectionItemLabel(image, caughtVariants));
-    const pictureElement = document.createElement("span");
-    pictureElement.classList.add("collection-item-picture");
-    pictureElement.append(createItemImage(image, ""), createCaughtBadges(caughtVariants));
-    itemElement.append(pictureElement, createItemName(image.title));
+    itemElement.setAttribute("aria-label", getCollectionItemLabel(image, number, caughtVariants));
+    itemElement.append(createCardTop(number, caughtVariants), createItemImage(image, ""), createItemName(image.title));
     return itemElement;
 }
 
@@ -268,8 +283,9 @@ export function renderCollection(state) {
     if (renderedGridKey !== gridKey) {
         const collection = getCollection();
         const items = sortByTitle(filterByType(images, type))
-            .filter((image) => matchesCollectionFilter(image, filter, collection))
-            .map((image) => createCollectionItem(image, collection));
+            .map((image, index) => ({ image, number: index + 1 }))
+            .filter(({ image }) => matchesCollectionFilter(image, filter, collection))
+            .map(({ image, number }) => createCollectionItem(image, number, collection));
         byId("collection-grid").replaceChildren(...items);
         byId("collection-empty").textContent = getEmptyText(filter);
         setHidden(byId("collection-empty"), items.length > 0);
