@@ -41,8 +41,7 @@ let nextQuestionTimeoutId = null;
 
 export function startGame(store, type, variant) {
     clearTimeout(nextQuestionTimeoutId);
-    const game = createGame(type, variant, filterByType(images, type), getStoredScores(type, variant));
-    game.xpAtStart = getStoredXp();
+    const game = createGame(type, variant, filterByType(images, type), getStoredScores(type, variant), getStoredXp());
     nextQuestion(game);
     store.update((state) => {
         state.game = game;
@@ -76,7 +75,7 @@ function saveRecordsIfImproved(game) {
 function unlockAchievements(game) {
     const achievements = unlockReachedAchievements(game);
     game.achievementsUnlocked.push(...achievements);
-    game.xpEarned += achievements.reduce((sum, achievement) => sum + achievement.xp, 0);
+    game.xpEarned += sumXp(achievements);
     return achievements;
 }
 
@@ -182,8 +181,8 @@ function handleAnswer(store, title) {
 
 function endGame(store, game) {
     // A finished game counts towards achievements like "Fullfør 10 runder", shown in the game over dialog
+    // The records are already saved, after each right answer
     const achievements = store.update(() => {
-        saveRecordsIfImproved(game);
         addPlayedGame();
         game.isOver = true;
         return unlockAchievements(game);

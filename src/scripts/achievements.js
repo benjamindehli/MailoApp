@@ -1,7 +1,7 @@
 // Achievements ("Prestasjoner"): goals that are unlocked once and give bonus XP.
 // Each one is reached when a stat (see getAchievementStats) gets to its target, so the list is easy to change.
 
-import { imageTypes } from "./dataHelpers.js";
+import { images, imageTypes, filterByType } from "./dataHelpers.js";
 import { getLevelProgress } from "./progression.js";
 import {
     getPlayerStats,
@@ -16,7 +16,7 @@ import {
 // getAchievementStats), the target for that stat, and the bonus XP. The id is what is saved, so keep it.
 // A target can be a function, for targets that depend on the data, e.g. the number of logos in a category.
 const allCategories = () => imageTypes.length;
-const allInCategory = (type) => () => getCollectionProgress(type).total;
+const allInCategory = (type) => () => filterByType(images, type).length;
 
 const ACHIEVEMENT_ROWS = [
     ["first-catch", "Første fangst", "Samle din første logo", "collected", 1, 25],

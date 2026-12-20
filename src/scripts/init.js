@@ -27,8 +27,7 @@ if ("serviceWorker" in navigator) {
         navigator.serviceWorker
             // Check sw.js and precache-manifest.js for a new version without using the browser's HTTP cache
             .register("./sw.js", { updateViaCache: "none" })
-            .then((reg) => console.log("service Worker: registered"))
-            .catch((err) => console.log(`service worker; Error:${err}`));
+            .catch((error) => console.error("The service worker could not be registered", error));
     });
 }
 

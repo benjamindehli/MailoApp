@@ -5,19 +5,12 @@ import { images, imageTypes, filterByType, getImageTypeUrl } from "../dataHelper
 import { getLevelProgress } from "../progression.js";
 import { navigateTo, PROFILE_ROUTE } from "../router.js";
 import { getStoredScores, getCaughtCount, getStoredXp } from "../storage.js";
-import { byId, setHidden, GAMES, createGameIcon } from "./dom.js";
+import { byId, setHidden, createElement, GAMES, createGameIcon } from "./dom.js";
 
 export function showMenu(store) {
     store.update((state) => {
         state.screen = "menu";
     });
-}
-
-function createElement(tagName, className, textContent = "") {
-    const element = document.createElement(tagName);
-    element.classList.add(className);
-    element.textContent = textContent;
-    return element;
 }
 
 // An icon and a number, e.g. the trophy and the record. The button's label says the same for screen readers.
@@ -33,7 +26,8 @@ function createStat(className, iconName) {
 // Opens the game for the category. Under the game's icon and name are the record and how many are caught in it.
 function createActionButton(imageType, game) {
     const buttonElement = createElement("button", "image-type-action");
-    buttonElement.dataset.route = JSON.stringify({ screen: "game", type: imageType.type, variant: game.variant });
+    buttonElement.dataset.type = imageType.type;
+    buttonElement.dataset.variant = game.variant;
     buttonElement.dataset.label = `${game.name}, ${imageType.title}`;
     const statsElement = createElement("span", "image-type-action-stats");
     statsElement.setAttribute("aria-hidden", "true");
@@ -73,7 +67,8 @@ export function initMenu(store) {
     menuElement.addEventListener("click", (event) => {
         const buttonElement = event.target.closest(".image-type-action");
         if (buttonElement) {
-            navigateTo(JSON.parse(buttonElement.dataset.route));
+            const { type, variant } = buttonElement.dataset;
+            navigateTo({ screen: "game", type, variant });
         }
     });
     byId("player-level").addEventListener("click", () => navigateTo(PROFILE_ROUTE));
@@ -105,7 +100,7 @@ export function renderMenu(state) {
             const type = rowElement.dataset.type;
             const total = filterByType(images, type).length;
             rowElement.querySelectorAll(".image-type-action").forEach((buttonElement) => {
-                const { variant } = JSON.parse(buttonElement.dataset.route);
+                const { variant } = buttonElement.dataset;
                 const { highScore } = getStoredScores(type, variant);
                 const caught = getCaughtCount(type, variant);
                 const setValue = (selector, value) => {

@@ -13,7 +13,8 @@ const GAME_POINTS_PER_DIFFICULTY_STEP = 5;
 export const GAME_SIMILAR_POOL_SIZE = 6;
 
 // imagesOfType: the logos to play with. recordsAtStart: the stored records, to tell if a record is beaten.
-export function createGame(type, variant, imagesOfType, recordsAtStart) {
+// xpAtStart: the player's XP, for the level bar in the game over dialog.
+export function createGame(type, variant, imagesOfType, recordsAtStart, xpAtStart = 0) {
     return {
         type,
         variant,
@@ -38,7 +39,7 @@ export function createGame(type, variant, imagesOfType, recordsAtStart) {
         // XP earned in this game, the player's XP when it started, the achievements unlocked, and the logos
         // caught that were new in the game or became mastered ({ image, isMastered }), for the summary at the end
         xpEarned: 0,
-        xpAtStart: 0,
+        xpAtStart,
         achievementsUnlocked: [],
         cardsCaught: []
     };

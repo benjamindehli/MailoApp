@@ -32,11 +32,12 @@ export function filterByType(array, type) {
     return filterByPropertyValue(array, "type", type);
 }
 
+// Norwegian order (æ, ø and å last). Made once, since sorting with it is much faster than localeCompare.
+const collator = new Intl.Collator("nb-NO");
+
 // Returns a sorted copy, the array itself is not changed
 function sortByPropertyValue(array, property) {
-    return [...array].sort((a, b) => {
-        return a[property].localeCompare(b[property], "no-NB");
-    });
+    return [...array].sort((a, b) => collator.compare(a[property], b[property]));
 }
 
 export function sortByTitle(array) {

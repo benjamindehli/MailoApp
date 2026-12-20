@@ -242,7 +242,7 @@ export function resetCategoryProgress(type) {
     saveStoredData();
 }
 
-// How many logos in the category have been caught in one of the games
+// How many logos in the category have been caught in the given game
 export function getCaughtCount(type, variant) {
     const collection = getCollection();
     return filterByType(images, type).filter((image) => getCaughtVariants(image, collection).includes(variant)).length;
@@ -272,7 +272,7 @@ export function getCollectionProgress(type) {
     };
 }
 
-/* XP */
+/* Stats and XP */
 
 // Totals for the profile: logos collected and mastered in all categories, and the most correct answers in a row
 export function getPlayerStats() {
@@ -283,8 +283,8 @@ export function getPlayerStats() {
         collected: images.filter((image) => isCollected(image, collection)).length,
         mastered: images.filter((image) => isMastered(image, collection)).length,
         total: images.length,
-        longestStreak: Math.max(0, ...allScores.map((scores) => scores.longestStreak || 0)),
-        bestScore: Math.max(0, ...allScores.map((scores) => scores.highScore || 0)),
+        longestStreak: Math.max(0, ...allScores.map((scores) => scores.longestStreak)),
+        bestScore: Math.max(0, ...allScores.map((scores) => scores.highScore)),
         ...stats
     };
 }

@@ -10,7 +10,16 @@ import {
     getCaughtCount,
     getCollectionProgress
 } from "../storage.js";
-import { byId, setHidden, formatDate, GAMES, getGame, createGameIcon, createMasteredIcon } from "./dom.js";
+import {
+    byId,
+    setHidden,
+    createElement,
+    formatDate,
+    GAMES,
+    getGame,
+    createGameIcon,
+    createMasteredIcon
+} from "./dom.js";
 import { renderLevelBar } from "./progressBars.js";
 
 export function showProfile(store) {
@@ -18,13 +27,6 @@ export function showProfile(store) {
         state.screen = "profile";
     });
     byId("profile-scroll").scrollTop = 0;
-}
-
-function createElement(tagName, className, textContent = "") {
-    const element = document.createElement(tagName);
-    element.classList.add(className);
-    element.textContent = textContent;
-    return element;
 }
 
 // A button that opens Samling for a category. renderCollections fills in how many are caught and mastered.

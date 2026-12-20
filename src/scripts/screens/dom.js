@@ -31,11 +31,19 @@ export function byId(id) {
     return document.getElementById(id);
 }
 
+// An element with a class, and optionally a text
+export function createElement(tagName, className, textContent = "") {
+    const element = document.createElement(tagName);
+    element.classList.add(className);
+    element.textContent = textContent;
+    return element;
+}
+
 export function setHidden(element, hidden) {
     element.classList.toggle("hidden", hidden);
 }
 
-// For the buttons that switch a setting on and off (sound, confetti)
+// For buttons that are switched on and off: the settings and the filters in Samling
 export function setPressed(buttonElement, pressed) {
     buttonElement.classList.toggle("selected", pressed);
     buttonElement.setAttribute("aria-pressed", pressed);

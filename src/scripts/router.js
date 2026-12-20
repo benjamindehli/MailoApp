@@ -15,21 +15,26 @@ import { GAME_VARIANT_GUESS_NAME, GAME_VARIANT_GUESS_LOGO } from "./storage.js";
 const SCREEN_PATHS = { game: "spill", collection: "samling", profile: "profil" };
 const VARIANT_PATHS = { [GAME_VARIANT_GUESS_NAME]: "gjett-navn", [GAME_VARIANT_GUESS_LOGO]: "gjett-bilde" };
 
-export const MENU_ROUTE = { screen: "menu" };
+const MENU_ROUTE = { screen: "menu" };
 export const PROFILE_ROUTE = { screen: "profile" };
 
 function findKey(object, value) {
     return Object.keys(object).find((key) => object[key] === value);
 }
 
+// "#/spill/fylke/gjett-navn" gives ["spill", "fylke", "gjett-navn"]
+function getHashParts(hash) {
+    return hash.replace(/^#\/?/, "").split("/").filter(Boolean);
+}
+
 // Whether the hash is a game's address. Unlike parseRoute, this works before the data is loaded.
 export function isGameHash(hash) {
-    return hash.replace(/^#\/?/, "").split("/")[0] === SCREEN_PATHS.game;
+    return getHashParts(hash)[0] === SCREEN_PATHS.game;
 }
 
 // Returns null if the hash is not a valid route
 export function parseRoute(hash) {
-    const [screenPath, type, variantPath, ...rest] = hash.replace(/^#\/?/, "").split("/").filter(Boolean);
+    const [screenPath, type, variantPath, ...rest] = getHashParts(hash);
     if (!screenPath) {
         return MENU_ROUTE;
     }

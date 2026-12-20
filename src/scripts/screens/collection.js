@@ -61,13 +61,29 @@ function setDetailImage(store, imageKey) {
     });
 }
 
-// The logos the detail dialog can flip between: the collected ones on the screen, in the same order as the
-// grid. Each with its number in the category, as on the cards.
+// The logos in a category in alphabetical order, each with its number, as on the cards: [{ image, number }].
+// The logos never change after loading, so the list for each category is made once.
+const numberedImagesByType = new Map();
+
+function getNumberedImages(type) {
+    if (!numberedImagesByType.has(type)) {
+        const numberedImages = sortByTitle(filterByType(images, type)).map((image, index) => {
+            return { image, number: index + 1 };
+        });
+        numberedImagesByType.set(type, numberedImages);
+    }
+    return numberedImagesByType.get(type);
+}
+
+// The logos shown with a filter, e.g. only the mastered ones
+function getFilteredImages(type, filter, collection) {
+    return getNumberedImages(type).filter(({ image }) => matchesCollectionFilter(image, filter, collection));
+}
+
+// The logos the detail dialog can flip between: the collected ones on the screen, in the same order as the grid
 function getDetailImages({ type, filter }) {
     const collection = getCollection();
-    return sortByTitle(filterByType(images, type))
-        .map((image, index) => ({ image, number: index + 1 }))
-        .filter(({ image }) => isCollected(image, collection) && matchesCollectionFilter(image, filter, collection));
+    return getFilteredImages(type, filter, collection).filter(({ image }) => isCollected(image, collection));
 }
 
 // step: -1 for the logo before, 1 for the one after. Nothing happens at the ends.
@@ -286,7 +302,7 @@ function renderDetail(collectionState) {
         return;
     }
     const { image, number } = detailImages[index];
-    const total = filterByType(images, collectionState.type).length;
+    const total = getNumberedImages(collectionState.type).length;
     byId("collection-detail-number").textContent = `Nr. ${number} av ${total}`;
     byId("collection-detail-previous").disabled = index === 0;
     byId("collection-detail-next").disabled = index === detailImages.length - 1;
@@ -358,10 +374,9 @@ export function renderCollection(state) {
     const gridKey = `${type}:${filter}:${collected}:${mastered}`;
     if (renderedGridKey !== gridKey) {
         const collection = getCollection();
-        const items = sortByTitle(filterByType(images, type))
-            .map((image, index) => ({ image, number: index + 1 }))
-            .filter(({ image }) => matchesCollectionFilter(image, filter, collection))
-            .map(({ image, number }) => createCollectionItem(image, number, collection));
+        const items = getFilteredImages(type, filter, collection).map(({ image, number }) => {
+            return createCollectionItem(image, number, collection);
+        });
         byId("collection-grid").replaceChildren(...items);
         byId("collection-empty").textContent = getEmptyText(filter);
         setHidden(byId("collection-empty"), items.length > 0);

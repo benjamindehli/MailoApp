@@ -1,4 +1,4 @@
-// The bar for the player's level, used by the menu and Profil
+// The bar for the player's level, used by Profil and the game over dialog
 
 import { getLevelProgress } from "../progression.js";
 import { getStoredXp } from "../storage.js";
