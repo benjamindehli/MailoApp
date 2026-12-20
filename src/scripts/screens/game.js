@@ -462,7 +462,6 @@ export function renderGame(state) {
             byId("game-question-title").textContent = image.title;
         } else {
             setImageSource(byId("game-image"), getImageUrl(image));
-            byId("game-image").setAttribute("alt", "");
         }
         const buttons = game.question.options.map((option) => createAnswerButton(option, isGuessLogo));
         byId("game-answers").replaceChildren(...buttons);

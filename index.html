@@ -1,8 +1,7 @@
 <!DOCTYPE html>
-<html lang="no">
+<html lang="nb">
     <head>
         <meta charset="utf-8" />
-        <meta http-equiv="X-UA-Compatible" content="IE=edge" />
         <title>Mailo App</title>
         <!-- viewport-fit=cover: the app fills the whole screen on phones with a notch or rounded corners, and keeps
              its content inside the safe area itself (see --safe-top and the others in main.css) -->
@@ -54,7 +53,7 @@
                     </button>
                 </div>
             </nav>
-            <div id="menu-scroll" class="screen-scroll">
+            <div class="screen-scroll">
                 <div class="page-column">
                     <ul id="image-types-menu" class="image-types-menu" aria-label="Kategorier"></ul>
                 </div>
@@ -142,15 +141,13 @@
             <div id="collection-scroll" class="screen-scroll">
                 <!-- Which logos to show. The buttons are made in collection.js. -->
                 <div id="collection-filters" class="collection-filters" role="group" aria-label="Vis"></div>
-                <div class="collection-grid-container">
-                    <div id="collection-grid" class="collection-grid"></div>
-                    <p id="collection-empty" class="collection-empty hidden"></p>
-                    <div class="collection-reset">
-                        <button id="collection-reset-button" class="collection-reset-button">
-                            <span class="collection-reset-icon" aria-hidden="true"></span>
-                            <span id="collection-reset-label"></span>
-                        </button>
-                    </div>
+                <div id="collection-grid" class="collection-grid"></div>
+                <p id="collection-empty" class="collection-empty hidden"></p>
+                <div class="collection-reset">
+                    <button id="collection-reset-button" class="collection-reset-button">
+                        <span class="collection-reset-icon" aria-hidden="true"></span>
+                        <span id="collection-reset-label"></span>
+                    </button>
                 </div>
             </div>
             <dialog id="collection-detail" class="dialog collection-detail" aria-labelledby="collection-detail-title">
@@ -215,7 +212,7 @@
         <main id="game-screen" class="game-screen hidden">
             <nav class="main-navigation-bar">
                 <div class="nav-start">
-                    <button id="game-show-image-types-menu-screen" class="nav-close-button" aria-label="Avslutt">
+                    <button id="game-show-image-types-menu-screen" aria-label="Avslutt">
                         <img src="src/assets/icons/close.svg" alt="" />
                     </button>
                 </div>
@@ -240,7 +237,7 @@
             </nav>
             <div id="game-question-title" class="game-question-title"></div>
             <div class="game-image-container">
-                <img id="game-image" class="game-image" />
+                <img id="game-image" class="game-image" alt="" />
             </div>
             <div id="game-answers" class="game-answers"></div>
             <!-- Shows "Nivå 5!" when an answer gives a new level. A live region, so screen readers say it too. -->
