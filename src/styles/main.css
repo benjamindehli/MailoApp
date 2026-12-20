@@ -33,6 +33,13 @@
     color-scheme: dark;
     /* A light thumb on no track, where the browser lets it be styled. Inherited by everything. */
     scrollbar-color: rgba(255, 255, 255, 0.25) transparent;
+    /* The parts of the screen that a notch, rounded corners or the home indicator can cover, 0 elsewhere */
+    --safe-top: env(safe-area-inset-top, 0px);
+    --safe-right: env(safe-area-inset-right, 0px);
+    --safe-bottom: env(safe-area-inset-bottom, 0px);
+    --safe-left: env(safe-area-inset-left, 0px);
+    /* The top bar's height, without the safe area above it */
+    --navigation-height: 60px;
     --text-white: #e8eaed;
     --navigation-bg: linear-gradient(0deg, rgba(209, 225, 255, 0.08), rgba(209, 225, 255, 0.08)), rgba(0, 0, 0, .75);
     --navigation-line-color: rgba(255, 255, 255, 0.12);
@@ -136,9 +143,11 @@ button {
         overflow-y: auto;
         /* Room for the scrollbar even when there is nothing to scroll, so nothing moves sideways when it comes */
         scrollbar-gutter: stable;
-        /* Starts under the top bar, and things moved to with the keyboard are not hidden behind it */
-        padding-top: 60px;
-        scroll-padding-top: 60px;
+        /* Starts under the top bar, and things moved to with the keyboard are not hidden behind it. Clear of the
+           notch at the sides and of the home indicator at the bottom. */
+        padding: calc(var(--navigation-height) + var(--safe-top)) var(--safe-right) var(--safe-bottom)
+            var(--safe-left);
+        scroll-padding-top: calc(var(--navigation-height) + var(--safe-top));
     }
 }
 
@@ -609,8 +618,9 @@ button {
     grid-template-columns: 1fr minmax(0, auto) 1fr;
     align-items: center;
     gap: 8px;
-    height: 60px;
-    padding: 0 6px;
+    /* Reaches up under the status bar, with its content below it and clear of the notch at the sides */
+    height: calc(var(--navigation-height) + var(--safe-top));
+    padding: var(--safe-top) calc(6px + var(--safe-right)) 0 calc(6px + var(--safe-left));
     background: var(--navigation-bg);
     color: var(--text-white);
     /* A thin line at the bottom, which shows well on the frosted bar */
@@ -783,7 +793,7 @@ button {
 .collection-screen {
     /* The filters are about 64px tall, with 8px over them */
     .screen-scroll {
-        scroll-padding-top: 140px;
+        scroll-padding-top: calc(140px + var(--safe-top));
     }
     /* Four buttons in a row under the top bar: a label with a count under it. The pressed one is white. */
     .collection-filters {
@@ -1247,7 +1257,7 @@ button {
         flex: 1;
         min-height: 0;
         display: flex;
-        padding: 16px;
+        padding: 16px calc(16px + var(--safe-right)) 16px calc(16px + var(--safe-left));
         .game-image {
             width: 100%;
             height: 100%;
@@ -1257,12 +1267,14 @@ button {
     .game-answers {
         display: grid;
         grid-template-columns: 1fr;
-        gap: 8px;
-        padding: 8px;
+        --answers-space: 8px;
+        gap: var(--answers-space);
+        /* Clear of the notch at the sides and of the home indicator at the bottom */
+        padding: var(--answers-space) calc(var(--answers-space) + var(--safe-right))
+            calc(var(--answers-space) + var(--safe-bottom)) calc(var(--answers-space) + var(--safe-left));
         background: var(--navigation-bg);
         @media screen and (max-height: 700px) {
-            gap: 6px;
-            padding: 6px;
+            --answers-space: 6px;
         }
         @media screen and (min-width: 500px) {
             grid-template-columns: 1fr 1fr;
@@ -1358,7 +1370,7 @@ button {
     /* "🏆 Første fangst +25 XP" under the top bar, one line per achievement */
     .game-achievements {
         position: absolute;
-        top: 76px;
+        top: calc(76px + var(--safe-top));
         left: 0;
         right: 0;
         display: flex;
@@ -1385,13 +1397,14 @@ button {
             display: none;
         }
         .game-question-title {
+            --title-space: 20px;
             display: block;
-            padding: 20px 16px;
+            padding: var(--title-space) calc(16px + var(--safe-right)) var(--title-space) calc(16px + var(--safe-left));
             font-size: 32px;
             font-weight: 700;
             text-align: center;
             @media screen and (max-height: 700px) {
-                padding: 12px 16px;
+                --title-space: 12px;
                 font-size: 26px;
             }
             color: var(--text-white);
