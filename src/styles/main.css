@@ -463,21 +463,33 @@ button {
             display: block;
             font-size: 18px;
         }
-        /* One count per line, so every category looks the same */
+        /* All the counts on one line, as the numbers on the menu's cards */
         .profile-collection-counts {
             display: flex;
-            flex-direction: column;
-            margin-top: 2px;
-            font-size: 13px;
-            opacity: 0.85;
+            align-items: center;
+            gap: 14px;
+            margin-top: 4px;
+            font-size: 15px;
+            font-variant-numeric: tabular-nums;
+            /* Smaller on narrow phones, so the stars fit too */
+            @media screen and (max-width: 360px) {
+                gap: 8px;
+                font-size: 13px;
+            }
         }
         .profile-collection-count {
             display: flex;
             align-items: center;
             gap: 5px;
+            /* Room for "356/356", so the counts line up in columns in all the categories */
+            min-width: 5.6em;
+            @media screen and (max-width: 360px) {
+                min-width: 5.4em;
+            }
         }
         .profile-collection-count-mastered {
             color: #fdd663;
+            white-space: nowrap;
         }
         .profile-collection-arrow {
             font-size: 28px;

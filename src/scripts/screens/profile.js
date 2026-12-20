@@ -37,7 +37,9 @@ function createCollectionRow(imageType) {
     iconElement.setAttribute("alt", "");
 
     const textElement = createElement("span", "profile-collection-text");
+    // The short numbers are for the eye. The button's label says the same in words.
     const countsElement = createElement("span", "profile-collection-counts");
+    countsElement.setAttribute("aria-hidden", "true");
     GAMES.forEach((game) => {
         const countElement = createElement("span", "profile-collection-count");
         countElement.dataset.variant = game.variant;
@@ -161,20 +163,25 @@ function renderAchievements() {
     });
 }
 
-// E.g. "8 av 15 i Gjett navn", "3 av 15 i Gjett bilde" and "★★ 2 mestret"
+// E.g. "8/15" in Gjett navn, "3/15" in Gjett bilde and "★★ 2", with the label
+// "Fylkesvåpen. 8 av 15 i Gjett navn, 3 av 15 i Gjett bilde, 2 mestret"
 function renderCollections() {
     byId("profile-collections")
         .querySelectorAll(".profile-collection")
         .forEach((buttonElement) => {
             const { type } = buttonElement.dataset;
             const total = filterByType(images, type).length;
+            const labels = [];
             buttonElement.querySelectorAll(".profile-collection-count").forEach((countElement) => {
                 const { variant } = countElement.dataset;
-                const text = `${getCaughtCount(type, variant)} av ${total} i ${getGame(variant).name}`;
-                countElement.querySelector(".profile-collection-count-text").textContent = text;
+                const caught = getCaughtCount(type, variant);
+                countElement.querySelector(".profile-collection-count-text").textContent = `${caught}/${total}`;
+                labels.push(`${caught} av ${total} i ${getGame(variant).name}`);
             });
-            const masteredElement = buttonElement.querySelector(".profile-collection-count-mastered");
-            masteredElement.textContent = `★★ ${getCollectionProgress(type).mastered} mestret`;
+            const { mastered } = getCollectionProgress(type);
+            buttonElement.querySelector(".profile-collection-count-mastered").textContent = `★★ ${mastered}`;
+            const title = buttonElement.querySelector(".profile-collection-title").textContent;
+            buttonElement.setAttribute("aria-label", `${title}. ${labels.join(", ")}, ${mastered} mestret`);
         });
 }
 
