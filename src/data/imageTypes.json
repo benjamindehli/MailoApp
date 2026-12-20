@@ -3,5 +3,6 @@
     {"type":"kommune","title":"Kommunevåpen"},
     {"type":"politisk-parti","title":"Politiske partier"},
     {"type":"flagg","title":"Flagg"},
+    {"type":"land","title":"Land"},
     {"type":"bilmerke","title":"Bilmerker","darkLogos":true}
 ]
