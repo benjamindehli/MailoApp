@@ -19,7 +19,9 @@ import {
     addStoredXp,
     matchesCollectionFilter,
     getPlayerStats,
-    getCaughtCount
+    getCaughtCount,
+    addPlayedGame,
+    saveFlawlessScoreIfImproved
 } from "../src/scripts/storage.js";
 import { images, filterByType } from "../src/scripts/dataHelpers.js";
 
@@ -29,7 +31,8 @@ const DEFAULT_DATA = {
     scores: {},
     collection: {},
     xp: 0,
-    achievements: {}
+    achievements: {},
+    stats: { gamesPlayed: 0, bestFlawlessScore: 0 }
 };
 
 describe("loadStoredData", () => {
@@ -54,7 +57,8 @@ describe("loadStoredData", () => {
                 fylke_oslo: { "guess-name": "2026-12-01T10:00:00.000Z", "guess-logo": "2026-12-02T10:00:00.000Z" }
             },
             xp: 120,
-            achievements: { "first-catch": "2026-12-01T10:00:00.000Z" }
+            achievements: { "first-catch": "2026-12-01T10:00:00.000Z" },
+            stats: { gamesPlayed: 12, bestFlawlessScore: 9 }
         };
         assert.deepEqual(loadStoredData(createFakeStorage({ mailoapp: JSON.stringify(data) })), data);
     });
@@ -76,7 +80,8 @@ describe("normalizeStoredData", () => {
                 x: ["guess-name"]
             },
             xp: "-5",
-            achievements: { "first-catch": "2026-12-01T10:00:00.000Z", "streak-10": "soon", x: 5 }
+            achievements: { "first-catch": "2026-12-01T10:00:00.000Z", "streak-10": "soon", x: 5 },
+            stats: { gamesPlayed: "4.5", bestFlawlessScore: -2 }
         });
         assert.deepEqual(data, {
             version: 1,
@@ -84,7 +89,8 @@ describe("normalizeStoredData", () => {
             scores: { b: { "guess-name": { highScore: 3, longestStreak: 0 } } },
             collection: { fylke_oslo: { "guess-logo": "2026-12-02T10:00:00.000Z" } },
             xp: 0,
-            achievements: { "first-catch": "2026-12-01T10:00:00.000Z" }
+            achievements: { "first-catch": "2026-12-01T10:00:00.000Z" },
+            stats: { gamesPlayed: 4, bestFlawlessScore: 0 }
         });
     });
 });
@@ -202,6 +208,17 @@ describe("saving with localStorage", () => {
         assert.equal(stats.mastered, 1);
         assert.equal(stats.total, images.length);
         assert.equal(stats.longestStreak, 12);
+        assert.equal(stats.bestScore, 9);
+    });
+
+    test("the games played and the best score before a wrong answer are saved", () => {
+        addPlayedGame();
+        addPlayedGame();
+        saveFlawlessScoreIfImproved(8);
+        saveFlawlessScoreIfImproved(5);
+        assert.equal(getPlayerStats().gamesPlayed, 2);
+        assert.equal(getPlayerStats().bestFlawlessScore, 8);
+        assert.deepEqual(saved().stats, { gamesPlayed: 2, bestFlawlessScore: 8 });
     });
 
     test("remembers when a logo was first caught in each game", () => {

@@ -1,6 +1,6 @@
 // Profil: the player's level and stats, and tabs for the collection in each category and for the achievements
 
-import { ACHIEVEMENTS, getAchievementProgress, getAchievementStats } from "../achievements.js";
+import { getAchievements, getAchievementProgress, getAchievementStats } from "../achievements.js";
 import { images, imageTypes, filterByType, getImageTypeUrl } from "../dataHelpers.js";
 import { navigateTo, goBackToMenu } from "../router.js";
 import {
@@ -113,7 +113,7 @@ export function initProfile(store) {
         tabElements.find((tabElement) => tabElement.dataset.tab === tab).focus();
     });
 
-    byId("profile-achievements").append(...ACHIEVEMENTS.map(createAchievementRow));
+    byId("profile-achievements").append(...getAchievements().map(createAchievementRow));
 
     byId("profile-back-button").addEventListener("click", goBackToMenu);
 
@@ -144,9 +144,10 @@ function renderLevel() {
 function renderAchievements() {
     const unlocked = getUnlockedAchievements();
     const stats = getAchievementStats();
-    const unlockedCount = ACHIEVEMENTS.filter(({ id }) => id in unlocked).length;
-    byId("profile-achievements-count").textContent = `${unlockedCount}/${ACHIEVEMENTS.length}`;
-    ACHIEVEMENTS.forEach((achievement) => {
+    const achievements = getAchievements();
+    const unlockedCount = achievements.filter(({ id }) => id in unlocked).length;
+    byId("profile-achievements-count").textContent = `${unlockedCount}/${achievements.length}`;
+    achievements.forEach((achievement) => {
         const rowElement = byId("profile-achievements").querySelector(`[data-id="${achievement.id}"]`);
         const date = unlocked[achievement.id];
         rowElement.classList.toggle("unlocked", Boolean(date));

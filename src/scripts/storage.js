@@ -11,10 +11,13 @@ const GAME_VARIANTS = [GAME_VARIANT_GUESS_NAME, GAME_VARIANT_GUESS_LOGO];
 //     scores: { [type]: { [variant]: { highScore, longestStreak } } },
 //     collection: { "fylke_agder": { "guess-name": "2026-12-20T10:15:00.000Z", "guess-logo": "..." }, ... },
 //     xp: 0,
-//     achievements: { "first-catch": "2026-12-20T10:15:00.000Z", ... }
+//     achievements: { "first-catch": "2026-12-20T10:15:00.000Z", ... },
+//     stats: { gamesPlayed, bestFlawlessScore }
 // }
 // collection has the games each logo has been caught in, with when it was first caught in each.
 // A logo caught in both games is mastered. achievements has the ones unlocked, with when (see achievements.js).
+// stats has what the achievements need beyond that: the games played to the end, and the best score in a game
+// before the first wrong answer.
 // settings.confetti is null until chosen, so the default can follow the device's reduced motion setting.
 // Until the app is released, the shape can change without migrations: normalizeStoredData drops what no longer
 // fits. After the release, bump STORAGE_VERSION and add a migration step to migrateStoredData instead.
@@ -93,6 +96,11 @@ function normalizeAchievements(achievements) {
     );
 }
 
+// A whole number of 0 or more
+function normalizeCount(value) {
+    return Math.max(0, Math.floor(Number(value) || 0));
+}
+
 // Fills in defaults and drops anything that is not valid, so the rest of the app can trust the data
 export function normalizeStoredData(data) {
     const settings = isPlainObject(data?.settings) ? data.settings : {};
@@ -104,8 +112,12 @@ export function normalizeStoredData(data) {
         },
         scores: normalizeScores(data?.scores),
         collection: normalizeCollection(data?.collection),
-        xp: Math.max(0, Math.floor(Number(data?.xp) || 0)),
-        achievements: normalizeAchievements(data?.achievements)
+        xp: normalizeCount(data?.xp),
+        achievements: normalizeAchievements(data?.achievements),
+        stats: {
+            gamesPlayed: normalizeCount(data?.stats?.gamesPlayed),
+            bestFlawlessScore: normalizeCount(data?.stats?.bestFlawlessScore)
+        }
     };
 }
 
@@ -264,15 +276,31 @@ export function getCollectionProgress(type) {
 // Totals for the profile: logos collected and mastered in all categories, and the most correct answers in a row
 export function getPlayerStats() {
     const collection = getCollection();
-    const longestStreaks = Object.values(getStoredData().scores)
-        .flatMap((variants) => Object.values(variants))
-        .map((scores) => scores.longestStreak || 0);
+    const { scores, stats } = getStoredData();
+    const allScores = Object.values(scores).flatMap((variants) => Object.values(variants));
     return {
         collected: images.filter((image) => isCollected(image, collection)).length,
         mastered: images.filter((image) => isMastered(image, collection)).length,
         total: images.length,
-        longestStreak: Math.max(0, ...longestStreaks)
+        longestStreak: Math.max(0, ...allScores.map((scores) => scores.longestStreak || 0)),
+        bestScore: Math.max(0, ...allScores.map((scores) => scores.highScore || 0)),
+        ...stats
     };
+}
+
+// Called when a game has been played to the end
+export function addPlayedGame() {
+    getStoredData().stats.gamesPlayed++;
+    saveStoredData();
+}
+
+// flawlessScore: a game's score before its first wrong answer
+export function saveFlawlessScoreIfImproved(flawlessScore) {
+    const { stats } = getStoredData();
+    if (flawlessScore > stats.bestFlawlessScore) {
+        stats.bestFlawlessScore = flawlessScore;
+        saveStoredData();
+    }
 }
 
 export function getStoredXp() {

@@ -30,6 +30,8 @@ export function createGame(type, variant, imagesOfType, recordsAtStart) {
         score: 0,
         streak: 0,
         bestStreak: 0,
+        // The score before the first wrong answer
+        flawlessScore: 0,
         lives: GAME_LIVES,
         isOver: false,
         recordsAtStart,
@@ -110,6 +112,9 @@ export function answerQuestion(game, title) {
         game.score++;
         game.streak++;
         game.bestStreak = Math.max(game.bestStreak, game.streak);
+        if (game.lives === GAME_LIVES) {
+            game.flawlessScore = game.score;
+        }
     } else {
         game.streak = 0;
         game.lives--;

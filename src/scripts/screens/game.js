@@ -22,7 +22,9 @@ import {
     addToCollection,
     getCollectionProgress,
     getStoredXp,
-    addStoredXp
+    addStoredXp,
+    addPlayedGame,
+    saveFlawlessScoreIfImproved
 } from "../storage.js";
 import { byId, setHidden, setImageSource, setDialogOpen, createMasteredIcon } from "./dom.js";
 import { renderLevelBar } from "./progressBars.js";
@@ -58,6 +60,7 @@ export function stopGame(store) {
 }
 
 function saveRecordsIfImproved(game) {
+    saveFlawlessScoreIfImproved(game.flawlessScore);
     const stored = getStoredScores(game.type, game.variant);
     if (game.score > stored.highScore || game.bestStreak > stored.longestStreak) {
         saveStoredScores(game.type, game.variant, {
@@ -65,6 +68,14 @@ function saveRecordsIfImproved(game) {
             longestStreak: Math.max(stored.longestStreak, game.bestStreak)
         });
     }
+}
+
+// Unlocks the achievements the game has reached, and notes them and their XP on the game
+function unlockAchievements(game) {
+    const achievements = unlockReachedAchievements(game);
+    game.achievementsUnlocked.push(...achievements);
+    game.xpEarned += achievements.reduce((sum, achievement) => sum + achievement.xp, 0);
+    return achievements;
 }
 
 // Saves the catch, the XP and any achievements for a correct answer, and notes on game.answer what it led to
@@ -85,9 +96,8 @@ function rewardCorrectAnswer(game) {
     const xp = sumXp(rewards);
     addStoredXp(xp);
     // After the XP for the answer, since that XP can give a new level, and with it a level achievement
-    const achievements = unlockReachedAchievements(game.streak);
-    game.achievementsUnlocked.push(...achievements);
-    game.xpEarned += xp + achievements.reduce((sum, achievement) => sum + achievement.xp, 0);
+    const achievements = unlockAchievements(game);
+    game.xpEarned += xp;
     const levelAfter = getLevelProgress(getStoredXp()).level;
     Object.assign(game.answer, {
         isNewInCollection: isNew,
@@ -164,11 +174,16 @@ function handleAnswer(store, title) {
 }
 
 function endGame(store, game) {
-    store.update(() => {
+    // A finished game counts towards achievements like "Fullfør 10 runder", shown in the game over dialog
+    const achievements = store.update(() => {
         saveRecordsIfImproved(game);
+        addPlayedGame();
         game.isOver = true;
+        return unlockAchievements(game);
     });
-    if (isNewRecord(game)) {
+    if (achievements.length > 0) {
+        celebrateAchievement();
+    } else if (isNewRecord(game)) {
         celebrate();
     }
 }

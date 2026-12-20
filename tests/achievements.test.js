@@ -1,29 +1,37 @@
 import { test, describe, before } from "node:test";
 import assert from "node:assert/strict";
 import { createFakeStorage, loadTestData } from "./helpers.js";
-import { images, filterByType } from "../src/scripts/dataHelpers.js";
+import { images, imageTypes, filterByType } from "../src/scripts/dataHelpers.js";
 import {
-    ACHIEVEMENTS,
+    getAchievements,
     getAchievementProgress,
+    getAchievementStats,
     getNewlyReachedAchievements,
     unlockReachedAchievements
 } from "../src/scripts/achievements.js";
-import { addToCollection, getStoredXp, addStoredXp, getUnlockedAchievements } from "../src/scripts/storage.js";
+import {
+    addToCollection,
+    getStoredXp,
+    addStoredXp,
+    getUnlockedAchievements,
+    addPlayedGame
+} from "../src/scripts/storage.js";
 
-const NO_PROGRESS = {
-    collected: 0,
-    mastered: 0,
-    longestStreak: 0,
-    level: 1,
-    categoriesCollected: 0,
-    categoriesMastered: 0
-};
+// Some targets depend on the data. storage.js keeps the data in memory, so all these tests share their data.
+let NO_PROGRESS;
+before(async () => {
+    await loadTestData();
+    globalThis.localStorage = createFakeStorage();
+    NO_PROGRESS = getAchievementStats();
+});
+
+const findAchievement = (id) => getAchievements().find((achievement) => achievement.id === id);
 
 describe("the list of achievements", () => {
     test("every achievement has a unique id, a known stat, a target and XP", () => {
-        const ids = ACHIEVEMENTS.map(({ id }) => id);
+        const ids = getAchievements().map(({ id }) => id);
         assert.equal(new Set(ids).size, ids.length);
-        for (const achievement of ACHIEVEMENTS) {
+        for (const achievement of getAchievements()) {
             assert.ok(achievement.stat in NO_PROGRESS, achievement.id);
             assert.ok(achievement.target > 0, achievement.id);
             assert.ok(achievement.xp > 0, achievement.id);
@@ -33,6 +41,17 @@ describe("the list of achievements", () => {
 
     test("nothing is reached before playing", () => {
         assert.deepEqual(getNewlyReachedAchievements(NO_PROGRESS, []), []);
+    });
+
+    test("there is one for collecting all in each category, with the size of the category as target", () => {
+        for (const { type } of imageTypes) {
+            assert.equal(findAchievement(`all-${type}`)?.target, filterByType(images, type).length, type);
+        }
+    });
+
+    test("the goals for all categories follow the number of categories", () => {
+        assert.equal(findAchievement("explorer").target, imageTypes.length);
+        assert.equal(findAchievement("categories-collected-all").target, imageTypes.length);
     });
 });
 
@@ -50,7 +69,7 @@ describe("reaching achievements", () => {
     });
 
     test("progress counts up to the target and stops there", () => {
-        const achievement = ACHIEVEMENTS.find(({ id }) => id === "collected-50");
+        const achievement = findAchievement("collected-50");
         assert.deepEqual(getAchievementProgress(achievement, { ...NO_PROGRESS, collected: 37 }), {
             current: 37,
             target: 50
@@ -62,19 +81,13 @@ describe("reaching achievements", () => {
     });
 });
 
-// storage.js keeps the data in memory, so these tests share their data
 describe("unlocking with saved data", () => {
-    before(async () => {
-        await loadTestData();
-        globalThis.localStorage = createFakeStorage();
-    });
-
     test("unlocks, saves and gives XP once", () => {
         const [image] = filterByType(images, "fylke");
         addToCollection(image, "guess-name");
         const date = new Date("2026-12-20T10:00:00.000Z");
 
-        const unlocked = unlockReachedAchievements(1, date);
+        const unlocked = unlockReachedAchievements({ streak: 1 }, date);
 
         assert.deepEqual(
             unlocked.map(({ id }) => id),
@@ -82,14 +95,31 @@ describe("unlocking with saved data", () => {
         );
         assert.deepEqual(getUnlockedAchievements(), { "first-catch": date });
         assert.equal(getStoredXp(), 25);
-        assert.deepEqual(unlockReachedAchievements(1), [], "not again");
+        assert.deepEqual(unlockReachedAchievements({ streak: 1 }), [], "not again");
         assert.equal(getStoredXp(), 25);
     });
 
     test("the streak in the game being played counts", () => {
         assert.deepEqual(
-            unlockReachedAchievements(10).map(({ id }) => id),
+            unlockReachedAchievements({ streak: 10 }).map(({ id }) => id),
             ["streak-10"]
+        );
+    });
+
+    test("the score of the game being played counts, also the score before the first wrong answer", () => {
+        assert.deepEqual(
+            unlockReachedAchievements({ streak: 3, score: 25, flawlessScore: 20 }).map(({ id }) => id),
+            ["flawless-20", "score-25"]
+        );
+    });
+
+    test("games played to the end count", () => {
+        for (let i = 0; i < 10; i++) {
+            addPlayedGame();
+        }
+        assert.deepEqual(
+            unlockReachedAchievements().map(({ id }) => id),
+            ["games-10"]
         );
     });
 
@@ -99,7 +129,7 @@ describe("unlocking with saved data", () => {
         addToCollection(filterByType(images, "fylke")[0], "guess-logo");
 
         assert.deepEqual(
-            unlockReachedAchievements(0).map(({ id }) => id),
+            unlockReachedAchievements().map(({ id }) => id),
             ["first-mastered", "level-5"]
         );
     });
