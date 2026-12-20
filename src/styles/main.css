@@ -108,6 +108,8 @@ button {
 .page-screen {
     height: 100dvh;
     overflow-y: auto;
+    /* Room for the scrollbar even when there is nothing to scroll, so nothing moves sideways when it comes */
+    scrollbar-gutter: stable;
     color: var(--text-white);
     .page-column {
         display: flex;
@@ -729,6 +731,8 @@ button {
     position: relative;
     height: 100dvh;
     overflow-y: auto;
+    /* Room for the scrollbar even when there is nothing to scroll, so nothing moves sideways when it comes */
+    scrollbar-gutter: stable;
     /* Four buttons in a row under the top bar: a label with a count under it. The pressed one is white. */
     .collection-filters {
         display: grid;
