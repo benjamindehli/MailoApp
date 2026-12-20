@@ -177,7 +177,7 @@ button {
                 min-width: 0;
             }
             .image-type-actions {
-                grid-template-columns: repeat(2, 120px);
+                grid-template-columns: repeat(2, 150px);
                 margin-top: 0;
             }
         }
@@ -197,13 +197,9 @@ button {
             height: 56px;
         }
     }
-    .image-type-text {
-        flex: 1;
-        display: flex;
-        flex-direction: column;
-        min-width: 0;
-    }
     .image-type-title {
+        flex: 1;
+        min-width: 0;
         margin: 0;
         font-size: 22px;
         font-weight: 400;
@@ -248,10 +244,27 @@ button {
                 font-size: 16px;
             }
         }
-        .image-type-action-record {
-            margin-top: 2px;
-            font-size: 12px;
-            opacity: 0.75;
+        /* The record and how many are caught in this game, each an icon and a number */
+        .image-type-action-stats {
+            display: flex;
+            gap: 10px;
+            margin-top: 3px;
+            font-size: 13px;
+            font-variant-numeric: tabular-nums;
+        }
+        .image-type-action-record,
+        .image-type-action-caught {
+            display: flex;
+            align-items: center;
+            gap: 3px;
+            white-space: nowrap;
+        }
+        .image-type-action-caught {
+            opacity: 0.85;
+        }
+        .image-type-action-icon {
+            width: 15px;
+            height: 15px;
         }
     }
 }
@@ -270,46 +283,6 @@ button {
         background: linear-gradient(90deg, #f4c702, #fdd663);
         transition: width 600ms ease-out;
     }
-}
-
-/* How many are collected (light) and mastered (gold), see renderCollectionProgress */
-.collection-progress {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    margin-top: 4px;
-    &.complete .collection-progress-bar {
-        box-shadow: 0 0 6px rgba(253, 214, 99, 0.8);
-    }
-}
-.collection-progress-bar {
-    position: relative;
-    flex: 1;
-    height: 8px;
-    border-radius: 4px;
-    background-color: rgba(255, 255, 255, 0.15);
-    overflow: hidden;
-    .collection-progress-collected,
-    .collection-progress-mastered {
-        position: absolute;
-        inset: 0 auto 0 0;
-        border-radius: 4px;
-        transition: width 600ms ease-out;
-    }
-    .collection-progress-collected {
-        background-color: rgba(255, 255, 255, 0.55);
-    }
-    .collection-progress-mastered {
-        background: linear-gradient(90deg, #f4c702, #fdd663);
-    }
-}
-.collection-progress-text {
-    /* Fits "180/357 · 60 ★★", so all the bars have the same length */
-    min-width: 104px;
-    font-size: 13px;
-    font-variant-numeric: tabular-nums;
-    white-space: nowrap;
-    color: #fdd663;
 }
 
 .profile-screen {
@@ -414,7 +387,8 @@ button {
         }
         .profile-achievement-icon {
             flex: none;
-            font-size: 28px;
+            width: 28px;
+            height: 28px;
             filter: grayscale(1);
             opacity: 0.35;
         }
@@ -508,6 +482,17 @@ button {
         .profile-collection-title {
             display: block;
             font-size: 18px;
+        }
+        /* One count per line, so every category looks the same */
+        .profile-collection-counts {
+            display: flex;
+            flex-direction: column;
+            margin-top: 2px;
+            font-size: 13px;
+            opacity: 0.85;
+        }
+        .profile-collection-count-mastered {
+            color: #fdd663;
         }
         .profile-collection-arrow {
             font-size: 28px;

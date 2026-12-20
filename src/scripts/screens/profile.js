@@ -2,17 +2,20 @@
 // confetti settings
 
 import { ACHIEVEMENTS, getAchievementProgress, getAchievementStats } from "../achievements.js";
-import { imageTypes, getImageTypeUrl } from "../dataHelpers.js";
+import { images, imageTypes, filterByType, getImageType, getImageTypeUrl, getImageName } from "../dataHelpers.js";
 import { isEffectEnabled, setEffectEnabled, playCorrectSound, confettiFromElement } from "../effects.js";
 import { navigateTo, goBackToMenu } from "../router.js";
-import { getPlayerStats, getStoredXp, getUnlockedAchievements } from "../storage.js";
-import { byId, setHidden, setPressed, formatDate } from "./dom.js";
 import {
-    createCollectionProgress,
-    renderCollectionProgress,
-    getCollectionProgressLabel,
-    renderLevelBar
-} from "./progressBars.js";
+    GAME_VARIANT_GUESS_NAME,
+    GAME_VARIANT_GUESS_LOGO,
+    getPlayerStats,
+    getStoredXp,
+    getUnlockedAchievements,
+    getCaughtCount,
+    getCollectionProgress
+} from "../storage.js";
+import { byId, setHidden, setPressed, formatDate } from "./dom.js";
+import { renderLevelBar } from "./progressBars.js";
 
 const EFFECT_NAMES = { sound: "Lyd", confetti: "Konfetti" };
 
@@ -30,7 +33,7 @@ function createElement(tagName, className, textContent = "") {
     return element;
 }
 
-// A button that opens Samling for a category
+// A button that opens Samling for a category. renderCollections fills in how many are caught and mastered.
 function createCollectionRow(imageType) {
     const buttonElement = createElement("button", "profile-collection");
     buttonElement.dataset.type = imageType.type;
@@ -40,7 +43,13 @@ function createCollectionRow(imageType) {
     iconElement.setAttribute("alt", "");
 
     const textElement = createElement("span", "profile-collection-text");
-    textElement.append(createElement("span", "profile-collection-title", imageType.title), createCollectionProgress());
+    const countsElement = createElement("span", "profile-collection-counts");
+    countsElement.append(
+        createElement("span", "profile-collection-count-name"),
+        createElement("span", "profile-collection-count-logo"),
+        createElement("span", "profile-collection-count-mastered")
+    );
+    textElement.append(createElement("span", "profile-collection-title", imageType.title), countsElement);
 
     const arrowElement = createElement("span", "profile-collection-arrow", "›");
     arrowElement.setAttribute("aria-hidden", "true");
@@ -55,8 +64,9 @@ function createCollectionRow(imageType) {
 function createAchievementRow(achievement) {
     const rowElement = createElement("li", "profile-achievement");
     rowElement.dataset.id = achievement.id;
-    const iconElement = createElement("span", "profile-achievement-icon", "🏆");
-    iconElement.setAttribute("aria-hidden", "true");
+    const iconElement = createElement("img", "profile-achievement-icon");
+    iconElement.setAttribute("src", "src/assets/icons/trophy.svg");
+    iconElement.setAttribute("alt", "");
 
     const textElement = createElement("div", "profile-achievement-text");
     textElement.append(
@@ -145,6 +155,25 @@ function renderAchievements() {
     });
 }
 
+// E.g. "8 av 15 i Gjett navn", "3 av 15 i Gjett våpen" and "★★ 2 mestret"
+function renderCollections() {
+    byId("profile-collections")
+        .querySelectorAll(".profile-collection")
+        .forEach((buttonElement) => {
+            const { type } = buttonElement.dataset;
+            const imageType = getImageType(type);
+            const total = filterByType(images, type).length;
+            const setText = (className, text) => {
+                buttonElement.querySelector(`.${className}`).textContent = text;
+            };
+            const nameCount = getCaughtCount(type, GAME_VARIANT_GUESS_NAME);
+            const logoCount = getCaughtCount(type, GAME_VARIANT_GUESS_LOGO);
+            setText("profile-collection-count-name", `${nameCount} av ${total} i Gjett navn`);
+            setText("profile-collection-count-logo", `${logoCount} av ${total} i Gjett ${getImageName(imageType)}`);
+            setText("profile-collection-count-mastered", `★★ ${getCollectionProgress(type).mastered} mestret`);
+        });
+}
+
 function renderStats() {
     const { collected, mastered, total, longestStreak } = getPlayerStats();
     byId("profile-stat-collected").textContent = `${collected} / ${total}`;
@@ -160,16 +189,8 @@ export function renderProfile(state) {
     }
     renderLevel();
     renderStats();
+    renderCollections();
     renderAchievements();
-
-    byId("profile-collections")
-        .querySelectorAll(".profile-collection")
-        .forEach((buttonElement) => {
-            const { type } = buttonElement.dataset;
-            renderCollectionProgress(buttonElement.querySelector(".collection-progress"), type);
-            const title = buttonElement.querySelector(".profile-collection-title").textContent;
-            buttonElement.setAttribute("aria-label", `Samling for ${title}, ${getCollectionProgressLabel(type)}`);
-        });
 
     document.querySelectorAll(".effect-button").forEach((buttonElement) => {
         const effect = buttonElement.dataset.effect;

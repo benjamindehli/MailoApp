@@ -229,6 +229,12 @@ export function resetCategoryProgress(type) {
     saveStoredData();
 }
 
+// How many logos in the category have been caught in one of the games
+export function getCaughtCount(type, variant) {
+    const collection = getCollection();
+    return filterByType(images, type).filter((image) => getCaughtVariants(image, collection).includes(variant)).length;
+}
+
 export function getCollectionProgress(type) {
     const collection = getCollection();
     const imagesOfType = filterByType(images, type);

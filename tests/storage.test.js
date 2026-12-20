@@ -18,7 +18,8 @@ import {
     getStoredXp,
     addStoredXp,
     getCollectionProgressText,
-    getPlayerStats
+    getPlayerStats,
+    getCaughtCount
 } from "../src/scripts/storage.js";
 import { images, filterByType } from "../src/scripts/dataHelpers.js";
 
@@ -160,6 +161,16 @@ describe("saving with localStorage", () => {
         assert.equal(getCollectionProgress("kommune").collected, 1);
         assert.deepEqual(Object.keys(saved().collection), ["kommune_bergen"]);
         assert.equal(getStoredXp(), xp, "XP belongs to the player, not the category");
+    });
+
+    test("counts the logos caught in each game", () => {
+        resetCategoryProgress("fylke");
+        addToCollection({ type: "fylke", key: "oslo" }, "guess-name");
+        addToCollection({ type: "fylke", key: "oslo" }, "guess-logo");
+        addToCollection({ type: "fylke", key: "agder" }, "guess-name");
+        assert.equal(getCaughtCount("fylke", "guess-name"), 2);
+        assert.equal(getCaughtCount("fylke", "guess-logo"), 1);
+        assert.equal(getCaughtCount("kommune", "guess-logo"), 0);
     });
 
     test("the player's stats add up all categories", () => {
