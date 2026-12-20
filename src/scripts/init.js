@@ -5,6 +5,7 @@ import { initMenu, renderMenu, showMenu } from "./screens/menu.js";
 import { initGame, renderGame, startGame, stopGame } from "./screens/game.js";
 import { initCollection, renderCollection, openCollection } from "./screens/collection.js";
 import { initProfile, renderProfile, showProfile } from "./screens/profile.js";
+import { initSettings, renderSettings, closeSettings } from "./screens/settings.js";
 
 if ("serviceWorker" in navigator) {
     window.addEventListener("load", () => {
@@ -24,15 +25,18 @@ initMenu(store);
 initGame(store);
 initCollection(store);
 initProfile(store);
+initSettings(store);
 store.subscribe((state) => {
     renderMenu(state);
     renderGame(state);
     renderCollection(state);
     renderProfile(state);
+    renderSettings(state);
 });
 
 // Shows the screen for an address, see router.js
 function applyRoute(route) {
+    closeSettings(store);
     if (route.screen !== "game") {
         stopGame(store);
     }

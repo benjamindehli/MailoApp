@@ -1,9 +1,7 @@
-// Profil: the player's level and stats, the collection for each category, the achievements, and the sound and
-// confetti settings
+// Profil: the player's level and stats, the collection for each category, and the achievements
 
 import { ACHIEVEMENTS, getAchievementProgress, getAchievementStats } from "../achievements.js";
 import { images, imageTypes, filterByType, getImageTypeUrl } from "../dataHelpers.js";
-import { isEffectEnabled, setEffectEnabled, playCorrectSound, confettiFromElement } from "../effects.js";
 import { navigateTo, goBackToMenu } from "../router.js";
 import {
     getPlayerStats,
@@ -12,10 +10,8 @@ import {
     getCaughtCount,
     getCollectionProgress
 } from "../storage.js";
-import { byId, setHidden, setPressed, formatDate, GAMES, getGame, createGameIcon } from "./dom.js";
+import { byId, setHidden, formatDate, GAMES, getGame, createGameIcon } from "./dom.js";
 import { renderLevelBar } from "./progressBars.js";
-
-const EFFECT_NAMES = { sound: "Lyd", confetti: "Konfetti" };
 
 export function showProfile(store) {
     store.update((state) => {
@@ -102,20 +98,6 @@ export function initProfile(store) {
             navigateTo({ screen: "collection", type: buttonElement.dataset.type });
         }
     });
-
-    document.querySelectorAll(".effect-button").forEach((buttonElement) => {
-        buttonElement.addEventListener("click", () => {
-            const effect = buttonElement.dataset.effect;
-            const enabled = !isEffectEnabled(effect);
-            store.update(() => setEffectEnabled(effect, enabled));
-            // Give a small preview when turned on
-            if (enabled && effect === "sound") {
-                playCorrectSound();
-            } else if (enabled && effect === "confetti") {
-                confettiFromElement(buttonElement);
-            }
-        });
-    });
 }
 
 function renderLevel() {
@@ -189,11 +171,4 @@ export function renderProfile(state) {
     renderStats();
     renderCollections();
     renderAchievements();
-
-    document.querySelectorAll(".effect-button").forEach((buttonElement) => {
-        const effect = buttonElement.dataset.effect;
-        const enabled = isEffectEnabled(effect);
-        buttonElement.textContent = `${EFFECT_NAMES[effect]}: ${enabled ? "På" : "Av"}`;
-        setPressed(buttonElement, enabled);
-    });
 }

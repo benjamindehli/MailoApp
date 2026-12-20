@@ -36,6 +36,9 @@
                         </span>
                     </span>
                 </button>
+                <button class="settings-button" aria-label="Innstillinger">
+                    <img src="src/assets/icons/settings.svg" alt="" />
+                </button>
             </nav>
             <div class="page-scroll">
                 <div class="page-column">
@@ -50,6 +53,9 @@
                     <span class="label-text">Kategori</span>
                 </button>
                 <h1 class="page-title">Profil</h1>
+                <button class="settings-button" aria-label="Innstillinger">
+                    <img src="src/assets/icons/settings.svg" alt="" />
+                </button>
             </nav>
             <div id="profile-content" class="page-scroll">
                 <div class="page-column">
@@ -87,10 +93,6 @@
                         </h2>
                         <ul id="profile-achievements" class="profile-achievements"></ul>
                     </section>
-                    <div class="effects-switch" role="group" aria-label="Lyd og konfetti">
-                        <button class="switch-button effect-button" data-effect="sound"></button>
-                        <button class="switch-button effect-button" data-effect="confetti"></button>
-                    </div>
                 </div>
             </div>
         </main>
@@ -133,6 +135,25 @@
                 </div>
             </dialog>
         </main>
+        <!-- Opened with the gear in the top bar of the menu and Profil, see settings.js -->
+        <dialog id="settings-dialog" class="dialog settings-dialog" aria-labelledby="settings-dialog-title">
+            <h2 id="settings-dialog-title" class="dialog-title">Innstillinger</h2>
+            <div class="settings-toggles">
+                <button class="settings-toggle" data-effect="sound">
+                    <span class="settings-toggle-label">Lyd</span>
+                    <span class="settings-toggle-switch" aria-hidden="true"></span>
+                    <span class="settings-toggle-state"></span>
+                </button>
+                <button class="settings-toggle" data-effect="confetti">
+                    <span class="settings-toggle-label">Konfetti</span>
+                    <span class="settings-toggle-switch" aria-hidden="true"></span>
+                    <span class="settings-toggle-state"></span>
+                </button>
+            </div>
+            <div class="dialog-buttons">
+                <button id="settings-close-button" class="dialog-button primary" autofocus>Lukk</button>
+            </div>
+        </dialog>
         <main id="game-screen" class="game-screen hidden">
             <nav class="main-navigation-bar">
                 <button id="game-show-image-types-menu-screen">

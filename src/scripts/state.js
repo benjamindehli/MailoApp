@@ -8,6 +8,8 @@ export function createInitialState() {
     return {
         // "menu", "profile", "game" or "collection"
         screen: "menu",
+        // The settings dialog, see settings.js
+        isSettingsOpen: false,
         // See createGame in gameLogic.js. null when no game is running.
         game: null,
         collection: {

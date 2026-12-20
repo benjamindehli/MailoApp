@@ -115,6 +115,16 @@ button {
         font-size: 20px;
         text-align: left;
     }
+    /* The gear that opens Innstillinger, at the right end of the top bar */
+    .main-navigation-bar .settings-button {
+        align-self: stretch;
+        align-items: center;
+        padding: 0 16px;
+        img {
+            width: 26px;
+            height: 26px;
+        }
+    }
     .page-scroll {
         flex: 1;
         min-height: 0;
@@ -508,32 +518,6 @@ button {
             opacity: 0.6;
         }
     }
-    .effects-switch {
-        display: flex;
-        padding: 4px;
-        gap: 4px;
-        background: var(--navigation-bg);
-        border-radius: 4px;
-        .switch-button {
-            flex: 1;
-            padding: 8px;
-            font-size: 18px;
-            color: var(--text-white);
-            border: none;
-            border-radius: 2px;
-            background-color: transparent;
-            cursor: pointer;
-            transition: var(--transition-bg);
-            &:hover {
-                background-color: var(--navigation-hover-bg);
-            }
-            &.selected {
-                background-color: var(--text-white);
-                color: #000;
-                font-weight: 700;
-            }
-        }
-    }
 }
 
 /* The bar at the top of every screen */
@@ -577,7 +561,7 @@ button {
     }
 }
 
-/* Dialog box on top of a screen, used for "Ferdig!", "Nullstill" and a logo in Samling. Opened with showModal(),
+/* Dialog box on top of a screen, e.g. "Ferdig!", Innstillinger and a logo in Samling. Opened with showModal(),
    which centers it and puts the dimmed ::backdrop behind it. */
 .dialog {
     width: calc(100% - 32px);
@@ -817,6 +801,75 @@ button {
             &.caught {
                 color: #fdd663;
                 opacity: 1;
+            }
+        }
+    }
+}
+
+/* Innstillinger: one row per setting, with a switch that shows if it is on */
+.settings-dialog {
+    .settings-toggles {
+        display: flex;
+        flex-direction: column;
+        margin: 16px 0 24px;
+        border: 1px solid rgba(255, 255, 255, 0.25);
+        border-radius: 8px;
+        overflow: hidden;
+    }
+    .settings-toggle {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        min-height: 56px;
+        padding: 8px 16px;
+        font: inherit;
+        font-size: 20px;
+        color: var(--text-white);
+        text-align: left;
+        border: none;
+        background-color: rgba(255, 255, 255, 0.06);
+        cursor: pointer;
+        &:not(:last-child) {
+            border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+        }
+        &:hover {
+            background-color: var(--navigation-hover-bg);
+        }
+        .settings-toggle-label {
+            flex: 1;
+        }
+        .settings-toggle-state {
+            min-width: 2em;
+            font-size: 16px;
+            text-align: right;
+            opacity: 0.8;
+        }
+        /* The track, with the knob as ::after. Slides to the right and turns gold when on. */
+        .settings-toggle-switch {
+            position: relative;
+            flex: none;
+            width: 44px;
+            height: 26px;
+            border-radius: 13px;
+            background-color: rgba(255, 255, 255, 0.25);
+            transition: background-color 150ms ease-out;
+            &::after {
+                content: "";
+                position: absolute;
+                top: 3px;
+                left: 3px;
+                width: 20px;
+                height: 20px;
+                border-radius: 50%;
+                background-color: var(--text-white);
+                transition: transform 150ms ease-out;
+            }
+        }
+        &.selected .settings-toggle-switch {
+            background-color: #fdd663;
+            &::after {
+                background-color: #000;
+                transform: translateX(18px);
             }
         }
     }
