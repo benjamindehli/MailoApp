@@ -46,7 +46,8 @@
             "key": "chrysler",
             "title": "Chrysler",
             "file": "Chrysler logo alt.svg",
-            "license": "Public domain"
+            "license": "Public domain",
+            "edited": "The white square behind the star was removed."
         },
         {
             "key": "citroen",
