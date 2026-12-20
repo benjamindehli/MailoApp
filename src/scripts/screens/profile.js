@@ -17,7 +17,7 @@ export function showProfile(store) {
     store.update((state) => {
         state.screen = "profile";
     });
-    byId("profile-screen").scrollTop = 0;
+    byId("profile-scroll").scrollTop = 0;
 }
 
 function createElement(tagName, className, textContent = "") {

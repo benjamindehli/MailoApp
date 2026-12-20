@@ -17,20 +17,6 @@ if ("serviceWorker" in navigator) {
     });
 }
 
-// The width of the scrollbar as --scrollbar-width, for the strip that continues the top bar over the room kept
-// for it (see --navigation-gutter-bg in main.css). 0 where scrollbars float over the content, as on phones.
-// Measured again on resize, since zooming changes it.
-function updateScrollbarWidth() {
-    const probeElement = document.createElement("div");
-    probeElement.style.cssText = "position: absolute; visibility: hidden; width: 100px; overflow-y: scroll";
-    document.body.append(probeElement);
-    const width = probeElement.offsetWidth - probeElement.clientWidth;
-    document.documentElement.style.setProperty("--scrollbar-width", `${width}px`);
-    probeElement.remove();
-}
-updateScrollbarWidth();
-window.addEventListener("resize", updateScrollbarWidth);
-
 // Module scripts run after the page has been parsed, so the elements are ready
 await loadData();
 
