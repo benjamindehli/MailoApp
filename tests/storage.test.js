@@ -21,7 +21,8 @@ import {
     getPlayerStats,
     getCaughtCount,
     addPlayedGame,
-    saveFlawlessScoreIfImproved
+    saveFlawlessScoreIfImproved,
+    requestPersistentStorage
 } from "../src/scripts/storage.js";
 import { images, filterByType } from "../src/scripts/dataHelpers.js";
 
@@ -235,5 +236,38 @@ describe("saving with localStorage", () => {
             "guess-logo": new Date("2026-12-01T10:00:00.000Z")
         });
         assert.deepEqual(getCaughtVariants(image), ["guess-name", "guess-logo"], "in the same order as the games");
+    });
+});
+
+describe("requestPersistentStorage", () => {
+    // Runs the function with a fake navigator.storage, and returns how many times persist() was called
+    async function countPersistCalls(storage) {
+        const original = Object.getOwnPropertyDescriptor(globalThis, "navigator");
+        let calls = 0;
+        const fakeStorage = storage && { ...storage, persist: async () => { calls++; return storage.persist(); } };
+        Object.defineProperty(globalThis, "navigator", { value: { storage: fakeStorage }, configurable: true });
+        try {
+            await requestPersistentStorage();
+        } finally {
+            Object.defineProperty(globalThis, "navigator", original);
+        }
+        return calls;
+    }
+
+    test("asks when the data is not kept yet", async () => {
+        assert.equal(await countPersistCalls({ persisted: async () => false, persist: async () => true }), 1);
+    });
+
+    test("does not ask again when the data is already kept", async () => {
+        assert.equal(await countPersistCalls({ persisted: async () => true, persist: async () => true }), 0);
+    });
+
+    test("does nothing in browsers without the Storage API", async () => {
+        assert.equal(await countPersistCalls(undefined), 0);
+    });
+
+    test("does not fail when the browser refuses", async () => {
+        const refusing = { persisted: async () => false, persist: async () => { throw new Error("Not allowed"); } };
+        assert.equal(await countPersistCalls(refusing), 1);
     });
 });

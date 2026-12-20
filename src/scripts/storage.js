@@ -329,3 +329,18 @@ export function saveUnlockedAchievement(id, date = new Date()) {
         saveStoredData();
     }
 }
+
+/* Keeping the data */
+
+// Asks the browser not to delete the saved progress when the device runs low on space, or (in Safari) when the
+// site has not been used for a while. Asked after a finished game, so it comes once the player has something to
+// lose; Chrome and Safari decide by themselves, Firefox asks the player once. Does nothing if already granted.
+export async function requestPersistentStorage() {
+    try {
+        if (navigator.storage?.persist && !(await navigator.storage.persisted())) {
+            await navigator.storage.persist();
+        }
+    } catch {
+        // Not allowed here (e.g. in a private window). The data is still saved, only not protected.
+    }
+}

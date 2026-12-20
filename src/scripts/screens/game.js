@@ -26,7 +26,8 @@ import {
     getStoredXp,
     addStoredXp,
     addPlayedGame,
-    saveFlawlessScoreIfImproved
+    saveFlawlessScoreIfImproved,
+    requestPersistentStorage
 } from "../storage.js";
 import { byId, setHidden, setImageSource, setDialogOpen, createMasteredIcon } from "./dom.js";
 import { renderLevelBar } from "./progressBars.js";
@@ -187,6 +188,7 @@ function endGame(store, game) {
         game.isOver = true;
         return unlockAchievements(game);
     });
+    requestPersistentStorage();
     if (achievements.length > 0) {
         celebrateAchievement();
     } else if (isNewRecord(game)) {
