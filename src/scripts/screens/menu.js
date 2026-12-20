@@ -1,4 +1,5 @@
-// The menu: the player's level, which leads to Profil, and one row per category with buttons for the two games
+// The menu: the player's level in the top bar, which leads to Profil, and one row per category with buttons for
+// the two games
 
 import { images, imageTypes, filterByType, getImageTypeUrl, getImageName } from "../dataHelpers.js";
 import { navigateTo, PROFILE_ROUTE } from "../router.js";
@@ -86,7 +87,6 @@ export function initMenu(store) {
 function renderPlayerLevel() {
     const { level, xpIntoLevel, xpForNextLevel } = renderLevelBar(byId("player-level-bar"));
     byId("player-level-number").textContent = `Nivå ${level}`;
-    byId("player-level-xp").textContent = `${xpIntoLevel} / ${xpForNextLevel} XP`;
     // The bar is inside a button, so the button's label says it all
     byId("player-level").setAttribute(
         "aria-label",

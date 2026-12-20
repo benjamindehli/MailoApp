@@ -94,34 +94,56 @@ button {
     font-family: var(--font-default);
 }
 
-.image-types-menu-screen {
-    display: grid;
-    justify-content: center;
-    /* safe: if the menu is taller than the screen, it starts at the top and scrolls, instead of being cut off */
-    align-content: safe center;
+/* The menu and Profil: the top bar, and a column under it that scrolls if needed. The scrolling area is
+   as wide as the screen, so the scrollbar is at the edge, and the column is the same width on both. */
+.page-screen {
+    display: flex;
+    flex-direction: column;
     height: 100dvh;
-    padding: 8px 0;
     color: var(--text-white);
-    /* The player's level and XP, above the categories. Opens Profil. */
-    .player-level {
-        display: flex;
-        align-items: center;
-        gap: 10px;
-        width: 100%;
-        min-height: 40px;
-        margin-bottom: 8px;
+    .main-navigation-bar button {
+        flex: 0 0 auto;
+    }
+    .page-title {
+        flex: 1;
+        min-width: 0;
+        margin: 0;
         padding: 0 12px;
-        color: var(--text-white);
-        border: none;
-        background: var(--navigation-bg);
-        border-radius: 4px;
-        cursor: pointer;
-        &:hover {
-            background-color: rgba(255, 255, 255, 0.12);
+        font-size: 20px;
+        text-align: left;
+    }
+    .page-scroll {
+        flex: 1;
+        min-height: 0;
+        overflow: auto;
+    }
+    .page-column {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+        width: 100%;
+        max-width: 500px;
+        margin: 0 auto;
+        padding: 12px 2.5dvw 24px;
+        /* Wide enough for the category names and the two buttons side by side, see .image-type */
+        @media screen and (min-width: 680px) {
+            max-width: 680px;
         }
-        .player-level-icon {
-            width: 22px;
-            height: 22px;
+    }
+}
+
+.image-types-menu-screen {
+    /* The player's level in the top bar. Opens Profil. */
+    .main-navigation-bar .player-level {
+        flex-wrap: nowrap;
+        align-items: center;
+        gap: 8px;
+        padding: 8px 16px;
+        .player-level-text {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 4px;
         }
         .player-level-number {
             font-size: 16px;
@@ -130,27 +152,11 @@ button {
             white-space: nowrap;
         }
         .level-bar {
-            flex: 1;
-        }
-        .player-level-arrow {
-            font-size: 22px;
-            line-height: 1;
-            opacity: 0.8;
-        }
-        .player-level-xp {
-            font-size: 13px;
-            font-variant-numeric: tabular-nums;
-            opacity: 0.8;
-            white-space: nowrap;
+            width: 64px;
+            height: 5px;
         }
     }
     .image-types-menu {
-        width: 95dvw;
-        max-width: 500px;
-        /* Wide enough for the name and the two buttons side by side, see .image-type */
-        @media screen and (min-width: 680px) {
-            max-width: 680px;
-        }
         margin: 0;
         padding: 0;
         list-style: none;
@@ -163,7 +169,7 @@ button {
         &:not(:last-child) {
             border-bottom: 1px solid rgba(255, 255, 255, 0.08);
         }
-        /* Room for the level and all four categories on short phones */
+        /* Room for the top bar and all four categories on short phones */
         @media screen and (max-height: 600px) {
             padding: 6px 12px;
         }
@@ -286,32 +292,6 @@ button {
 }
 
 .profile-screen {
-    display: flex;
-    flex-direction: column;
-    height: 100dvh;
-    color: var(--text-white);
-    .main-navigation-bar button {
-        flex: 0 0 auto;
-    }
-    .profile-title {
-        flex: 1;
-        margin: 0;
-        padding: 0 4px;
-        font-size: 20px;
-        text-align: left;
-    }
-    .profile-content {
-        flex: 1;
-        min-height: 0;
-        overflow: auto;
-        display: flex;
-        flex-direction: column;
-        gap: 12px;
-        width: 100%;
-        max-width: 500px;
-        margin: 0 auto;
-        padding: 12px 2.5dvw 24px;
-    }
     .profile-card {
         padding: 12px;
         background: var(--navigation-bg);
@@ -528,7 +508,7 @@ button {
     }
 }
 
-/* The bar at the top of the game, the collection and Profil */
+/* The bar at the top of every screen */
 .main-navigation-bar {
     display: flex;
     position: relative;

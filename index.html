@@ -22,67 +22,75 @@
         <link rel="manifest" href="manifest.json" />
     </head>
     <body>
-        <main id="image-types-menu-screen" class="image-types-menu-screen">
-            <div class="menu-container">
+        <!-- The menu and Profil are page screens: the top bar, and a column under it that scrolls if needed -->
+        <main id="image-types-menu-screen" class="page-screen image-types-menu-screen">
+            <nav class="main-navigation-bar">
+                <h1 class="page-title">Mailo</h1>
                 <!-- Opens Profil. The label is set in renderPlayerLevel, since it includes the level. -->
                 <button id="player-level" class="player-level">
-                    <img class="player-level-icon" src="src/assets/icons/person.svg" alt="" />
-                    <span id="player-level-number" class="player-level-number"></span>
-                    <span id="player-level-bar" class="level-bar">
-                        <span class="level-bar-fill"></span>
+                    <img src="src/assets/icons/person.svg" alt="" />
+                    <span class="player-level-text">
+                        <span id="player-level-number" class="player-level-number"></span>
+                        <span id="player-level-bar" class="level-bar">
+                            <span class="level-bar-fill"></span>
+                        </span>
                     </span>
-                    <span id="player-level-xp" class="player-level-xp"></span>
-                    <span class="player-level-arrow">›</span>
                 </button>
-                <ul id="image-types-menu" class="image-types-menu" aria-label="Kategorier"></ul>
+            </nav>
+            <div class="page-scroll">
+                <div class="page-column">
+                    <ul id="image-types-menu" class="image-types-menu" aria-label="Kategorier"></ul>
+                </div>
             </div>
         </main>
-        <main id="profile-screen" class="profile-screen hidden">
+        <main id="profile-screen" class="page-screen profile-screen hidden">
             <nav class="main-navigation-bar">
                 <button id="profile-back-button">
                     <img src="src/assets/icons/list.svg" alt="" />
                     <span class="label-text">Kategori</span>
                 </button>
-                <h1 class="profile-title">Profil</h1>
+                <h1 class="page-title">Profil</h1>
             </nav>
-            <div id="profile-content" class="profile-content">
-                <section class="profile-card profile-level" aria-labelledby="profile-level-number">
-                    <h2 id="profile-level-number" class="profile-level-number"></h2>
-                    <div id="profile-level-bar" class="level-bar" role="progressbar" aria-valuemin="0">
-                        <div class="level-bar-fill"></div>
+            <div id="profile-content" class="page-scroll">
+                <div class="page-column">
+                    <section class="profile-card profile-level" aria-labelledby="profile-level-number">
+                        <h2 id="profile-level-number" class="profile-level-number"></h2>
+                        <div id="profile-level-bar" class="level-bar" role="progressbar" aria-valuemin="0">
+                            <div class="level-bar-fill"></div>
+                        </div>
+                        <div class="profile-level-xp">
+                            <span id="profile-level-xp"></span>
+                            <span id="profile-total-xp"></span>
+                        </div>
+                    </section>
+                    <dl class="profile-stats">
+                        <div class="profile-stat">
+                            <dt>Samlet</dt>
+                            <dd id="profile-stat-collected"></dd>
+                        </div>
+                        <div class="profile-stat">
+                            <dt>Mestret</dt>
+                            <dd id="profile-stat-mastered"></dd>
+                        </div>
+                        <div class="profile-stat">
+                            <dt>Flest på rad</dt>
+                            <dd id="profile-stat-streak"></dd>
+                        </div>
+                    </dl>
+                    <section class="profile-card" aria-labelledby="profile-collections-title">
+                        <h2 id="profile-collections-title" class="profile-section-title">Samling</h2>
+                        <ul id="profile-collections" class="profile-collections"></ul>
+                    </section>
+                    <section class="profile-card" aria-labelledby="profile-achievements-title">
+                        <h2 id="profile-achievements-title" class="profile-section-title">
+                            Prestasjoner <span id="profile-achievements-count" class="profile-section-count"></span>
+                        </h2>
+                        <ul id="profile-achievements" class="profile-achievements"></ul>
+                    </section>
+                    <div class="effects-switch" role="group" aria-label="Lyd og konfetti">
+                        <button class="switch-button effect-button" data-effect="sound"></button>
+                        <button class="switch-button effect-button" data-effect="confetti"></button>
                     </div>
-                    <div class="profile-level-xp">
-                        <span id="profile-level-xp"></span>
-                        <span id="profile-total-xp"></span>
-                    </div>
-                </section>
-                <dl class="profile-stats">
-                    <div class="profile-stat">
-                        <dt>Samlet</dt>
-                        <dd id="profile-stat-collected"></dd>
-                    </div>
-                    <div class="profile-stat">
-                        <dt>Mestret</dt>
-                        <dd id="profile-stat-mastered"></dd>
-                    </div>
-                    <div class="profile-stat">
-                        <dt>Flest på rad</dt>
-                        <dd id="profile-stat-streak"></dd>
-                    </div>
-                </dl>
-                <section class="profile-card" aria-labelledby="profile-collections-title">
-                    <h2 id="profile-collections-title" class="profile-section-title">Samling</h2>
-                    <ul id="profile-collections" class="profile-collections"></ul>
-                </section>
-                <section class="profile-card" aria-labelledby="profile-achievements-title">
-                    <h2 id="profile-achievements-title" class="profile-section-title">
-                        Prestasjoner <span id="profile-achievements-count" class="profile-section-count"></span>
-                    </h2>
-                    <ul id="profile-achievements" class="profile-achievements"></ul>
-                </section>
-                <div class="effects-switch" role="group" aria-label="Lyd og konfetti">
-                    <button class="switch-button effect-button" data-effect="sound"></button>
-                    <button class="switch-button effect-button" data-effect="confetti"></button>
                 </div>
             </div>
         </main>
