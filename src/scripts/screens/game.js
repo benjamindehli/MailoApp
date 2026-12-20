@@ -8,7 +8,8 @@ import {
     playWrongSound,
     clearConfetti,
     confettiFromElement,
-    celebrate
+    celebrate,
+    celebrateAchievement
 } from "../effects.js";
 import { unlockReachedAchievements } from "../achievements.js";
 import { createGame, nextQuestion, answerQuestion, isGameLost, isNewRecord, GAME_LIVES } from "../gameLogic.js";
@@ -100,7 +101,10 @@ function playCorrectAnswerEffects(answer, buttonElement) {
     const isCategoryComplete = answer.rewards.some(
         ({ reason }) => reason === "categoryCollected" || reason === "categoryMastered"
     );
-    if (isCategoryComplete || answer.newLevel || answer.achievements.length > 0) {
+    // An achievement has its own sound, and goes before a new level or a full category, which have the fanfare
+    if (answer.achievements.length > 0) {
+        celebrateAchievement();
+    } else if (isCategoryComplete || answer.newLevel) {
         celebrate();
     } else if (answer.isMastered) {
         playMasteredSound();

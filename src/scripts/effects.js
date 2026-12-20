@@ -1,7 +1,7 @@
 import { getStoredSettings, saveStoredSettings } from "./storage.js";
 
 // Sounds (generated with the Web Audio API, no sound files needed) and confetti.
-// Both can be turned off from the category menu.
+// Both can be turned off in Innstillinger.
 
 // effect is "sound" or "confetti"
 export function isEffectEnabled(effect) {
@@ -27,7 +27,8 @@ const NOTE = {
     G5: 783.99,
     C6: 1046.5,
     E6: 1318.51,
-    G6: 1567.98
+    G6: 1567.98,
+    C7: 2093.0
 };
 
 let audioContext = null;
@@ -109,6 +110,24 @@ export function playWrongSound() {
             [NOTE.C4, 0.16, 0.35]
         ],
         { type: "sine", volume: 0.1 }
+    );
+}
+
+// An achievement: a quick run up like a bell, ending in a high chord that rings for a while.
+// Starts after the correct answer sound, like the collection sounds.
+function playAchievementSound() {
+    playNotes(
+        [
+            [NOTE.G5, 0.35, 0.3],
+            [NOTE.C6, 0.43, 0.3],
+            [NOTE.E6, 0.51, 0.3],
+            [NOTE.G6, 0.59, 0.4],
+            [NOTE.C7, 0.7, 1.2],
+            [NOTE.E6, 0.7, 1.2],
+            [NOTE.G6, 0.7, 1.2]
+        ],
+        // Lower than the other sounds, since three notes ring at the same time at the end
+        { type: "sine", volume: 0.06 }
     );
 }
 
@@ -260,5 +279,10 @@ function confettiCelebration() {
 
 export function celebrate() {
     playFanfareSound();
+    confettiCelebration();
+}
+
+export function celebrateAchievement() {
+    playAchievementSound();
     confettiCelebration();
 }
