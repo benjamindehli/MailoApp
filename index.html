@@ -68,29 +68,43 @@
                             <span id="profile-level-xp"></span>
                             <span id="profile-total-xp"></span>
                         </div>
+                        <p id="profile-stats" class="profile-stats"></p>
                     </section>
-                    <dl class="profile-stats">
-                        <div class="profile-stat">
-                            <dt>Samlet</dt>
-                            <dd id="profile-stat-collected"></dd>
-                        </div>
-                        <div class="profile-stat">
-                            <dt>Mestret</dt>
-                            <dd id="profile-stat-mastered"></dd>
-                        </div>
-                        <div class="profile-stat">
-                            <dt>Flest på rad</dt>
-                            <dd id="profile-stat-streak"></dd>
-                        </div>
-                    </dl>
-                    <section class="profile-card" aria-labelledby="profile-collections-title">
-                        <h2 id="profile-collections-title" class="profile-section-title">Samling</h2>
+                    <!-- Tabs for Samling and Prestasjoner. Which one is shown is in the state, see profile.js. -->
+                    <div class="profile-tabs" role="tablist" aria-label="Profil">
+                        <button
+                            id="profile-tab-collections"
+                            class="profile-tab"
+                            role="tab"
+                            aria-controls="profile-panel-collections"
+                            data-tab="collections"
+                        >
+                            Samling
+                        </button>
+                        <button
+                            id="profile-tab-achievements"
+                            class="profile-tab"
+                            role="tab"
+                            aria-controls="profile-panel-achievements"
+                            data-tab="achievements"
+                        >
+                            Prestasjoner <span id="profile-achievements-count" class="profile-tab-count"></span>
+                        </button>
+                    </div>
+                    <section
+                        id="profile-panel-collections"
+                        class="profile-card"
+                        role="tabpanel"
+                        aria-labelledby="profile-tab-collections"
+                    >
                         <ul id="profile-collections" class="profile-collections"></ul>
                     </section>
-                    <section class="profile-card" aria-labelledby="profile-achievements-title">
-                        <h2 id="profile-achievements-title" class="profile-section-title">
-                            Prestasjoner <span id="profile-achievements-count" class="profile-section-count"></span>
-                        </h2>
+                    <section
+                        id="profile-panel-achievements"
+                        class="profile-card"
+                        role="tabpanel"
+                        aria-labelledby="profile-tab-achievements"
+                    >
                         <ul id="profile-achievements" class="profile-achievements"></ul>
                     </section>
                 </div>

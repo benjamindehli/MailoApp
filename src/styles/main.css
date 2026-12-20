@@ -351,39 +351,50 @@ button {
             opacity: 0.8;
         }
     }
+    /* "188 samlet · 3 mestret · 40 på rad", under the XP */
     .profile-stats {
-        display: grid;
-        grid-template-columns: repeat(3, 1fr);
-        gap: 8px;
-        margin: 0;
-        .profile-stat {
-            display: flex;
-            flex-direction: column-reverse;
-            align-items: center;
-            padding: 10px 4px;
-            background: var(--navigation-bg);
-            border-radius: 4px;
-            text-align: center;
-        }
-        dt {
-            font-size: 13px;
-            opacity: 0.8;
-        }
-        dd {
-            margin: 0;
-            font-size: 20px;
-            font-weight: 700;
-            font-variant-numeric: tabular-nums;
-        }
-    }
-    .profile-section-title {
-        margin: 0 0 4px;
-        font-size: 20px;
-    }
-    .profile-section-count {
+        margin: 10px 0 0;
+        padding-top: 10px;
+        border-top: 1px solid rgba(255, 255, 255, 0.12);
         font-size: 15px;
-        font-weight: 400;
-        opacity: 0.7;
+        font-variant-numeric: tabular-nums;
+    }
+    .profile-tabs {
+        display: flex;
+        gap: 4px;
+        padding: 4px;
+        background: var(--navigation-bg);
+        border-radius: 4px;
+    }
+    .profile-tab {
+        flex: 1;
+        padding: 10px 4px;
+        font: inherit;
+        /* Small enough that "Prestasjoner 13/13" fits on one line on the narrowest phones */
+        font-size: 15px;
+        white-space: nowrap;
+        @media screen and (min-width: 350px) {
+            font-size: 17px;
+        }
+        color: var(--text-white);
+        border: none;
+        border-radius: 3px;
+        background-color: transparent;
+        cursor: pointer;
+        transition: var(--transition-bg);
+        &:hover {
+            background-color: var(--navigation-hover-bg);
+        }
+        &[aria-selected="true"] {
+            background-color: var(--text-white);
+            color: #000;
+            font-weight: 700;
+        }
+        .profile-tab-count {
+            font-size: 14px;
+            font-weight: 400;
+            opacity: 0.7;
+        }
     }
     .profile-achievements {
         margin: 0;

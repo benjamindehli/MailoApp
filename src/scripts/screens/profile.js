@@ -1,4 +1,4 @@
-// Profil: the player's level and stats, the collection for each category, and the achievements
+// Profil: the player's level and stats, and tabs for the collection in each category and for the achievements
 
 import { ACHIEVEMENTS, getAchievementProgress, getAchievementStats } from "../achievements.js";
 import { images, imageTypes, filterByType, getImageTypeUrl } from "../dataHelpers.js";
@@ -84,7 +84,31 @@ function createAchievementRow(achievement) {
     return rowElement;
 }
 
+const PROFILE_TABS = ["collections", "achievements"];
+
+function showTab(store, tab) {
+    store.update((state) => {
+        state.profileTab = tab;
+    });
+}
+
 export function initProfile(store) {
+    const tabElements = [...document.querySelectorAll(".profile-tab")];
+    tabElements.forEach((tabElement) => {
+        tabElement.addEventListener("click", () => showTab(store, tabElement.dataset.tab));
+    });
+    // The arrow keys move between the tabs, as in other tab lists
+    document.querySelector(".profile-tabs").addEventListener("keydown", (event) => {
+        const step = { ArrowRight: 1, ArrowLeft: -1 }[event.key];
+        if (!step) {
+            return;
+        }
+        const index = PROFILE_TABS.indexOf(store.state.profileTab);
+        const tab = PROFILE_TABS[(index + step + PROFILE_TABS.length) % PROFILE_TABS.length];
+        showTab(store, tab);
+        tabElements.find((tabElement) => tabElement.dataset.tab === tab).focus();
+    });
+
     byId("profile-achievements").append(...ACHIEVEMENTS.map(createAchievementRow));
 
     byId("profile-back-button").addEventListener("click", goBackToMenu);
@@ -117,7 +141,7 @@ function renderAchievements() {
     const unlocked = getUnlockedAchievements();
     const stats = getAchievementStats();
     const unlockedCount = ACHIEVEMENTS.filter(({ id }) => id in unlocked).length;
-    byId("profile-achievements-count").textContent = `${unlockedCount} / ${ACHIEVEMENTS.length}`;
+    byId("profile-achievements-count").textContent = `${unlockedCount}/${ACHIEVEMENTS.length}`;
     ACHIEVEMENTS.forEach((achievement) => {
         const rowElement = byId("profile-achievements").querySelector(`[data-id="${achievement.id}"]`);
         const date = unlocked[achievement.id];
@@ -154,11 +178,20 @@ function renderCollections() {
         });
 }
 
+// E.g. "188 samlet · 3 mestret · 40 på rad"
 function renderStats() {
-    const { collected, mastered, total, longestStreak } = getPlayerStats();
-    byId("profile-stat-collected").textContent = `${collected} / ${total}`;
-    byId("profile-stat-mastered").textContent = `${mastered} / ${total}`;
-    byId("profile-stat-streak").textContent = longestStreak;
+    const { collected, mastered, longestStreak } = getPlayerStats();
+    byId("profile-stats").textContent = `${collected} samlet · ${mastered} mestret · ${longestStreak} på rad`;
+}
+
+// Only the selected tab is in the tab order, and only its panel is shown
+function renderTabs(selectedTab) {
+    document.querySelectorAll(".profile-tab").forEach((tabElement) => {
+        const isSelected = tabElement.dataset.tab === selectedTab;
+        tabElement.setAttribute("aria-selected", isSelected);
+        tabElement.tabIndex = isSelected ? 0 : -1;
+        setHidden(byId(tabElement.getAttribute("aria-controls")), !isSelected);
+    });
 }
 
 export function renderProfile(state) {
@@ -169,6 +202,7 @@ export function renderProfile(state) {
     }
     renderLevel();
     renderStats();
+    renderTabs(state.profileTab);
     renderCollections();
     renderAchievements();
 }
