@@ -23,6 +23,35 @@ export function getXpForLevel(level) {
     return FIRST_LEVEL_XP + LEVEL_XP_INCREASE * (level - 1);
 }
 
+// The title a player has from each level on. Different from the achievement titles, so they are not mixed up.
+const LEVEL_TITLES = [
+    [1, "Nybegynner"],
+    [3, "Lærling"],
+    [5, "Utforsker"],
+    [8, "Kjenner"],
+    [12, "Veteran"],
+    [16, "Stormester"],
+    [20, "Orakel"],
+    [25, "Ikon"],
+    [30, "Udødelig"]
+];
+
+export function getLevelTitle(level) {
+    return LEVEL_TITLES.findLast(([fromLevel]) => level >= fromLevel)[1];
+}
+
+// The next title and the level it comes at, e.g. { level: 5, title: "Utforsker" }, or null after the last one
+export function getNextLevelTitle(level) {
+    const next = LEVEL_TITLES.find(([fromLevel]) => fromLevel > level);
+    return next ? { level: next[0], title: next[1] } : null;
+}
+
+// The title reached when going from one level to a higher one, or null if the title is the same
+export function getNewLevelTitle(levelBefore, levelAfter) {
+    const title = getLevelTitle(levelAfter);
+    return title !== getLevelTitle(levelBefore) ? title : null;
+}
+
 // Returns { level, xpIntoLevel, xpForNextLevel } for a total amount of XP. Everyone starts at level 1.
 export function getLevelProgress(totalXp) {
     let level = 1;

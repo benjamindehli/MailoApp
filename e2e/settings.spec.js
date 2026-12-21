@@ -45,6 +45,8 @@ test("progress saved to a backup file can be brought back", async ({ page }, tes
     await expect(page.locator("#settings-backup-message")).toHaveText("Fremgangen er hentet inn.");
     await page.locator("#settings-close-button").click();
     await expect(page.locator("#profile-level-number")).toHaveText("Nivå 9");
+    await expect(page.locator("#profile-level-title")).toHaveText("Kjenner");
+    await expect(page.locator("#profile-next-title")).toHaveText("Neste tittel: Veteran på nivå 12");
 });
 
 test("a file that is not a backup is not used", async ({ page }, testInfo) => {

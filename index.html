@@ -77,8 +77,12 @@
             </nav>
             <div id="profile-scroll" class="screen-scroll">
                 <div class="page-column">
-                    <section class="profile-card profile-level" aria-labelledby="profile-level-number">
-                        <h2 id="profile-level-number" class="profile-level-number"></h2>
+                    <section class="profile-card profile-level" aria-labelledby="profile-level-heading">
+                        <!-- "Nivå 12 Veteran": the level and the title it gives -->
+                        <h2 id="profile-level-heading" class="profile-level-heading">
+                            <span id="profile-level-number" class="profile-level-number"></span>
+                            <span id="profile-level-title" class="profile-level-title"></span>
+                        </h2>
                         <div id="profile-level-bar" class="level-bar" role="progressbar" aria-valuemin="0">
                             <div class="level-bar-fill"></div>
                         </div>
@@ -86,6 +90,7 @@
                             <span id="profile-level-xp"></span>
                             <span id="profile-total-xp"></span>
                         </div>
+                        <p id="profile-next-title" class="profile-next-title"></p>
                         <p id="profile-stats" class="profile-stats"></p>
                     </section>
                     <!-- Tabs for Samling and Prestasjoner. Which one is shown is in the state, see profile.js. -->
@@ -260,7 +265,8 @@
                 <img id="game-image" class="game-image" alt="" />
             </div>
             <div id="game-answers" class="game-answers"></div>
-            <!-- Shows "Nivå 5!" when an answer gives a new level. Screen readers get it from game-announcement. -->
+            <!-- Shows "Nivå 5!" and the title when an answer gives a new level. Screen readers get it from
+                 game-announcement. -->
             <div id="game-level-up" class="game-level-up" aria-hidden="true"></div>
             <!-- The achievements unlocked by the answer, also read out from game-announcement -->
             <div id="game-achievements" class="game-achievements" aria-hidden="true"></div>
@@ -283,6 +289,7 @@
                     <div id="game-over-level-bar" class="level-bar" aria-hidden="true">
                         <div class="level-bar-fill"></div>
                     </div>
+                    <p id="game-over-level-title" class="game-over-level-title"></p>
                 </div>
                 <div id="game-over-cards" class="game-over-cards">
                     <p id="game-over-cards-title" class="game-over-cards-title"></p>

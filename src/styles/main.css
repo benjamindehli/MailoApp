@@ -360,10 +360,19 @@ button {
         border-radius: 4px;
     }
     .profile-level {
-        .profile-level-number {
+        .profile-level-heading {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: baseline;
+            gap: 0 10px;
             margin: 0 0 8px;
+        }
+        .profile-level-number {
             font-size: 28px;
             color: var(--gold);
+        }
+        .profile-level-title {
+            font-size: 20px;
         }
         .level-bar {
             height: 12px;
@@ -377,6 +386,12 @@ button {
             margin-top: 6px;
             font-size: 14px;
             font-variant-numeric: tabular-nums;
+            opacity: 0.8;
+        }
+        /* "Neste tittel: Stormester på nivå 16" */
+        .profile-next-title {
+            margin: 4px 0 0;
+            font-size: 14px;
             opacity: 0.8;
         }
     }
@@ -1393,8 +1408,11 @@ button {
     .game-question-title {
         display: none;
     }
-    /* "Nivå 5!" in the middle of the screen. Empty most of the time, but kept in place as a live region. */
+    /* "Nivå 5!" in the middle of the screen, with the title under it. Empty most of the time. */
     .game-level-up {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
         position: absolute;
         top: 35%;
         left: 0;
@@ -1415,6 +1433,13 @@ button {
         &:empty {
             opacity: 0;
             animation: none;
+        }
+        .game-level-up-title {
+            font-size: 18px;
+        }
+        /* "Ny tittel: Utforsker", which is bigger news than the level */
+        .game-level-up-title.new {
+            font-size: 22px;
         }
     }
     /* "🏆 Første fangst +25 XP" under the top bar, one line per achievement */
@@ -1529,6 +1554,18 @@ button {
             /* Fills up slowly, a moment after the dialog opens */
             .level-bar-fill {
                 transition: width 1200ms ease-out 300ms;
+            }
+            /* The title under the bar, or "Ny tittel: Utforsker" in gold */
+            .game-over-level-title {
+                margin: 6px 0 0;
+                font-size: 14px;
+                text-align: right;
+                opacity: 0.8;
+                &.new {
+                    font-weight: 700;
+                    color: var(--gold);
+                    opacity: 1;
+                }
             }
         }
         /* The logos caught in the game, as small cards that flip over one by one */

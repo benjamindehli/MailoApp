@@ -2,7 +2,7 @@
 // buttons for the two games
 
 import { images, imageTypes, filterByType, getImageTypeUrl } from "../dataHelpers.js";
-import { getLevelProgress } from "../progression.js";
+import { getLevelProgress, getLevelTitle } from "../progression.js";
 import { navigateTo, PROFILE_ROUTE } from "../router.js";
 import { getStoredScores, getCaughtCount, getStoredXp } from "../storage.js";
 import { byId, setHidden, createElement, GAMES, createGameIcon } from "./dom.js";
@@ -82,7 +82,7 @@ function renderPlayerLevel() {
     // The ring and the badge are only pictures, so the button's label says it all
     byId("player-level").setAttribute(
         "aria-label",
-        `Profil. Nivå ${level}, ${xpIntoLevel} av ${xpForNextLevel} XP til nivå ${level + 1}`
+        `Profil. Nivå ${level}, ${getLevelTitle(level)}. ${xpIntoLevel} av ${xpForNextLevel} XP til nivå ${level + 1}`
     );
 }
 

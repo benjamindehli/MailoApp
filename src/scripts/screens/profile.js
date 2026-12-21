@@ -21,6 +21,7 @@ import {
     createMasteredIcon
 } from "./dom.js";
 import { renderLevelBar } from "./progressBars.js";
+import { getLevelTitle, getNextLevelTitle } from "../progression.js";
 
 export function showProfile(store) {
     store.update((state) => {
@@ -134,6 +135,11 @@ function renderLevel() {
     const barElement = byId("profile-level-bar");
     const { level, xpIntoLevel, xpForNextLevel } = renderLevelBar(barElement);
     byId("profile-level-number").textContent = `Nivå ${level}`;
+    byId("profile-level-title").textContent = getLevelTitle(level);
+    const nextTitle = getNextLevelTitle(level);
+    byId("profile-next-title").textContent = nextTitle
+        ? `Neste tittel: ${nextTitle.title} på nivå ${nextTitle.level}`
+        : "Du har den høyeste tittelen!";
     byId("profile-level-xp").textContent = `${xpIntoLevel} / ${xpForNextLevel} XP til nivå ${level + 1}`;
     byId("profile-total-xp").textContent = `${getStoredXp()} XP totalt`;
     barElement.setAttribute("aria-label", `XP til nivå ${level + 1}`);

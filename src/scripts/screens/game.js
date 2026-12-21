@@ -15,7 +15,7 @@ import {
 } from "../effects.js";
 import { unlockReachedAchievements } from "../achievements.js";
 import { createGame, nextQuestion, answerQuestion, isGameLost, isNewRecord, GAME_LIVES } from "../gameLogic.js";
-import { getCorrectAnswerXp, getLevelProgress, sumXp } from "../progression.js";
+import { getCorrectAnswerXp, getLevelProgress, getLevelTitle, getNewLevelTitle, sumXp } from "../progression.js";
 import { goBackToMenu } from "../router.js";
 import {
     GAME_VARIANT_GUESS_LOGO,
@@ -106,7 +106,8 @@ function rewardCorrectAnswer(game) {
         isMastered,
         rewards,
         achievements,
-        newLevel: levelAfter > levelBefore ? levelAfter : null
+        newLevel: levelAfter > levelBefore ? levelAfter : null,
+        newLevelTitle: getNewLevelTitle(levelBefore, levelAfter)
     });
 }
 
@@ -305,7 +306,7 @@ function renderAnswer(game) {
             buttonElement.appendChild(createXpBadge(answer));
         }
     });
-    byId("game-level-up").textContent = answer?.newLevel ? `Nivå ${answer.newLevel}!` : "";
+    renderLevelUp(answer?.newLevel ? answer : null);
     renderAchievementBanner(answer?.achievements ?? []);
     byId("game-announcement").textContent = answer ? describeAnswer(game) : "";
 }
@@ -324,11 +325,39 @@ function describeAnswer({ answer, question, lives }) {
     } else if (answer.isNewInCollection) {
         parts.push("Ny i samlingen!");
     }
-    if (answer.newLevel) {
+    if (answer.newLevelTitle) {
+        parts.push(`Nivå ${answer.newLevel}! Ny tittel: ${answer.newLevelTitle}.`);
+    } else if (answer.newLevel) {
         parts.push(`Nivå ${answer.newLevel}!`);
     }
     answer.achievements.forEach((achievement) => parts.push(`Ny prestasjon: ${achievement.title}.`));
     return parts.join(" ");
+}
+
+// "Nivå 5!" with the title under it, or "Ny tittel: Utforsker" when the level gives a new one. Made again only
+// for a new answer, so the pop animation plays once.
+let renderedLevelUp = null;
+
+function renderLevelUp(answer) {
+    if (answer === renderedLevelUp) {
+        return;
+    }
+    renderedLevelUp = answer;
+    const levelUpElement = byId("game-level-up");
+    if (!answer) {
+        levelUpElement.replaceChildren();
+        return;
+    }
+    const levelElement = document.createElement("span");
+    levelElement.classList.add("game-level-up-level");
+    levelElement.textContent = `Nivå ${answer.newLevel}!`;
+    const titleElement = document.createElement("span");
+    titleElement.classList.add("game-level-up-title");
+    titleElement.classList.toggle("new", Boolean(answer.newLevelTitle));
+    titleElement.textContent = answer.newLevelTitle
+        ? `Ny tittel: ${answer.newLevelTitle}`
+        : getLevelTitle(answer.newLevel);
+    levelUpElement.replaceChildren(levelElement, titleElement);
 }
 
 // "🏆 Første fangst +25 XP", one line for each achievement the answer unlocked
@@ -374,7 +403,11 @@ function renderGameOverXp(game) {
     const start = getLevelProgress(game.xpAtStart);
     const isLevelUp = level > start.level;
     byId("game-over-xp").textContent = `+${game.xpEarned} XP`;
+    const title = getLevelTitle(level);
+    const newTitle = getNewLevelTitle(start.level, level);
     byId("game-over-level").textContent = isLevelUp ? `⬆ Nivå ${level}!` : `Nivå ${level}`;
+    byId("game-over-level-title").textContent = newTitle ? `Ny tittel: ${newTitle}` : title;
+    byId("game-over-level-title").classList.toggle("new", Boolean(newTitle));
     byId("game-over-level").classList.toggle("up", isLevelUp);
     if (animatedGameOver === game) {
         return;

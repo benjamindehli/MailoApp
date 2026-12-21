@@ -1,5 +1,5 @@
 import { test, expect } from "@playwright/test";
-import { answer } from "./helpers.js";
+import { answer, openWithProgress } from "./helpers.js";
 
 test("a right answer gives a point and a logo for the collection", async ({ page }) => {
     await page.goto("./#/spill/fylke/gjett-navn");
@@ -9,6 +9,20 @@ test("a right answer gives a point and a logo for the collection", async ({ page
     await expect(page.locator("#game-score")).toHaveText("1");
     await expect(page.locator("#game-caught")).toHaveText("1");
     await expect(page.locator("#game-announcement")).toHaveText(/^Riktig! \+\d+ XP\. Ny i samlingen!/);
+});
+
+test("a new level shows the level and the new title, also at the end of the game", async ({ page }) => {
+    // 5 XP before level 3, where the title Lærling starts
+    await openWithProgress(page, { xp: 245 }, "#/spill/fylke/gjett-navn");
+    await answer(page, { correct: true });
+    await expect(page.locator("#game-level-up")).toHaveText("Nivå 3!Ny tittel: Lærling");
+    await expect(page.locator("#game-announcement")).toContainText("Nivå 3! Ny tittel: Lærling.");
+
+    for (let wrong = 0; wrong < 3; wrong++) {
+        await answer(page, { correct: false });
+    }
+    await expect(page.locator("#game-over-level")).toHaveText("⬆ Nivå 3!");
+    await expect(page.locator("#game-over-level-title")).toHaveText("Ny tittel: Lærling");
 });
 
 test("three wrong answers end the game, and it can be played again", async ({ page }) => {

@@ -1,6 +1,15 @@
 import { test, describe } from "node:test";
 import assert from "node:assert/strict";
-import { XP_REWARDS, getXpForLevel, getLevelProgress, getCorrectAnswerXp, sumXp } from "../src/scripts/progression.js";
+import {
+    XP_REWARDS,
+    getXpForLevel,
+    getLevelProgress,
+    getLevelTitle,
+    getNextLevelTitle,
+    getNewLevelTitle,
+    getCorrectAnswerXp,
+    sumXp
+} from "../src/scripts/progression.js";
 
 describe("levels", () => {
     test("each level takes 50 XP more than the one before, starting at 100", () => {
@@ -26,6 +35,35 @@ describe("levels", () => {
             assert.ok(level >= previousLevel);
             assert.ok(xpIntoLevel >= 0 && xpIntoLevel < xpForNextLevel);
             previousLevel = level;
+        }
+    });
+});
+
+describe("level titles", () => {
+    test("everyone starts with a title, and a title lasts until the next one", () => {
+        assert.equal(getLevelTitle(1), "Nybegynner");
+        assert.equal(getLevelTitle(2), "Nybegynner");
+        assert.equal(getLevelTitle(3), "Lærling");
+        assert.equal(getLevelTitle(100), "Udødelig");
+    });
+
+    test("the next title is the first at a higher level, and there is none after the last", () => {
+        assert.deepEqual(getNextLevelTitle(1), { level: 3, title: "Lærling" });
+        assert.deepEqual(getNextLevelTitle(3), { level: 5, title: "Utforsker" });
+        assert.equal(getNextLevelTitle(30), null);
+    });
+
+    test("a new title is only given when the title changes, also when skipping levels", () => {
+        assert.equal(getNewLevelTitle(1, 2), null);
+        assert.equal(getNewLevelTitle(2, 3), "Lærling");
+        assert.equal(getNewLevelTitle(2, 6), "Utforsker");
+    });
+
+    test("the titles are different from the achievement titles", async () => {
+        const { getAchievements } = await import("../src/scripts/achievements.js");
+        const achievementTitles = new Set(getAchievements().map(({ title }) => title));
+        for (let level = 1; level <= 30; level++) {
+            assert.ok(!achievementTitles.has(getLevelTitle(level)), getLevelTitle(level));
         }
     });
 });
