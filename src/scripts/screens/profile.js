@@ -160,9 +160,7 @@ function renderLevel() {
     byId("profile-level-number").textContent = `Nivå ${level}`;
     byId("profile-level-title").textContent = getLevelTitle(level);
     const nextTitle = getNextLevelTitle(level);
-    byId("profile-next-title").textContent = nextTitle
-        ? `Neste tittel: ${nextTitle.title} på nivå ${nextTitle.level}`
-        : "Du har den høyeste tittelen!";
+    byId("profile-next-title").textContent = `Neste tittel: ${nextTitle.title} på nivå ${nextTitle.level}`;
     byId("profile-level-xp").textContent = `${xpIntoLevel} / ${xpForNextLevel} XP til nivå ${level + 1}`;
     byId("profile-total-xp").textContent = `${getStoredXp()} XP totalt`;
     barElement.setAttribute("aria-label", `XP til nivå ${level + 1}`);

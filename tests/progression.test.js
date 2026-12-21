@@ -44,13 +44,36 @@ describe("level titles", () => {
         assert.equal(getLevelTitle(1), "Nybegynner");
         assert.equal(getLevelTitle(2), "Nybegynner");
         assert.equal(getLevelTitle(3), "Lærling");
-        assert.equal(getLevelTitle(100), "Udødelig");
+        assert.equal(getLevelTitle(29), "Ikon");
+        assert.equal(getLevelTitle(30), "Helt");
+        assert.equal(getLevelTitle(100), "Uendelig");
+        assert.equal(getLevelTitle(109), "Uendelig");
     });
 
     test("the next title is the first at a higher level, and there is none after the last", () => {
         assert.deepEqual(getNextLevelTitle(1), { level: 3, title: "Lærling" });
         assert.deepEqual(getNextLevelTitle(3), { level: 5, title: "Utforsker" });
-        assert.equal(getNextLevelTitle(30), null);
+        assert.deepEqual(getNextLevelTitle(90), { level: 100, title: "Uendelig" });
+    });
+
+    test("after Uendelig at level 100 there is a new title every 10 levels, without end", () => {
+        assert.equal(getLevelTitle(110), "Uendelig II");
+        assert.equal(getLevelTitle(119), "Uendelig II");
+        assert.equal(getLevelTitle(120), "Uendelig III");
+        assert.equal(getLevelTitle(130), "Uendelig IV");
+        assert.equal(getLevelTitle(190), "Uendelig X");
+        assert.equal(getLevelTitle(1000), "Uendelig XCI");
+        assert.deepEqual(getNextLevelTitle(100), { level: 110, title: "Uendelig II" });
+        assert.deepEqual(getNextLevelTitle(125), { level: 130, title: "Uendelig IV" });
+    });
+
+    test("every level up to 500 has a title, and the next title is always at a higher level", () => {
+        for (let level = 1; level <= 500; level++) {
+            const next = getNextLevelTitle(level);
+            assert.ok(next.level > level, `level ${level}`);
+            assert.equal(getLevelTitle(next.level), next.title, `level ${level}`);
+            assert.equal(getLevelTitle(next.level - 1), getLevelTitle(level), `level ${level}`);
+        }
     });
 
     test("a new title is only given when the title changes, also when skipping levels", () => {
@@ -62,7 +85,7 @@ describe("level titles", () => {
     test("the titles are different from the achievement titles", async () => {
         const { getAchievements } = await import("../src/scripts/achievements.js");
         const achievementTitles = new Set(getAchievements().map(({ title }) => title));
-        for (let level = 1; level <= 30; level++) {
+        for (let level = 1; level <= 200; level++) {
             assert.ok(!achievementTitles.has(getLevelTitle(level)), getLevelTitle(level));
         }
     });

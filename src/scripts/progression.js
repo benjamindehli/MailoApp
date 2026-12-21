@@ -33,17 +33,72 @@ const LEVEL_TITLES = [
     [16, "Stormester"],
     [20, "Orakel"],
     [25, "Ikon"],
-    [30, "Udødelig"]
+    [30, "Helt"],
+    [35, "Kjempe"],
+    [40, "Titan"],
+    [45, "Sagnfigur"],
+    [50, "Myte"],
+    [60, "Halvgud"],
+    [70, "Supernova"],
+    [80, "Galakse"],
+    [90, "Univers"],
+    [100, "Uendelig"]
+];
+// After the last title, a new one every 10 levels: "Uendelig II" at level 110, "Uendelig III" at 120, and so on
+const [LAST_TITLE_LEVEL, LAST_TITLE] = LEVEL_TITLES.at(-1);
+const LEVELS_PER_EXTRA_TITLE = 10;
+
+const ROMAN_NUMERALS = [
+    [1000, "M"],
+    [900, "CM"],
+    [500, "D"],
+    [400, "CD"],
+    [100, "C"],
+    [90, "XC"],
+    [50, "L"],
+    [40, "XL"],
+    [10, "X"],
+    [9, "IX"],
+    [5, "V"],
+    [4, "IV"],
+    [1, "I"]
 ];
 
+function toRomanNumeral(number) {
+    let roman = "";
+    let rest = number;
+    ROMAN_NUMERALS.forEach(([value, numeral]) => {
+        while (rest >= value) {
+            roman += numeral;
+            rest -= value;
+        }
+    });
+    return roman;
+}
+
+// The title of the levels from fromLevel on, when fromLevel is past the last title: "Uendelig II" and up
+function getExtraTitle(fromLevel) {
+    const number = (fromLevel - LAST_TITLE_LEVEL) / LEVELS_PER_EXTRA_TITLE + 1;
+    return `${LAST_TITLE} ${toRomanNumeral(number)}`;
+}
+
 export function getLevelTitle(level) {
+    if (level >= LAST_TITLE_LEVEL + LEVELS_PER_EXTRA_TITLE) {
+        const steps = Math.floor((level - LAST_TITLE_LEVEL) / LEVELS_PER_EXTRA_TITLE);
+        return getExtraTitle(LAST_TITLE_LEVEL + steps * LEVELS_PER_EXTRA_TITLE);
+    }
     return LEVEL_TITLES.findLast(([fromLevel]) => level >= fromLevel)[1];
 }
 
-// The next title and the level it comes at, e.g. { level: 5, title: "Utforsker" }, or null after the last one
+// The next title and the level it comes at, e.g. { level: 5, title: "Utforsker" }. There always is one.
 export function getNextLevelTitle(level) {
     const next = LEVEL_TITLES.find(([fromLevel]) => fromLevel > level);
-    return next ? { level: next[0], title: next[1] } : null;
+    if (next) {
+        return { level: next[0], title: next[1] };
+    }
+    const steps = Math.floor((level - LAST_TITLE_LEVEL) / LEVELS_PER_EXTRA_TITLE) + 1;
+    const nextLevel = LAST_TITLE_LEVEL + steps * LEVELS_PER_EXTRA_TITLE;
+    return { level: nextLevel, title: getExtraTitle(nextLevel) };
 }
 
 // The title reached when going from one level to a higher one, or null if the title is the same
