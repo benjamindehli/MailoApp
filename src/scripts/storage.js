@@ -154,6 +154,47 @@ function saveStoredData() {
     }
 }
 
+/* Backup */
+
+// Marks a file as a backup from this app, so other JSON files are not taken for one
+const BACKUP_APP = "mailoapp";
+
+// Goes up each time saved data is replaced with a backup, so screens that keep what they drew can tell
+let restoreCount = 0;
+export function getRestoreCount() {
+    return restoreCount;
+}
+
+// All the saved data as the text of a backup file
+export function createBackup(date = new Date()) {
+    return `${JSON.stringify({ app: BACKUP_APP, savedAt: date.toISOString(), ...getStoredData() }, null, 2)}\n`;
+}
+
+// Reads the text of a backup file. Returns { data, savedAt } with the data ready to restore and when the backup
+// was made (null if unknown), or { error } with "invalid" (not a backup from this app) or "newer" (from a newer
+// version of the app, which this one cannot read).
+export function readBackup(text) {
+    const backup = parseJson(text, null);
+    if (!isPlainObject(backup) || backup.app !== BACKUP_APP || !Number.isInteger(backup.version)) {
+        return { error: "invalid" };
+    }
+    if (backup.version > STORAGE_VERSION) {
+        return { error: "newer" };
+    }
+    const savedAt = new Date(backup.savedAt);
+    return {
+        data: normalizeStoredData(migrateStoredData(backup)),
+        savedAt: typeof backup.savedAt === "string" && !Number.isNaN(savedAt.getTime()) ? savedAt : null
+    };
+}
+
+// Replaces all saved data with data from readBackup
+export function restoreBackup(data) {
+    storedData = normalizeStoredData(data);
+    saveStoredData();
+    restoreCount++;
+}
+
 /* Settings */
 
 export function getStoredSettings() {

@@ -202,9 +202,28 @@
             </div>
             <!-- Shown when the app can be installed and is not already, see settings.js -->
             <div id="settings-install" class="settings-install hidden">
-                <p id="settings-install-text" class="settings-install-text"></p>
+                <p id="settings-install-text" class="settings-text"></p>
                 <button id="settings-install-button" class="dialog-button hidden">Installer appen</button>
             </div>
+            <!-- Saving all progress to a file, and getting it back on this or another device, see settings.js -->
+            <section class="settings-backup" aria-labelledby="settings-backup-title">
+                <h3 id="settings-backup-title" class="settings-backup-title">Sikkerhetskopi</h3>
+                <p class="settings-text">
+                    Lagre fremgangen i en fil, og hent den inn igjen her eller på en annen enhet.
+                </p>
+                <div id="settings-backup-actions" class="settings-backup-buttons">
+                    <button id="settings-backup-save-button" class="dialog-button">Lagre sikkerhetskopi</button>
+                    <button id="settings-backup-open-button" class="dialog-button">Hent sikkerhetskopi</button>
+                </div>
+                <input id="settings-backup-file" type="file" accept=".json,application/json" hidden />
+                <!-- Shown when a backup file has been chosen, before it replaces anything -->
+                <div id="settings-backup-confirm" class="settings-backup-buttons hidden">
+                    <p id="settings-backup-confirm-text" class="settings-text"></p>
+                    <button id="settings-backup-cancel-button" class="dialog-button primary">Avbryt</button>
+                    <button id="settings-backup-restore-button" class="dialog-button danger">Erstatt fremgangen</button>
+                </div>
+                <p id="settings-backup-message" class="settings-text" role="status"></p>
+            </section>
             <div class="dialog-buttons">
                 <button id="settings-close-button" class="dialog-button primary" autofocus>Lukk</button>
             </div>

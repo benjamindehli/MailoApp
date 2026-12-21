@@ -22,7 +22,11 @@ import {
     getCaughtCount,
     addPlayedGame,
     saveFlawlessScoreIfImproved,
-    requestPersistentStorage
+    requestPersistentStorage,
+    createBackup,
+    readBackup,
+    restoreBackup,
+    getRestoreCount
 } from "../src/scripts/storage.js";
 import { images, filterByType } from "../src/scripts/dataHelpers.js";
 
@@ -236,6 +240,43 @@ describe("saving with localStorage", () => {
             "guess-logo": new Date("2026-12-01T10:00:00.000Z")
         });
         assert.deepEqual(getCaughtVariants(image), ["guess-name", "guess-logo"], "in the same order as the games");
+    });
+
+    test("a backup brings back all the saved data", () => {
+        addToCollection({ type: "fylke", key: "agder" }, "guess-name", new Date("2026-12-20T10:15:00.000Z"));
+        const backupText = createBackup(new Date("2026-12-21T09:00:00.000Z"));
+        const before = saved();
+
+        resetCategoryProgress("fylke");
+        addStoredXp(100);
+        const restoreCountBefore = getRestoreCount();
+
+        const backup = readBackup(backupText);
+        assert.deepEqual(backup.savedAt, new Date("2026-12-21T09:00:00.000Z"));
+        restoreBackup(backup.data);
+        assert.deepEqual(saved(), before);
+        assert.equal(isCollected({ type: "fylke", key: "agder" }), true);
+        assert.equal(getRestoreCount(), restoreCountBefore + 1, "so Samling draws its grid again");
+    });
+});
+
+describe("readBackup", () => {
+    test("leaves out what is not valid, as when loading", () => {
+        const text = JSON.stringify({ app: "mailoapp", version: 1, xp: -5, collection: { fylke_agder: "x" } });
+        const { data, savedAt } = readBackup(text);
+        assert.deepEqual(data, { ...DEFAULT_DATA, xp: 0 });
+        assert.equal(savedAt, null);
+    });
+
+    test("does not take other files for a backup", () => {
+        assert.deepEqual(readBackup("not json"), { error: "invalid" });
+        assert.deepEqual(readBackup("[]"), { error: "invalid" });
+        assert.deepEqual(readBackup(JSON.stringify({ version: 1, xp: 5 })), { error: "invalid" }, "no app mark");
+        assert.deepEqual(readBackup(JSON.stringify({ app: "mailoapp" })), { error: "invalid" }, "no version");
+    });
+
+    test("does not read a backup from a newer version of the app", () => {
+        assert.deepEqual(readBackup(JSON.stringify({ app: "mailoapp", version: 2 })), { error: "newer" });
     });
 });
 

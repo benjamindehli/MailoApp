@@ -12,6 +12,9 @@ export function createInitialState() {
         profileTab: "collections",
         // The settings dialog, see settings.js
         isSettingsOpen: false,
+        // Getting progress back from a backup file in the settings dialog. status is null, "confirm" (a file has
+        // been chosen, see readBackup in storage.js), "restored", "invalid" or "newer".
+        backup: { status: null, data: null, savedAt: null },
         // See createGame in gameLogic.js. null when no game is running.
         game: null,
         collection: {

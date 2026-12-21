@@ -23,7 +23,8 @@ import {
     getCollectionProgress,
     getCaughtCount,
     COLLECTION_FILTERS,
-    matchesCollectionFilter
+    matchesCollectionFilter,
+    getRestoreCount
 } from "../storage.js";
 import {
     byId,
@@ -348,7 +349,8 @@ function getEmptyText(filter) {
 }
 
 // The grid is only made again when the category, the filter, or the number of collected or mastered logos
-// changes. Logos are only ever added to the collection, or all removed by a reset, so the numbers are enough.
+// changes. Logos are only ever added to the collection, or all removed by a reset, so the numbers are enough,
+// except after a backup is restored, which can change which logos are collected.
 let renderedGridKey = null;
 
 export function renderCollection(state) {
@@ -371,7 +373,7 @@ export function renderCollection(state) {
     renderFilters(type, filter);
 
     const { collected, mastered } = getCollectionProgress(type);
-    const gridKey = `${type}:${filter}:${collected}:${mastered}`;
+    const gridKey = `${type}:${filter}:${collected}:${mastered}:${getRestoreCount()}`;
     if (renderedGridKey !== gridKey) {
         const collection = getCollection();
         const items = getFilteredImages(type, filter, collection).map(({ image, number }) => {

@@ -1123,20 +1123,31 @@ button {
     }
 }
 
-/* Innstillinger: one row per setting, with a switch that shows if it is on */
+/* Innstillinger: one row per setting, with a switch that shows if it is on, then installing and backups */
 .settings-dialog {
-    /* "Installer appen", or how to add the app to the home screen on iPhone */
-    .settings-install {
+    .settings-text {
+        margin: 0;
+        font-size: 16px;
+        line-height: 1.4;
+        color: color-mix(in srgb, var(--text-white) 85%, transparent);
+    }
+    /* "Installer appen", or how to add the app to the home screen on iPhone. Sikkerhetskopi: a heading, a text,
+       the buttons, and what happened. */
+    .settings-install,
+    .settings-backup {
         display: flex;
         flex-direction: column;
         gap: 12px;
         margin: 0 0 24px;
-        .settings-install-text {
-            margin: 0;
-            font-size: 16px;
-            line-height: 1.4;
-            color: color-mix(in srgb, var(--text-white) 85%, transparent);
-        }
+    }
+    .settings-backup-title {
+        margin: 0;
+        font-size: 20px;
+    }
+    .settings-backup-buttons {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
     }
     .settings-toggles {
         display: flex;
