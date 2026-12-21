@@ -4,10 +4,12 @@
     "type": "module",
     "scripts": {
         "test": "node --test",
+        "test:e2e": "playwright test",
         "precache": "node tools/generate-precache.mjs",
         "optimize-images": "node tools/optimize-images.mjs"
     },
     "devDependencies": {
+        "@playwright/test": "1.66.1",
         "svgo": "4.1.0"
     }
 }
