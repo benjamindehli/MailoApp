@@ -18,9 +18,12 @@ let sizeAfter = 0;
 for (const file of files) {
     const svg = readFileSync(file, "utf8");
     const optimized = optimizeSvg(svg);
-    sizeBefore += Buffer.byteLength(svg);
-    sizeAfter += Buffer.byteLength(optimized);
-    if (optimized !== svg) {
+    const size = Buffer.byteLength(svg);
+    const optimizedSize = Buffer.byteLength(optimized);
+    sizeBefore += size;
+    sizeAfter += Math.min(size, optimizedSize);
+    // Only when smaller: on an optimized file, SVGO can still rename ids, which would change the file for nothing
+    if (optimizedSize < size) {
         writeFileSync(file, optimized);
     }
 }
