@@ -49,6 +49,24 @@ describe("the list of achievements", () => {
         }
     });
 
+    test("each category has bronze for half, silver for all and gold for mastering all", () => {
+        for (const { type } of imageTypes) {
+            const total = filterByType(images, type).length;
+            const bronze = findAchievement(`half-${type}`);
+            const silver = findAchievement(`all-${type}`);
+            const gold = findAchievement(`mastered-all-${type}`);
+            const half = Math.ceil(total / 2);
+            assert.deepEqual([bronze.tier, bronze.stat, bronze.target], ["bronze", `collected:${type}`, half]);
+            assert.deepEqual([silver.tier, silver.stat, silver.target], ["silver", `collected:${type}`, total]);
+            assert.deepEqual([gold.tier, gold.stat, gold.target], ["gold", `mastered:${type}`, total]);
+        }
+    });
+
+    test("the titles are all different", () => {
+        const titles = getAchievements().map(({ title }) => title);
+        assert.equal(new Set(titles).size, titles.length);
+    });
+
     test("the goals for all categories follow the number of categories", () => {
         assert.equal(findAchievement("explorer").target, imageTypes.length);
         assert.equal(findAchievement("categories-collected-all").target, imageTypes.length);
@@ -132,5 +150,20 @@ describe("unlocking with saved data", () => {
             unlockReachedAchievements().map(({ id }) => id),
             ["first-mastered", "level-5"]
         );
+    });
+
+    test("a category gives bronze at half, then silver and gold when all are collected and mastered", () => {
+        const fylker = filterByType(images, "fylke");
+        const half = Math.ceil(fylker.length / 2);
+        const unlockedIds = () => unlockReachedAchievements().map(({ id }) => id);
+        fylker.slice(0, half).forEach((image) => addToCollection(image, "guess-name"));
+        assert.ok(unlockedIds().includes("half-fylke"));
+
+        fylker.forEach((image) => addToCollection(image, "guess-name"));
+        const all = unlockedIds();
+        assert.ok(all.includes("all-fylke") && !all.includes("mastered-all-fylke"));
+
+        fylker.forEach((image) => addToCollection(image, "guess-logo"));
+        assert.ok(unlockedIds().includes("mastered-all-fylke"));
     });
 });

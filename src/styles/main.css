@@ -506,8 +506,20 @@ button {
             }
             .profile-achievement-title,
             .profile-achievement-progress {
-                color: var(--gold);
+                color: var(--tier-color, var(--gold));
             }
+        }
+        /* The lower tiers of the category achievements: the gold trophy turned silver or bronze */
+        &.tier-silver {
+            --tier-color: #d4d8de;
+            --tier-filter: grayscale(1) brightness(0.95);
+        }
+        &.tier-bronze {
+            --tier-color: #dc9a5a;
+            --tier-filter: hue-rotate(-40deg) saturate(2.5) brightness(0.75);
+        }
+        &.unlocked .profile-achievement-icon {
+            filter: var(--tier-filter, none);
         }
     }
     .profile-collections {

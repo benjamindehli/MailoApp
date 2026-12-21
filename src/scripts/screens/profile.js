@@ -66,6 +66,7 @@ function createCollectionRow(imageType) {
 // The icon, title, description and XP never change. renderAchievements fills in the date or the progress.
 function createAchievementRow(achievement) {
     const rowElement = createElement("li", "profile-achievement");
+    rowElement.classList.add(`tier-${achievement.tier}`);
     rowElement.dataset.id = achievement.id;
     const iconElement = createElement("img", "profile-achievement-icon");
     iconElement.setAttribute("src", "src/assets/icons/trophy.svg");

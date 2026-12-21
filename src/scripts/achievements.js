@@ -13,10 +13,35 @@ import {
 } from "./storage.js";
 
 // One row per achievement: id, title, description, the stat it is measured by (a key in the object from
-// getAchievementStats), the target for that stat, and the bonus XP. The id is what is saved, so keep it.
+// getAchievementStats), the target for that stat, the bonus XP, and "bronze" or "silver" for a lower tier.
+// The id is what is saved, so keep it.
 // A target can be a function, for targets that depend on the data, e.g. the number of logos in a category.
 const allCategories = () => imageTypes.length;
 const allInCategory = (type) => () => filterByType(images, type).length;
+const halfOfCategory = (type) => () => Math.ceil(filterByType(images, type).length / 2);
+
+// Bronze, silver and gold for each category: collect half, collect all and master all. The titles in that order,
+// and the logos as written at the end of "Samle alle fylkesvåpnene".
+const CATEGORY_TIERS = [
+    ["fylke", "fylkesvåpnene", ["Fylkesturist", "Fylkeskjenner", "Fylkesmester"]],
+    ["kommune", "kommunevåpnene", ["Kommunevandrer", "Kommunekjenner", "Kommunemester"]],
+    ["politisk-parti", "de politiske partiene", ["Velger", "Stortingsklar", "Statsminister"]],
+    ["flagg", "flaggene", ["Flaggbærer", "Verdensborger", "Flaggmester"]],
+    ["land", "landene", ["Reisende", "Globetrotter", "Kartmester"]],
+    ["bilmerke", "bilmerkene", ["Passasjer", "Bilentusiast", "Bilekspert"]],
+    ["trafikkskilt", "trafikkskiltene", ["Øvelseskjører", "Trafikkskolen", "Førerkort"]],
+    ["merkevare", "merkevarene", ["Handlevant", "Merkekjenner", "Merkemester"]]
+];
+
+// The silver ones were there before the others, so they keep their ids ("all-fylke")
+function createCategoryRows([type, logos, [bronzeTitle, silverTitle, goldTitle]]) {
+    const collected = `collected:${type}`;
+    return [
+        [`half-${type}`, bronzeTitle, `Samle halvparten av ${logos}`, collected, halfOfCategory(type), 50, "bronze"],
+        [`all-${type}`, silverTitle, `Samle alle ${logos}`, collected, allInCategory(type), 100, "silver"],
+        [`mastered-all-${type}`, goldTitle, `Mestre alle ${logos}`, `mastered:${type}`, allInCategory(type), 250]
+    ];
+}
 
 const ACHIEVEMENT_ROWS = [
     ["first-catch", "Første fangst", "Samle din første logo", "collected", 1, 25],
@@ -57,33 +82,13 @@ const ACHIEVEMENT_ROWS = [
     ],
     ["category-mastered", "Gullsamling", "Mestre alle i én kategori", "categoriesMastered", 1, 300],
     ["categories-mastered-3", "Gulltrippel", "Mestre alle i tre kategorier", "categoriesMastered", 3, 800],
-    ["all-fylke", "Fylkeskjenner", "Samle alle fylkesvåpnene", "collected:fylke", allInCategory("fylke"), 100],
-    ["all-kommune", "Kommunekjenner", "Samle alle kommunevåpnene", "collected:kommune", allInCategory("kommune"), 100],
-    [
-        "all-politisk-parti",
-        "Stortingsklar",
-        "Samle alle de politiske partiene",
-        "collected:politisk-parti",
-        allInCategory("politisk-parti"),
-        100
-    ],
-    ["all-flagg", "Verdensborger", "Samle alle flaggene", "collected:flagg", allInCategory("flagg"), 100],
-    ["all-land", "Globetrotter", "Samle alle landene", "collected:land", allInCategory("land"), 100],
-    ["all-bilmerke", "Bilentusiast", "Samle alle bilmerkene", "collected:bilmerke", allInCategory("bilmerke"), 100],
-    [
-        "all-trafikkskilt",
-        "Trafikkskolen",
-        "Samle alle trafikkskiltene",
-        "collected:trafikkskilt",
-        allInCategory("trafikkskilt"),
-        100
-    ],
-    ["all-merkevare", "Merkekjenner", "Samle alle merkevarene", "collected:merkevare", allInCategory("merkevare"), 100]
+    ...CATEGORY_TIERS.flatMap(createCategoryRows)
 ];
 
-const ACHIEVEMENTS = ACHIEVEMENT_ROWS.map(([id, title, description, stat, target, xp]) => {
+const ACHIEVEMENTS = ACHIEVEMENT_ROWS.map(([id, title, description, stat, target, xp, tier = "gold"]) => {
     return {
         id,
+        tier,
         title,
         description,
         stat,
@@ -128,8 +133,9 @@ export function getAchievementStats(game = null) {
         categoriesStarted: categories.filter(({ collected }) => collected > 0).length,
         categoriesCollected: categories.filter(({ collected, total }) => collected === total).length,
         categoriesMastered: categories.filter(({ mastered, total }) => mastered === total).length,
-        // "collected:fylke": the logos collected in each category
-        ...Object.fromEntries(categories.map(({ type, collected }) => [`collected:${type}`, collected]))
+        // "collected:fylke" and "mastered:fylke": the logos collected and mastered in each category
+        ...Object.fromEntries(categories.map(({ type, collected }) => [`collected:${type}`, collected])),
+        ...Object.fromEntries(categories.map(({ type, mastered }) => [`mastered:${type}`, mastered]))
     };
 }
 
