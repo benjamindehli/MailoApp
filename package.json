@@ -4,6 +4,10 @@
     "type": "module",
     "scripts": {
         "test": "node --test",
-        "precache": "node tools/generate-precache.mjs"
+        "precache": "node tools/generate-precache.mjs",
+        "optimize-images": "node tools/optimize-images.mjs"
+    },
+    "devDependencies": {
+        "svgo": "4.1.0"
     }
 }

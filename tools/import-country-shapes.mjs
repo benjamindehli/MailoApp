@@ -13,10 +13,10 @@
 // with names from the Unicode CLDR data in Node for the rest. Afterwards: make a new similarImages.json with
 // tools/similar-images.html, then run npm run precache.
 
-import { writeFileSync, existsSync } from "node:fs";
+import { existsSync } from "node:fs";
 import {
     getImagePath, getImageTypeIconPath, getRegionName, readImages, readJson, removeStaleImages, replaceImagesOfType,
-    sortByTitle
+    sortByTitle, writeSvg
 } from "./import-helpers.mjs";
 
 const TYPE = "land";
@@ -180,10 +180,10 @@ sortByTitle(countries);
 
 // Replace the silhouettes from an earlier import. The old ones that are left over are removed after the writing,
 // so a run that stops halfway leaves the silhouettes images.json still lists.
-countries.forEach(({ key, svg }) => writeFileSync(getImagePath(TYPE, key), svg));
+countries.forEach(({ key, svg }) => writeSvg(getImagePath(TYPE, key), svg));
 removeStaleImages(TYPE, countries.map(({ key }) => key));
 const norway = countries.find(({ key }) => key === "no");
-writeFileSync(getImageTypeIconPath(TYPE), norway.svg.replace(FILL, "#81c995"));
+writeSvg(getImageTypeIconPath(TYPE), norway.svg.replace(FILL, "#81c995"));
 
 replaceImagesOfType(TYPE, countries.map(({ key, title, type }) => ({ key, title, type })), existingImages);
 

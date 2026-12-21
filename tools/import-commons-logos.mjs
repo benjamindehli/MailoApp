@@ -13,15 +13,15 @@
 // Logos with an "edited" note in the manifest (e.g. the name under the emblem removed) were changed by hand after
 // the download, so they are kept even with --refresh. Delete such a file to download the original again.
 //
-// Writes the logos to src/data/images/<type>_<key>.svg, replaces the entries of the type in images.json, and
-// adds or updates the category in imageTypes.json. The category icon, src/data/imageTypes/type_<type>.svg,
-// must be made by hand. Afterwards: make a new similarImages.json with tools/similar-images.html, then run
-// npm run precache.
+// Writes the logos, made smaller with SVGO, to src/data/images/<type>_<key>.svg, replaces the entries of the type
+// in images.json, and adds or updates the category in imageTypes.json. The category icon,
+// src/data/imageTypes/type_<type>.svg, must be made by hand. Afterwards: make a new similarImages.json with
+// tools/similar-images.html, then run npm run precache.
 
-import { writeFileSync, existsSync } from "node:fs";
+import { existsSync } from "node:fs";
 import {
     getImagePath, getImageTypeIconPath, imageTypesFile, readJson, removeStaleImages, replaceImagesOfType,
-    sortByTitle, writeJsonLines
+    sortByTitle, writeJsonLines, writeSvg
 } from "./import-helpers.mjs";
 
 const API = "https://commons.wikimedia.org/w/api.php";
@@ -122,7 +122,7 @@ for (const { key, file, edited } of logos) {
     if (!/<svg[\s>]/.test(svg.slice(0, 2000))) {
         throw new Error(`${file} is not an SVG file`);
     }
-    writeFileSync(target, svg);
+    writeSvg(target, svg);
     downloaded++;
 }
 

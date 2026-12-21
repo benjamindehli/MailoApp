@@ -4,14 +4,15 @@
 //     git clone --depth 1 https://github.com/hampusborgos/country-flags.git /some/folder/country-flags
 //     node tools/import-flags.mjs /some/folder/country-flags
 //
-// Copies the flags to src/data/images/flagg_<code>.svg, replaces the "flagg" entries in images.json,
-// and uses the Norwegian flag as the category icon. Norwegian names come from the Unicode CLDR data in Node.
-// Afterwards: make a new similarImages.json with tools/similar-images.html, then run npm run precache.
+// Copies the flags, made smaller with SVGO, to src/data/images/flagg_<code>.svg, replaces the "flagg" entries in
+// images.json, and uses the Norwegian flag as the category icon. Norwegian names come from the Unicode CLDR data
+// in Node. Afterwards: make a new similarImages.json with tools/similar-images.html, then run npm run precache.
 
-import { copyFileSync, existsSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import {
-    getImagePath, getImageTypeIconPath, getRegionName, readJson, removeStaleImages, replaceImagesOfType, sortByTitle
+    getImagePath, getImageTypeIconPath, getRegionName, readJson, removeStaleImages, replaceImagesOfType, sortByTitle,
+    writeSvg
 } from "./import-helpers.mjs";
 
 const TYPE = "flagg";
@@ -61,8 +62,9 @@ const flags = sortByTitle(codes.map((code) => ({ key: code, title: getName(code)
 
 // Replace the flags from an earlier import. The old ones that are left over are removed after the copying, so a
 // run that stops halfway leaves the flags images.json still lists.
-flags.forEach(({ key }) => copyFileSync(join(sourceDir, "svg", `${key}.svg`), getImagePath(TYPE, key)));
-copyFileSync(join(sourceDir, "svg", "no.svg"), getImageTypeIconPath(TYPE));
+const readFlag = (code) => readFileSync(join(sourceDir, "svg", `${code}.svg`), "utf8");
+flags.forEach(({ key }) => writeSvg(getImagePath(TYPE, key), readFlag(key)));
+writeSvg(getImageTypeIconPath(TYPE), readFlag("no"));
 removeStaleImages(TYPE, flags.map(({ key }) => key));
 replaceImagesOfType(TYPE, flags);
 

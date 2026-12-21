@@ -3,10 +3,12 @@
 import { readFileSync, writeFileSync, readdirSync, unlinkSync } from "node:fs";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
+import { optimize } from "svgo";
 
 export const rootDir = fileURLToPath(new URL("..", import.meta.url));
 export const imagesDir = join(rootDir, "src/data/images");
 export const imageTypesFile = join(rootDir, "src/data/imageTypes.json");
+export const imageTypeIconsDir = join(rootDir, "src/data/imageTypes");
 const imagesFile = join(rootDir, "src/data/images.json");
 
 export function getImagePath(type, key) {
@@ -14,7 +16,7 @@ export function getImagePath(type, key) {
 }
 
 export function getImageTypeIconPath(type) {
-    return join(rootDir, `src/data/imageTypes/type_${type}.svg`);
+    return join(imageTypeIconsDir, `type_${type}.svg`);
 }
 
 export function readJson(file) {
@@ -53,4 +55,18 @@ export function removeStaleImages(type, keys) {
 const regionNames = new Intl.DisplayNames(["nb"], { type: "region", fallback: "none" });
 export function getRegionName(code) {
     return regionNames.of(code.toUpperCase());
+}
+
+// Makes an SVG file smaller without changing how it looks: removes editor data, comments and unused definitions,
+// and writes the shapes more briefly. The images are only shown, never edited, so nothing is kept for editing.
+// convertTransform is left out: it merges transforms with rounding that made some road signs 4% too big.
+export function optimizeSvg(svg) {
+    return optimize(svg, {
+        multipass: true,
+        plugins: [{ name: "preset-default", params: { overrides: { convertTransform: false } } }]
+    }).data;
+}
+
+export function writeSvg(file, svg) {
+    writeFileSync(file, optimizeSvg(svg));
 }
