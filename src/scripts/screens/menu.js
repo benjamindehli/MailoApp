@@ -2,10 +2,12 @@
 // buttons for the two games
 
 import { images, imageTypes, filterByType, getImageTypeUrl } from "../dataHelpers.js";
+import { getAchievementStats, getNextAchievement } from "../achievements.js";
 import { getLevelProgress, getLevelTitle } from "../progression.js";
 import { navigateTo, PROFILE_ROUTE } from "../router.js";
-import { getStoredScores, getCaughtCount, getStoredXp } from "../storage.js";
+import { getStoredScores, getCaughtCount, getStoredXp, getUnlockedAchievements } from "../storage.js";
 import { byId, setHidden, createElement, GAMES, createGameIcon } from "./dom.js";
+import { openAchievement } from "./profile.js";
 
 export function showMenu(store) {
     store.update((state) => {
@@ -72,6 +74,31 @@ export function initMenu(store) {
         }
     });
     byId("player-level").addEventListener("click", () => navigateTo(PROFILE_ROUTE));
+    byId("next-achievement").addEventListener("click", (event) => {
+        openAchievement(store, event.currentTarget.dataset.id);
+    });
+}
+
+// "Neste mål": the achievement the player is closest to, with the progress towards it
+function renderNextAchievement() {
+    const buttonElement = byId("next-achievement");
+    const next = getNextAchievement(getAchievementStats(), Object.keys(getUnlockedAchievements()));
+    setHidden(buttonElement, !next);
+    if (!next) {
+        return;
+    }
+    const { achievement, current, target } = next;
+    buttonElement.dataset.id = achievement.id;
+    byId("next-achievement-title").textContent = achievement.title;
+    byId("next-achievement-description").textContent = achievement.description;
+    byId("next-achievement-progress").textContent = `${current} / ${target}`;
+    // A bar only where there is more than one step to go, as in Profil
+    setHidden(byId("next-achievement-bar"), target === 1);
+    byId("next-achievement-bar-fill").style.width = `${(current / target) * 100}%`;
+    buttonElement.setAttribute(
+        "aria-label",
+        `Neste mål: ${achievement.title}. ${achievement.description}. ${current} av ${target}.`
+    );
 }
 
 // The avatar in the top bar: the XP towards the next level as a ring (see .player-avatar-ring), and the level
@@ -93,6 +120,7 @@ export function renderMenu(state) {
         return;
     }
     renderPlayerLevel();
+    renderNextAchievement();
 
     byId("image-types-menu")
         .querySelectorAll(".image-type")

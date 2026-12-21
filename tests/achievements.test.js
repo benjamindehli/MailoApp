@@ -7,6 +7,7 @@ import {
     getAchievementProgress,
     getAchievementStats,
     getNewlyReachedAchievements,
+    getNextAchievement,
     unlockReachedAchievements
 } from "../src/scripts/achievements.js";
 import {
@@ -96,6 +97,38 @@ describe("reaching achievements", () => {
             current: 50,
             target: 50
         });
+    });
+});
+
+describe("the next goal", () => {
+    const nextId = (stats, unlockedIds = []) => getNextAchievement(stats, unlockedIds)?.achievement.id;
+
+    test("a new player gets the first achievement in the list", () => {
+        assert.equal(nextId(NO_PROGRESS), "first-catch");
+    });
+
+    test("is the achievement with the largest share of its target, not the fewest left", () => {
+        // 40 of 50 is 80 %, 9 of 10 in a row is 90 %
+        const stats = { ...NO_PROGRESS, collected: 40, longestStreak: 9 };
+        assert.equal(nextId(stats, ["first-catch"]), "streak-10");
+        assert.deepEqual(getNextAchievement(stats, ["first-catch"]).current, 9);
+    });
+
+    test("levels count from level 1, where everyone starts", () => {
+        // Level 3 is half the way from 1 to 5, more than 20 of 50 logos
+        const stats = { ...NO_PROGRESS, collected: 20, level: 3 };
+        assert.equal(nextId(stats, ["first-catch"]), "level-5");
+    });
+
+    test("skips the ones that are reached but not unlocked yet", () => {
+        const stats = { ...NO_PROGRESS, collected: 1, longestStreak: 3 };
+        assert.equal(nextId(stats), "streak-10");
+    });
+
+    test("skips the unlocked ones, and there is none when all are unlocked", () => {
+        const allIds = getAchievements().map(({ id }) => id);
+        assert.notEqual(nextId(NO_PROGRESS, ["first-catch"]), "first-catch");
+        assert.equal(getNextAchievement(NO_PROGRESS, allIds), null);
     });
 });
 

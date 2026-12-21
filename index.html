@@ -56,6 +56,22 @@
             </nav>
             <div class="screen-scroll">
                 <div class="page-column">
+                    <!-- The achievement the player is closest to, which opens it in Profil. Hidden when all are
+                         unlocked. The label is set in renderNextAchievement, since it includes the progress. -->
+                    <button id="next-achievement" class="next-achievement">
+                        <img class="next-achievement-icon" src="src/assets/icons/trophy.svg" alt="" />
+                        <span class="next-achievement-text">
+                            <span class="next-achievement-label">Neste mål</span>
+                            <span id="next-achievement-title" class="next-achievement-title"></span>
+                            <span id="next-achievement-description" class="next-achievement-description"></span>
+                        </span>
+                        <span class="next-achievement-status">
+                            <span id="next-achievement-progress"></span>
+                            <span id="next-achievement-bar" class="next-achievement-bar">
+                                <span id="next-achievement-bar-fill" class="next-achievement-bar-fill"></span>
+                            </span>
+                        </span>
+                    </button>
                     <ul id="image-types-menu" class="image-types-menu" aria-label="Kategorier"></ul>
                 </div>
             </div>

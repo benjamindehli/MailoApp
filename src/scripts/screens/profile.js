@@ -2,7 +2,7 @@
 
 import { getAchievements, getAchievementProgress, getAchievementStats } from "../achievements.js";
 import { images, imageTypes, filterByType, getImageTypeUrl } from "../dataHelpers.js";
-import { navigateTo, goBackToMenu } from "../router.js";
+import { navigateTo, goBackToMenu, PROFILE_ROUTE } from "../router.js";
 import {
     getPlayerStats,
     getStoredXp,
@@ -23,11 +23,33 @@ import {
 import { renderLevelBar } from "./progressBars.js";
 import { getLevelTitle, getNextLevelTitle } from "../progression.js";
 
+// An achievement to scroll to when Profil opens, see openAchievement
+let achievementToShow = null;
+
 export function showProfile(store) {
     store.update((state) => {
         state.screen = "profile";
     });
     byId("profile-scroll").scrollTop = 0;
+    if (achievementToShow) {
+        const rowElement = byId("profile-achievements").querySelector(`[data-id="${achievementToShow}"]`);
+        rowElement?.scrollIntoView({ block: "center" });
+        // A short glow, so it is easy to see which one it is
+        rowElement?.animate([{ backgroundColor: "rgba(253, 214, 99, 0.25)" }, { backgroundColor: "transparent" }], {
+            duration: 1600,
+            easing: "ease-out"
+        });
+        achievementToShow = null;
+    }
+}
+
+// Opens Profil at the achievement, in the Prestasjoner tab. Used by the next goal on the menu.
+export function openAchievement(store, id) {
+    store.update((state) => {
+        state.profileTab = "achievements";
+    });
+    achievementToShow = id;
+    navigateTo(PROFILE_ROUTE);
 }
 
 // A button that opens Samling for a category. renderCollections fills in how many are caught and mastered.

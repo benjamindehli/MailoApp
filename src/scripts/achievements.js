@@ -117,6 +117,30 @@ export function getNewlyReachedAchievements(stats, unlockedIds) {
     );
 }
 
+// Where a stat is before playing, if not 0: everyone starts at level 1
+const STAT_START = { level: 1 };
+
+// The achievement the player is closest to, as the share of the way from the start to the target, for the menu:
+// { achievement, current, target }, or null when there is none left to reach. Of those as close, the first in the
+// list, so a new player gets "Første fangst".
+export function getNextAchievement(stats, unlockedIds) {
+    const share = ({ achievement, current, target }) => {
+        const start = STAT_START[achievement.stat] ?? 0;
+        return (current - start) / (target - start);
+    };
+    let next = null;
+    getAchievements()
+        .filter((achievement) => !unlockedIds.includes(achievement.id))
+        .forEach((achievement) => {
+            const progress = { achievement, ...getAchievementProgress(achievement, stats) };
+            // Not one that is reached, but waits for the next right answer to be unlocked
+            if (progress.current < progress.target && (!next || share(progress) > share(next))) {
+                next = progress;
+            }
+        });
+    return next;
+}
+
 // The stats the achievements are measured by, from the saved data. game: the game being played, if any
 // ({ streak, score, flawlessScore }), since its records are saved after the achievements are checked.
 export function getAchievementStats(game = null) {
