@@ -153,9 +153,9 @@ button {
     position: relative;
     color: var(--text-white);
     height: 100dvh;
+    /* Fixed, so Safari on iPhone sees a bar at the top edge, see .main-navigation-bar */
     > .main-navigation-bar {
-        position: absolute;
-        top: 0;
+        position: fixed;
         right: 0;
         left: 0;
     }
@@ -631,9 +631,19 @@ button {
 /* The bar at the top of every screen: the left end (back, close or the app's name), a centered title, and the
    right end (actions). The two ends take the same space, so the title is in the middle. */
 .main-navigation-bar {
-    /* Over what scrolls under it, which shows through, blurred */
+    /* At the top edge, over what scrolls under it. Safari on iPhone (iOS 26 and later) draws its own blur over
+       the top of the page unless it finds a fixed or sticky bar there, and it skips a bar with a backdrop-filter,
+       so the blur of what shows through is on ::before instead. */
+    position: sticky;
+    top: 0;
     z-index: 2;
-    backdrop-filter: blur(12px);
+    &::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        z-index: -1;
+        backdrop-filter: blur(12px);
+    }
     display: grid;
     grid-template-columns: 1fr minmax(0, auto) 1fr;
     align-items: center;
