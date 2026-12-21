@@ -259,10 +259,12 @@
                 <img id="game-image" class="game-image" alt="" />
             </div>
             <div id="game-answers" class="game-answers"></div>
-            <!-- Shows "Nivå 5!" when an answer gives a new level. A live region, so screen readers say it too. -->
-            <div id="game-level-up" class="game-level-up" role="status"></div>
-            <!-- The achievements unlocked by the answer, also a live region -->
-            <div id="game-achievements" class="game-achievements" role="status"></div>
+            <!-- Shows "Nivå 5!" when an answer gives a new level. Screen readers get it from game-announcement. -->
+            <div id="game-level-up" class="game-level-up" aria-hidden="true"></div>
+            <!-- The achievements unlocked by the answer, also read out from game-announcement -->
+            <div id="game-achievements" class="game-achievements" aria-hidden="true"></div>
+            <!-- What screen readers say after an answer, e.g. "Feil. Riktig svar: Agder. 2 liv igjen." -->
+            <div id="game-announcement" class="visually-hidden" role="status"></div>
             <dialog id="game-over" class="dialog game-over" aria-labelledby="game-over-title">
                 <h2 id="game-over-title" class="dialog-title">Ferdig!</h2>
                 <!-- The result first, then the XP, the new achievements and the records -->

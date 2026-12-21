@@ -217,15 +217,16 @@ export function initGame(store) {
     });
 }
 
-function createAnswerButton(image, isGuessLogo) {
+function createAnswerButton(image, index, isGuessLogo) {
     const buttonElement = document.createElement("button");
     buttonElement.classList.add("game-answer-button");
     buttonElement.dataset.title = image.title;
     if (isGuessLogo) {
         const imageElement = document.createElement("img");
         imageElement.setAttribute("src", getImageUrl(image));
-        // Empty alt text on purpose: the name would give away the answer
+        // Empty alt text on purpose: the name would give away the answer. The button is named by its place instead.
         imageElement.setAttribute("alt", "");
+        buttonElement.setAttribute("aria-label", `Alternativ ${index + 1}`);
         buttonElement.appendChild(imageElement);
     } else {
         buttonElement.textContent = image.title;
@@ -294,6 +295,28 @@ function renderAnswer(game) {
     });
     byId("game-level-up").textContent = answer?.newLevel ? `Nivå ${answer.newLevel}!` : "";
     renderAchievementBanner(answer?.achievements ?? []);
+    byId("game-announcement").textContent = answer ? describeAnswer(game) : "";
+}
+
+// What screen readers say after an answer, since the colors of the buttons and the effects only show or sound it.
+// E.g. "Riktig! +37 XP. Ny i samlingen! Nivå 5! Ny prestasjon: Første fangst." or
+// "Feil. Riktig svar: Agder. 2 liv igjen."
+function describeAnswer({ answer, question, lives }) {
+    if (!answer.isCorrect) {
+        const livesLeft = lives > 0 ? ` ${lives} liv igjen.` : "";
+        return `Feil. Riktig svar: ${question.image.title}.${livesLeft}`;
+    }
+    const parts = [`Riktig! +${sumXp(answer.rewards)} XP.`];
+    if (answer.isMastered) {
+        parts.push("Mestret!");
+    } else if (answer.isNewInCollection) {
+        parts.push("Ny i samlingen!");
+    }
+    if (answer.newLevel) {
+        parts.push(`Nivå ${answer.newLevel}!`);
+    }
+    answer.achievements.forEach((achievement) => parts.push(`Ny prestasjon: ${achievement.title}.`));
+    return parts.join(" ");
 }
 
 // "🏆 Første fangst +25 XP", one line for each achievement the answer unlocked
@@ -465,8 +488,16 @@ export function renderGame(state) {
         } else {
             setImageSource(byId("game-image"), getImageUrl(image));
         }
-        const buttons = game.question.options.map((option) => createAnswerButton(option, isGuessLogo));
-        byId("game-answers").replaceChildren(...buttons);
+        // The chosen button is replaced, so keyboard and screen reader users are put on the first new one instead
+        // of at the top of the page. Not when focus is elsewhere, e.g. on Avslutt.
+        const answersElement = byId("game-answers");
+        const isFocusInAnswers = answersElement.contains(document.activeElement) ||
+            document.activeElement === document.body;
+        const buttons = game.question.options.map((option, index) => createAnswerButton(option, index, isGuessLogo));
+        answersElement.replaceChildren(...buttons);
+        if (isFocusInAnswers) {
+            buttons[0].focus({ preventScroll: true });
+        }
         renderedQuestion = game.question;
     }
     renderAnswer(game);
