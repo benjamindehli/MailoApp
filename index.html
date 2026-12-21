@@ -21,10 +21,9 @@
         <!-- iPhone and iPad use these for the app on the home screen instead of the manifest -->
         <link rel="apple-touch-icon" href="src/assets/appIcons/apple-touch-icon.png" />
         <meta name="apple-mobile-web-app-title" content="Mailo App" />
-        <!-- On the home screen on iPhone, the status bar lies over the app, which draws its top bar under it. iOS 26
-             and later then blur the top of the app, unless the top bar is fixed at the top edge without a
-             backdrop-filter of its own (see .main-navigation-bar in main.css). -->
-        <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+        <!-- No apple-mobile-web-app-status-bar-style: with "black-translucent", iOS 26.1 and later always blur the
+             top of the app on the home screen, also with the fixed top bar (tested on an iPhone). Without it, the
+             status bar is a black bar above the app. -->
 
         <script type="module" src="src/scripts/init.js"></script>
         <link rel="manifest" href="manifest.json" />
