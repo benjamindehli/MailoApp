@@ -7,7 +7,7 @@ import {
     playMasteredSound,
     playWrongSound,
     clearConfetti,
-    confettiFromElement,
+    confettiFromRect,
     celebrate,
     celebrateAchievement,
     vibrate,
@@ -110,9 +110,9 @@ function rewardCorrectAnswer(game) {
     });
 }
 
-function playCorrectAnswerEffects(answer, buttonElement) {
+function playCorrectAnswerEffects(answer, buttonRect) {
     playCorrectSound();
-    confettiFromElement(buttonElement);
+    confettiFromRect(buttonRect);
     const isCategoryComplete = answer.rewards.some(
         ({ reason }) => reason === "categoryCollected" || reason === "categoryMastered"
     );
@@ -141,6 +141,8 @@ function handleAnswer(store, title) {
     if (!game || game.answer || game.isOver) {
         return;
     }
+    // Where the button is, read before the answer changes the page (see confettiFromRect)
+    const buttonRect = findAnswerButton(title).getBoundingClientRect();
     const isCorrect = store.update(() => {
         const correct = answerQuestion(game, title);
         if (correct) {
@@ -152,7 +154,7 @@ function handleAnswer(store, title) {
     });
 
     if (isCorrect) {
-        playCorrectAnswerEffects(game.answer, findAnswerButton(title));
+        playCorrectAnswerEffects(game.answer, buttonRect);
     } else {
         playWrongSound();
         vibrate(VIBRATION.wrong);
@@ -197,6 +199,12 @@ function endGame(store, game) {
 }
 
 export function initGame(store) {
+    // Ready to pop again for the next catch (the "+1" floating up from it ends its own animation too)
+    byId("game-caught-stat").addEventListener("animationend", (event) => {
+        if (event.target === event.currentTarget) {
+            event.currentTarget.classList.remove("pop");
+        }
+    });
     byId("game-show-image-types-menu-screen").addEventListener("click", goBackToMenu);
     byId("game-over-menu-button").addEventListener("click", goBackToMenu);
     // Closing the game over dialog with the Escape key does the same as "Velg kategori"
@@ -240,9 +248,13 @@ let renderedCaught = { game: null, count: 0 };
 // The count of logos caught in the game pops, and "+1" (or the mastered icon for a mastered one) floats up from it
 function popCaughtStat(isMastered) {
     const statElement = byId("game-caught-stat");
-    statElement.classList.remove("pop");
-    // Reading the size restarts the animation when two catches come close together
-    statElement.getBoundingClientRect();
+    if (statElement.classList.contains("pop")) {
+        // Still popping from a catch just before: started again, without making the browser lay out the page
+        statElement.getAnimations().forEach((animation) => {
+            animation.cancel();
+            animation.play();
+        });
+    }
     statElement.classList.add("pop");
     const floatElement = document.createElement("span");
     floatElement.classList.add("game-caught-float");

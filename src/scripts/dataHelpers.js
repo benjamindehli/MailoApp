@@ -28,8 +28,19 @@ function filterByPropertyValue(array, property, value) {
     });
 }
 
+// The lists by type, made once for each list, since the game and the achievements ask for them on every answer.
+// Frozen, so they can be shared: use a copy to change one.
+const listsByType = new WeakMap();
+
 export function filterByType(array, type) {
-    return filterByPropertyValue(array, "type", type);
+    if (!listsByType.has(array)) {
+        listsByType.set(array, new Map());
+    }
+    const byType = listsByType.get(array);
+    if (!byType.has(type)) {
+        byType.set(type, Object.freeze(filterByPropertyValue(array, "type", type)));
+    }
+    return byType.get(type);
 }
 
 // Norwegian order (æ, ø and å last). Made once, since sorting with it is much faster than localeCompare.

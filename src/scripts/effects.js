@@ -145,6 +145,8 @@ function playFanfareSound() {
 const CONFETTI_COLORS = ["#f4c702", "#fdd663", "#bf2218", "#ff5a6e", "#0fe172", "#81c995", "#246da3", "#8ab4f8"];
 const CONFETTI_GRAVITY = 0.25;
 const CONFETTI_DRAG = 0.985;
+// Sharp enough for small moving pieces. Phones with 3x screens would otherwise draw over twice as many pixels.
+const CONFETTI_MAX_PIXEL_RATIO = 2;
 
 let confettiCanvas = null;
 let confettiParticles = [];
@@ -162,7 +164,8 @@ function getConfettiCanvas() {
 }
 
 // The canvas is a popover, which puts it in the browser's top layer, where it can be shown above an open
-// dialog. Showing it again moves it above anything opened since, like the "Ferdig!" dialog.
+// dialog. Showing it again moves it above anything opened since, like the "Ferdig!" dialog. It is hidden again
+// when the confetti is gone, so the browser does not have to draw an empty layer over everything.
 function bringConfettiCanvasToFront() {
     const canvas = getConfettiCanvas();
     if (!canvas.showPopover) {
@@ -170,21 +173,42 @@ function bringConfettiCanvasToFront() {
         return;
     }
     if (canvas.matches(":popover-open")) {
+        // Already in front, unless a dialog has been opened since
+        if (!document.querySelector("dialog:modal")) {
+            return;
+        }
         canvas.hidePopover();
     }
     canvas.showPopover();
 }
 
-function resizeConfettiCanvas(canvas) {
-    const pixelRatio = window.devicePixelRatio || 1;
-    const width = Math.round(window.innerWidth * pixelRatio);
-    const height = Math.round(window.innerHeight * pixelRatio);
-    if (canvas.width !== width || canvas.height !== height) {
-        canvas.width = width;
-        canvas.height = height;
+function hideConfettiCanvas() {
+    if (confettiCanvas?.hidePopover && confettiCanvas.matches(":popover-open")) {
+        confettiCanvas.hidePopover();
     }
-    return pixelRatio;
 }
+
+// The size of the screen, read when confetti is launched and when the window changes size, and not on every
+// frame, where reading it could make the browser lay out the page again
+let confettiArea = null;
+
+function measureConfettiArea() {
+    const pixelRatio = Math.min(window.devicePixelRatio || 1, CONFETTI_MAX_PIXEL_RATIO);
+    confettiArea = { width: window.innerWidth, height: window.innerHeight, pixelRatio };
+    const canvas = getConfettiCanvas();
+    const canvasWidth = Math.round(confettiArea.width * pixelRatio);
+    const canvasHeight = Math.round(confettiArea.height * pixelRatio);
+    if (canvas.width !== canvasWidth || canvas.height !== canvasHeight) {
+        canvas.width = canvasWidth;
+        canvas.height = canvasHeight;
+    }
+}
+
+window.addEventListener("resize", () => {
+    if (confettiArea) {
+        measureConfettiArea();
+    }
+});
 
 // direction: angle in radians, -PI/2 is straight up
 function launchConfetti(x, y, count, { power = 10, spread = Math.PI / 2, direction = -Math.PI / 2 } = {}) {
@@ -207,6 +231,9 @@ function launchConfetti(x, y, count, { power = 10, spread = Math.PI / 2, directi
             life: 1
         });
     }
+    if (!confettiArea) {
+        measureConfettiArea();
+    }
     bringConfettiCanvasToFront();
     if (!confettiAnimationId) {
         confettiAnimationId = requestAnimationFrame(animateConfetti);
@@ -214,11 +241,10 @@ function launchConfetti(x, y, count, { power = 10, spread = Math.PI / 2, directi
 }
 
 function animateConfetti() {
-    const canvas = getConfettiCanvas();
-    const pixelRatio = resizeConfettiCanvas(canvas);
-    const context = canvas.getContext("2d");
+    const { width, height, pixelRatio } = confettiArea;
+    const context = getConfettiCanvas().getContext("2d");
     context.setTransform(pixelRatio, 0, 0, pixelRatio, 0, 0);
-    context.clearRect(0, 0, window.innerWidth, window.innerHeight);
+    context.clearRect(0, 0, width, height);
 
     confettiParticles = confettiParticles.filter((particle) => {
         particle.vx *= CONFETTI_DRAG;
@@ -228,28 +254,28 @@ function animateConfetti() {
         particle.rotation += particle.rotationSpeed;
         particle.life -= 0.006;
 
-        context.save();
+        // Moved to the piece and turned in one step, which is quicker than save, translate, rotate and restore
+        const cos = Math.cos(particle.rotation) * pixelRatio;
+        const sin = Math.sin(particle.rotation) * pixelRatio;
+        context.setTransform(cos, sin, -sin, cos, particle.x * pixelRatio, particle.y * pixelRatio);
         context.globalAlpha = Math.max(0, Math.min(1, particle.life * 2));
-        context.translate(particle.x, particle.y);
-        context.rotate(particle.rotation);
         context.fillStyle = particle.color;
         // Squash the width over time so the pieces look like they are tumbling
-        context.fillRect(
-            (-particle.width / 2) * Math.cos(particle.rotation * 2),
-            -particle.height / 2,
-            particle.width * Math.cos(particle.rotation * 2),
-            particle.height
-        );
-        context.restore();
+        const squash = Math.cos(particle.rotation * 2);
+        const pieceWidth = particle.width * squash;
+        context.fillRect(-pieceWidth / 2, -particle.height / 2, pieceWidth, particle.height);
 
-        return particle.life > 0 && particle.y < window.innerHeight + 20;
+        return particle.life > 0 && particle.y < height + 20;
     });
+    context.globalAlpha = 1;
 
     if (confettiParticles.length > 0) {
         confettiAnimationId = requestAnimationFrame(animateConfetti);
     } else {
-        context.clearRect(0, 0, window.innerWidth, window.innerHeight);
+        context.setTransform(1, 0, 0, 1, 0, 0);
+        context.clearRect(0, 0, context.canvas.width, context.canvas.height);
         confettiAnimationId = null;
+        hideConfettiCanvas();
     }
 }
 
@@ -264,13 +290,21 @@ export function clearConfetti() {
         confettiAnimationId = null;
     }
     if (confettiCanvas) {
-        confettiCanvas.getContext("2d").clearRect(0, 0, confettiCanvas.width, confettiCanvas.height);
+        const context = confettiCanvas.getContext("2d");
+        context.setTransform(1, 0, 0, 1, 0, 0);
+        context.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height);
+        hideConfettiCanvas();
     }
 }
 
-export function confettiFromElement(element, count = 25) {
-    const rect = element.getBoundingClientRect();
+// rect: where the element is, from getBoundingClientRect. Read before changing the page, so reading it does not
+// make the browser lay out the page again before it can show the change.
+export function confettiFromRect(rect, count = 25) {
     launchConfetti(rect.left + rect.width / 2, rect.top + rect.height / 2, count, { power: 8 });
+}
+
+export function confettiFromElement(element, count = 25) {
+    confettiFromRect(element.getBoundingClientRect(), count);
 }
 
 function confettiCelebration() {
