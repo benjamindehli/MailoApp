@@ -1,0 +1,338 @@
+{
+    "_comment": "Delstatsflagg: the flags of the 50 US states, from Wikimedia Commons. Imported with tools/import-commons-logos.mjs, which checks that each file is public domain (or, for Mississippi, free to use by anyone).",
+    "type": "delstatsflagg",
+    "title": "Delstatsflagg",
+    "logos": [
+        {
+            "key": "alabama",
+            "title": "Alabama",
+            "file": "Flag of Alabama.svg",
+            "license": "Public domain"
+        },
+        {
+            "key": "alaska",
+            "title": "Alaska",
+            "file": "Flag of Alaska.svg",
+            "license": "Public domain"
+        },
+        {
+            "key": "arizona",
+            "title": "Arizona",
+            "file": "Flag of Arizona.svg",
+            "license": "Public domain"
+        },
+        {
+            "key": "arkansas",
+            "title": "Arkansas",
+            "file": "Flag of Arkansas.svg",
+            "license": "Public domain"
+        },
+        {
+            "key": "california",
+            "title": "California",
+            "file": "Flag of California.svg",
+            "license": "Public domain",
+            "edited": "Drawn as a 900 px wide WebP image inside the SVG, since the seal made the file over 80 KB"
+        },
+        {
+            "key": "colorado",
+            "title": "Colorado",
+            "file": "Flag of Colorado.svg",
+            "license": "Public domain"
+        },
+        {
+            "key": "connecticut",
+            "title": "Connecticut",
+            "file": "Flag of Connecticut.svg",
+            "license": "Public domain",
+            "edited": "Drawn as a 900 px wide WebP image inside the SVG, since the seal made the file over 80 KB"
+        },
+        {
+            "key": "delaware",
+            "title": "Delaware",
+            "file": "Flag of Delaware.svg",
+            "license": "Public domain",
+            "edited": "Drawn as a 900 px wide WebP image inside the SVG, since the seal made the file over 80 KB"
+        },
+        {
+            "key": "florida",
+            "title": "Florida",
+            "file": "Flag of Florida.svg",
+            "license": "Public domain",
+            "edited": "Drawn as a 900 px wide WebP image inside the SVG, since the seal made the file over 80 KB"
+        },
+        {
+            "key": "georgia",
+            "title": "Georgia",
+            "file": "Flag of Georgia (U.S. state).svg",
+            "license": "Public domain"
+        },
+        {
+            "key": "hawaii",
+            "title": "Hawaii",
+            "file": "Flag of Hawaii.svg",
+            "license": "Public domain"
+        },
+        {
+            "key": "idaho",
+            "title": "Idaho",
+            "file": "Flag of Idaho.svg",
+            "license": "Public domain",
+            "edited": "Drawn as a 900 px wide WebP image inside the SVG, since the seal made the file over 80 KB"
+        },
+        {
+            "key": "illinois",
+            "title": "Illinois",
+            "file": "Flag of Illinois.svg",
+            "license": "Public domain",
+            "edited": "Drawn as a 900 px wide WebP image inside the SVG, since the seal made the file over 80 KB"
+        },
+        {
+            "key": "indiana",
+            "title": "Indiana",
+            "file": "Flag of Indiana.svg",
+            "license": "Public domain"
+        },
+        {
+            "key": "iowa",
+            "title": "Iowa",
+            "file": "Flag of Iowa.svg",
+            "license": "Public domain",
+            "edited": "Drawn as a 900 px wide WebP image inside the SVG, since the seal made the file over 80 KB"
+        },
+        {
+            "key": "kansas",
+            "title": "Kansas",
+            "file": "Flag of Kansas.svg",
+            "license": "Public domain",
+            "edited": "Drawn as a 900 px wide WebP image inside the SVG, since the seal made the file over 80 KB"
+        },
+        {
+            "key": "kentucky",
+            "title": "Kentucky",
+            "file": "Flag of Kentucky.svg",
+            "license": "Public domain",
+            "edited": "Drawn as a 900 px wide WebP image inside the SVG, since the seal made the file over 80 KB"
+        },
+        {
+            "key": "louisiana",
+            "title": "Louisiana",
+            "file": "Flag of Louisiana.svg",
+            "license": "Public domain",
+            "edited": "Drawn as a 900 px wide WebP image inside the SVG, since the seal made the file over 80 KB"
+        },
+        {
+            "key": "maine",
+            "title": "Maine",
+            "file": "Flag of Maine.svg",
+            "license": "Public domain",
+            "edited": "Drawn as a 900 px wide WebP image inside the SVG, since the seal made the file over 80 KB"
+        },
+        {
+            "key": "maryland",
+            "title": "Maryland",
+            "file": "Flag of Maryland.svg",
+            "license": "Public domain"
+        },
+        {
+            "key": "massachusetts",
+            "title": "Massachusetts",
+            "file": "Flag of Massachusetts.svg",
+            "license": "Public domain",
+            "edited": "Drawn as a 900 px wide WebP image inside the SVG, since the seal made the file over 80 KB"
+        },
+        {
+            "key": "michigan",
+            "title": "Michigan",
+            "file": "Flag of Michigan.svg",
+            "license": "Public domain",
+            "edited": "Drawn as a 900 px wide WebP image inside the SVG, since the seal made the file over 80 KB"
+        },
+        {
+            "key": "minnesota",
+            "title": "Minnesota",
+            "file": "Flag of Minnesota.svg",
+            "license": "Public domain"
+        },
+        {
+            "key": "mississippi",
+            "title": "Mississippi",
+            "file": "Flag of Mississippi.svg",
+            "license": "Copyrighted free use"
+        },
+        {
+            "key": "missouri",
+            "title": "Missouri",
+            "file": "Flag of Missouri.svg",
+            "license": "Public domain",
+            "edited": "Drawn as a 900 px wide WebP image inside the SVG, since the seal made the file over 80 KB"
+        },
+        {
+            "key": "montana",
+            "title": "Montana",
+            "file": "Flag of Montana.svg",
+            "license": "Public domain",
+            "edited": "Drawn as a 900 px wide WebP image inside the SVG, since the seal made the file over 80 KB"
+        },
+        {
+            "key": "nebraska",
+            "title": "Nebraska",
+            "file": "Flag of Nebraska.svg",
+            "license": "Public domain",
+            "edited": "Drawn as a 900 px wide WebP image inside the SVG, since the seal made the file over 80 KB"
+        },
+        {
+            "key": "nevada",
+            "title": "Nevada",
+            "file": "Flag of Nevada.svg",
+            "license": "Public domain",
+            "edited": "Drawn as a 900 px wide WebP image inside the SVG, since the seal made the file over 80 KB"
+        },
+        {
+            "key": "new-hampshire",
+            "title": "New Hampshire",
+            "file": "Flag of New Hampshire.svg",
+            "license": "Public domain",
+            "edited": "Drawn as a 900 px wide WebP image inside the SVG, since the seal made the file over 80 KB"
+        },
+        {
+            "key": "new-jersey",
+            "title": "New Jersey",
+            "file": "Flag of New Jersey.svg",
+            "license": "Public domain",
+            "edited": "Drawn as a 900 px wide WebP image inside the SVG, since the seal made the file over 80 KB"
+        },
+        {
+            "key": "new-mexico",
+            "title": "New Mexico",
+            "file": "Flag of New Mexico.svg",
+            "license": "Public domain"
+        },
+        {
+            "key": "new-york",
+            "title": "New York",
+            "file": "Flag of New York.svg",
+            "license": "Public domain",
+            "edited": "Drawn as a 900 px wide WebP image inside the SVG, since the seal made the file over 80 KB"
+        },
+        {
+            "key": "nord-carolina",
+            "title": "Nord-Carolina",
+            "file": "Flag of North Carolina.svg",
+            "license": "Public domain"
+        },
+        {
+            "key": "nord-dakota",
+            "title": "Nord-Dakota",
+            "file": "Flag of North Dakota.svg",
+            "license": "Public domain",
+            "edited": "Drawn as a 900 px wide WebP image inside the SVG, since the seal made the file over 80 KB"
+        },
+        {
+            "key": "ohio",
+            "title": "Ohio",
+            "file": "Flag of Ohio.svg",
+            "license": "Public domain"
+        },
+        {
+            "key": "oklahoma",
+            "title": "Oklahoma",
+            "file": "Flag of Oklahoma.svg",
+            "license": "Public domain",
+            "edited": "Drawn as a 900 px wide WebP image inside the SVG, since the seal made the file over 80 KB"
+        },
+        {
+            "key": "oregon",
+            "title": "Oregon",
+            "file": "Flag of Oregon.svg",
+            "license": "Public domain",
+            "edited": "Drawn as a 900 px wide WebP image inside the SVG, since the seal made the file over 80 KB"
+        },
+        {
+            "key": "pennsylvania",
+            "title": "Pennsylvania",
+            "file": "Flag of Pennsylvania.svg",
+            "license": "Public domain",
+            "edited": "Drawn as a 900 px wide WebP image inside the SVG, since the seal made the file over 80 KB"
+        },
+        {
+            "key": "rhode-island",
+            "title": "Rhode Island",
+            "file": "Flag of Rhode Island.svg",
+            "license": "Public domain"
+        },
+        {
+            "key": "soer-carolina",
+            "title": "Sør-Carolina",
+            "file": "Flag of South Carolina.svg",
+            "license": "Public domain"
+        },
+        {
+            "key": "soer-dakota",
+            "title": "Sør-Dakota",
+            "file": "Flag of South Dakota.svg",
+            "license": "Public domain",
+            "edited": "Drawn as a 900 px wide WebP image inside the SVG, since the seal made the file over 80 KB"
+        },
+        {
+            "key": "tennessee",
+            "title": "Tennessee",
+            "file": "Flag of Tennessee.svg",
+            "license": "Public domain"
+        },
+        {
+            "key": "texas",
+            "title": "Texas",
+            "file": "Flag of Texas.svg",
+            "license": "Public domain"
+        },
+        {
+            "key": "utah",
+            "title": "Utah",
+            "file": "Flag of Utah.svg",
+            "license": "Public domain"
+        },
+        {
+            "key": "vermont",
+            "title": "Vermont",
+            "file": "Flag of Vermont.svg",
+            "license": "Public domain",
+            "edited": "Drawn as a 900 px wide WebP image inside the SVG, since the seal made the file over 80 KB"
+        },
+        {
+            "key": "virginia",
+            "title": "Virginia",
+            "file": "Flag of Virginia.svg",
+            "license": "Public domain",
+            "edited": "Drawn as a 900 px wide WebP image inside the SVG, since the seal made the file over 80 KB"
+        },
+        {
+            "key": "washington",
+            "title": "Washington",
+            "file": "Flag of Washington.svg",
+            "license": "Public domain",
+            "edited": "Drawn as a 900 px wide WebP image inside the SVG, since the seal made the file over 80 KB"
+        },
+        {
+            "key": "vest-virginia",
+            "title": "Vest-Virginia",
+            "file": "Flag of West Virginia.svg",
+            "license": "Public domain",
+            "edited": "Drawn as a 900 px wide WebP image inside the SVG, since the seal made the file over 80 KB"
+        },
+        {
+            "key": "wisconsin",
+            "title": "Wisconsin",
+            "file": "Flag of Wisconsin.svg",
+            "license": "Public domain",
+            "edited": "Drawn as a 900 px wide WebP image inside the SVG, since the seal made the file over 80 KB"
+        },
+        {
+            "key": "wyoming",
+            "title": "Wyoming",
+            "file": "Flag of Wyoming.svg",
+            "license": "Public domain",
+            "edited": "Drawn as a 900 px wide WebP image inside the SVG, since the seal made the file over 80 KB"
+        }
+    ]
+}

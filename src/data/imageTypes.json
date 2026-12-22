@@ -6,5 +6,6 @@
     {"type":"land","title":"Land"},
     {"type":"bilmerke","title":"Bilmerker","darkLogos":true},
     {"type":"trafikkskilt","title":"Trafikkskilt"},
-    {"type":"merkevare","title":"Merkevarer","darkLogos":true}
+    {"type":"merkevare","title":"Merkevarer","darkLogos":true},
+    {"type":"delstatsflagg","title":"Delstatsflagg"}
 ]

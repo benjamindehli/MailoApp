@@ -7,8 +7,9 @@
 //
 // Behind a proxy (as in the dev container), run it with NODE_USE_ENV_PROXY=1 so fetch uses HTTPS_PROXY.
 //
-// Only files that Commons marks as public domain are imported: the licence of every file is checked on Commons
-// first, and the import stops if one is not public domain. Logos already in src/data/images are kept, so a
+// Only files that Commons marks as public domain, or as "Copyrighted free use" (free for anyone to use for any
+// purpose, e.g. the flag of Mississippi), are imported: the licence of every file is checked on Commons first, and
+// the import stops if one is something else. Logos already in src/data/images are kept, so a
 // run that is stopped by Commons' rate limit can be started again. Use --refresh to download them all again.
 // Logos with an "edited" note in the manifest (e.g. the name under the emblem removed) were changed by hand after
 // the download, so they are kept even with --refresh. Delete such a file to download the original again.
@@ -101,7 +102,8 @@ const problems = logos.flatMap(({ file }) => {
         return [`${file}: not found on Commons`];
     }
     // "pd" is Commons' code for all the public domain licences
-    return info.license.startsWith("pd") ? [] : [`${file}: ${info.licenseName || "no licence"}, not public domain`];
+    const isFree = info.license.startsWith("pd") || info.licenseName === "Copyrighted free use";
+    return isFree ? [] : [`${file}: ${info.licenseName || "no licence"}, not public domain or free use`];
 });
 if (problems.length > 0) {
     console.error(`Nothing was imported:\n  ${problems.join("\n  ")}`);
