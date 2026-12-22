@@ -1,0 +1,187 @@
+{
+    "_comment": "Signalflagg: the letter flags, the substitute pennants and the answer pennant of the International Code of Signals, from Wikimedia Commons (public domain). The letter flags are named with the spelling word used at sea, e.g. A (Alfa). Imported with tools/import-commons-logos.mjs, which checks the licence again. The number pennants are left out, since on Commons they are only under the GPL.",
+    "type": "signalflagg",
+    "title": "Signalflagg",
+    "logos": [
+        {
+            "key": "a",
+            "title": "A (Alfa)",
+            "file": "ICS Alfa.svg",
+            "license": "Public domain"
+        },
+        {
+            "key": "b",
+            "title": "B (Bravo)",
+            "file": "ICS Bravo.svg",
+            "license": "Public domain"
+        },
+        {
+            "key": "c",
+            "title": "C (Charlie)",
+            "file": "ICS Charlie.svg",
+            "license": "Public domain"
+        },
+        {
+            "key": "d",
+            "title": "D (Delta)",
+            "file": "ICS Delta.svg",
+            "license": "Public domain"
+        },
+        {
+            "key": "e",
+            "title": "E (Echo)",
+            "file": "ICS Echo.svg",
+            "license": "Public domain"
+        },
+        {
+            "key": "f",
+            "title": "F (Foxtrot)",
+            "file": "ICS Foxtrot.svg",
+            "license": "Public domain"
+        },
+        {
+            "key": "g",
+            "title": "G (Golf)",
+            "file": "ICS Golf.svg",
+            "license": "Public domain"
+        },
+        {
+            "key": "h",
+            "title": "H (Hotel)",
+            "file": "ICS Hotel.svg",
+            "license": "Public domain"
+        },
+        {
+            "key": "i",
+            "title": "I (India)",
+            "file": "ICS India.svg",
+            "license": "Public domain"
+        },
+        {
+            "key": "j",
+            "title": "J (Juliett)",
+            "file": "ICS Juliett.svg",
+            "license": "Public domain"
+        },
+        {
+            "key": "k",
+            "title": "K (Kilo)",
+            "file": "ICS Kilo.svg",
+            "license": "Public domain"
+        },
+        {
+            "key": "l",
+            "title": "L (Lima)",
+            "file": "ICS Lima.svg",
+            "license": "Public domain"
+        },
+        {
+            "key": "m",
+            "title": "M (Mike)",
+            "file": "ICS Mike.svg",
+            "license": "Public domain"
+        },
+        {
+            "key": "n",
+            "title": "N (November)",
+            "file": "ICS November.svg",
+            "license": "Public domain"
+        },
+        {
+            "key": "o",
+            "title": "O (Oscar)",
+            "file": "ICS Oscar.svg",
+            "license": "Public domain"
+        },
+        {
+            "key": "p",
+            "title": "P (Papa)",
+            "file": "ICS Papa.svg",
+            "license": "Public domain"
+        },
+        {
+            "key": "q",
+            "title": "Q (Quebec)",
+            "file": "ICS Quebec.svg",
+            "license": "Public domain"
+        },
+        {
+            "key": "r",
+            "title": "R (Romeo)",
+            "file": "ICS Romeo.svg",
+            "license": "Public domain"
+        },
+        {
+            "key": "s",
+            "title": "S (Sierra)",
+            "file": "ICS Sierra.svg",
+            "license": "Public domain"
+        },
+        {
+            "key": "t",
+            "title": "T (Tango)",
+            "file": "ICS Tango.svg",
+            "license": "Public domain"
+        },
+        {
+            "key": "u",
+            "title": "U (Uniform)",
+            "file": "ICS Uniform.svg",
+            "license": "Public domain"
+        },
+        {
+            "key": "v",
+            "title": "V (Victor)",
+            "file": "ICS Victor.svg",
+            "license": "Public domain"
+        },
+        {
+            "key": "w",
+            "title": "W (Whiskey)",
+            "file": "ICS Whiskey.svg",
+            "license": "Public domain"
+        },
+        {
+            "key": "x",
+            "title": "X (X-ray)",
+            "file": "ICS X-ray.svg",
+            "license": "Public domain"
+        },
+        {
+            "key": "y",
+            "title": "Y (Yankee)",
+            "file": "ICS Yankee.svg",
+            "license": "Public domain"
+        },
+        {
+            "key": "z",
+            "title": "Z (Zulu)",
+            "file": "ICS Zulu.svg",
+            "license": "Public domain"
+        },
+        {
+            "key": "erstatning-1",
+            "title": "1. erstatningsvimpel",
+            "file": "ICS Repeat One.svg",
+            "license": "Public domain"
+        },
+        {
+            "key": "erstatning-2",
+            "title": "2. erstatningsvimpel",
+            "file": "ICS Repeat Two.svg",
+            "license": "Public domain"
+        },
+        {
+            "key": "erstatning-3",
+            "title": "3. erstatningsvimpel",
+            "file": "ICS Repeat Three.svg",
+            "license": "Public domain"
+        },
+        {
+            "key": "svar",
+            "title": "Svarvimpel",
+            "file": "ICS Answer.svg",
+            "license": "Public domain"
+        }
+    ]
+}

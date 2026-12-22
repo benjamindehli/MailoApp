@@ -8,5 +8,6 @@
     {"type":"trafikkskilt","title":"Trafikkskilt"},
     {"type":"merkevare","title":"Merkevarer","darkLogos":true},
     {"type":"delstatsflagg","title":"Delstatsflagg"},
-    {"type":"riksvaapen","title":"Riksvåpen","darkLogos":true}
+    {"type":"riksvaapen","title":"Riksvåpen","darkLogos":true},
+    {"type":"signalflagg","title":"Signalflagg"}
 ]
