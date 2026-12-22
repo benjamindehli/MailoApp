@@ -32,8 +32,8 @@ import {
 import { byId, setHidden, setImageSource, setDialogOpen, createMasteredIcon } from "./dom.js";
 import { renderLevelBar } from "./progressBars.js";
 
-const GAME_DELAY_AFTER_CORRECT_MS = 900;
-const GAME_DELAY_AFTER_WRONG_MS = 2200;
+// The wait before the next question, the same after a right and a wrong answer
+const GAME_DELAY_AFTER_ANSWER_MS = 900;
 // Longer, so there is time to see a new level or achievement
 const GAME_DELAY_AFTER_NEWS_MS = 2400;
 
@@ -161,12 +161,7 @@ function handleAnswer(store, title) {
         vibrate(VIBRATION.wrong);
     }
     const hasNews = isCorrect && (game.answer.newLevel || game.answer.achievements.length > 0);
-    let delay = GAME_DELAY_AFTER_CORRECT_MS;
-    if (!isCorrect) {
-        delay = GAME_DELAY_AFTER_WRONG_MS;
-    } else if (hasNews) {
-        delay = GAME_DELAY_AFTER_NEWS_MS;
-    }
+    const delay = hasNews ? GAME_DELAY_AFTER_NEWS_MS : GAME_DELAY_AFTER_ANSWER_MS;
 
     nextQuestionTimeoutId = setTimeout(
         () => {
