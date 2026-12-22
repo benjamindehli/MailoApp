@@ -1289,5 +1289,33 @@
         "vestfold": ["vestland","akershus","nordland","oestfold","oslo","rogaland"],
         "vestland": ["vestfold","rogaland","oestfold","akershus","oslo","troms"],
         "oestfold": ["oslo","vestland","innlandet","akershus","buskerud","vestfold"]
+    },
+    "flyselskap": {
+        "aegean-airlines": ["aeroflot","finnair","icelandair","korean-air","thai-airways","eurowings"],
+        "aeroflot": ["finnair","icelandair","korean-air","aegean-airlines","thai-airways","etihad"],
+        "air-canada": ["kenya-airways","air-france","royal-air-maroc","brussels-airlines","austrian-airlines","swiss"],
+        "air-france": ["royal-air-maroc","air-canada","kenya-airways","brussels-airlines","austrian-airlines","swiss"],
+        "air-new-zealand": ["lufthansa","condor","eurowings","latam","etihad","finnair"],
+        "austrian-airlines": ["royal-air-maroc","air-france","kenya-airways","brussels-airlines","air-canada","iberia"],
+        "brussels-airlines": ["royal-air-maroc","air-france","kenya-airways","air-canada","austrian-airlines","iberia"],
+        "cathay-pacific": ["aeroflot","royal-air-maroc","eurowings","finnair","aegean-airlines","etihad"],
+        "condor": ["lufthansa","air-new-zealand","etihad","air-canada","austrian-airlines","finnair"],
+        "delta-air-lines": ["iberia","austrian-airlines","swiss","royal-air-maroc","air-france","air-canada"],
+        "ethiopian-airlines": ["iberia","thai-airways","air-france","swiss","royal-air-maroc","delta-air-lines"],
+        "etihad": ["finnair","aeroflot","royal-air-maroc","lufthansa","austrian-airlines","eurowings"],
+        "eurowings": ["klm","aeroflot","finnair","royal-air-maroc","etihad","austrian-airlines"],
+        "finnair": ["aeroflot","korean-air","icelandair","aegean-airlines","thai-airways","etihad"],
+        "iberia": ["austrian-airlines","air-france","swiss","royal-air-maroc","brussels-airlines","air-canada"],
+        "icelandair": ["finnair","aeroflot","korean-air","aegean-airlines","thai-airways","ethiopian-airlines"],
+        "kenya-airways": ["royal-air-maroc","air-canada","air-france","brussels-airlines","austrian-airlines","swiss"],
+        "klm": ["eurowings","royal-air-maroc","aeroflot","etihad","finnair","iberia"],
+        "korean-air": ["finnair","aeroflot","icelandair","aegean-airlines","thai-airways","condor"],
+        "latam": ["swiss","turkish-airlines","southwest-airlines","austrian-airlines","air-france","aegean-airlines"],
+        "lufthansa": ["condor","air-new-zealand","etihad","aeroflot","finnair","royal-air-maroc"],
+        "royal-air-maroc": ["brussels-airlines","air-france","kenya-airways","air-canada","austrian-airlines","iberia"],
+        "southwest-airlines": ["turkish-airlines","swiss","iberia","air-france","air-canada","kenya-airways"],
+        "swiss": ["turkish-airlines","air-france","iberia","austrian-airlines","royal-air-maroc","air-canada"],
+        "thai-airways": ["ethiopian-airlines","icelandair","aegean-airlines","korean-air","aeroflot","finnair"],
+        "turkish-airlines": ["swiss","air-canada","kenya-airways","air-france","southwest-airlines","iberia"]
     }
 }

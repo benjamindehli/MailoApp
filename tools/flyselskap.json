@@ -1,0 +1,186 @@
+{
+    "_comment": "Flyselskap: airline symbols (without the name) from Wikimedia Commons, only files marked public domain there. Most were cropped to the symbol after the download (see edited). Imported with tools/import-commons-logos.mjs, which checks the licence again. The logos are trademarks of their owners.",
+    "type": "flyselskap",
+    "title": "Flyselskap",
+    "darkLogos": true,
+    "logos": [
+        {
+            "key": "aegean-airlines",
+            "title": "Aegean Airlines",
+            "file": "Aegean Airlines Logo 2020.svg",
+            "license": "Public domain",
+            "edited": "Cropped to the symbol, so the name of the airline is not shown"
+        },
+        {
+            "key": "aeroflot",
+            "title": "Aeroflot",
+            "file": "Aeroflot.svg",
+            "license": "Public domain"
+        },
+        {
+            "key": "air-canada",
+            "title": "Air Canada",
+            "file": "Air Canada 2017.svg",
+            "license": "Public domain",
+            "edited": "Cropped to the symbol, so the name of the airline is not shown"
+        },
+        {
+            "key": "air-france",
+            "title": "Air France",
+            "file": "Air France Logo.svg",
+            "license": "Public domain",
+            "edited": "Cropped to the symbol, so the name of the airline is not shown"
+        },
+        {
+            "key": "air-new-zealand",
+            "title": "Air New Zealand",
+            "file": "Air New Zealand logo.svg",
+            "license": "Public domain",
+            "edited": "Cropped to the symbol, so the name of the airline is not shown"
+        },
+        {
+            "key": "austrian-airlines",
+            "title": "Austrian Airlines",
+            "file": "Austrian Airlines Logo 2018.svg",
+            "license": "Public domain",
+            "edited": "Cropped to the symbol, so the name of the airline is not shown"
+        },
+        {
+            "key": "brussels-airlines",
+            "title": "Brussels Airlines",
+            "file": "Brussels airlines logo 2021.svg",
+            "license": "Public domain",
+            "edited": "Cropped to the symbol, so the name of the airline is not shown"
+        },
+        {
+            "key": "cathay-pacific",
+            "title": "Cathay Pacific",
+            "file": "Cathay Pacific Ltd. logo.svg",
+            "license": "Public domain",
+            "edited": "Cropped to the symbol, so the name of the airline is not shown"
+        },
+        {
+            "key": "condor",
+            "title": "Condor",
+            "file": "Condor logo 2022.svg",
+            "license": "Public domain",
+            "edited": "Cropped to the symbol, so the name of the airline is not shown"
+        },
+        {
+            "key": "delta-air-lines",
+            "title": "Delta Air Lines",
+            "file": "Delta logo.svg",
+            "license": "Public domain",
+            "edited": "Only the symbol, drawn as a WebP inside the SVG, since the letters next to it reach into its area"
+        },
+        {
+            "key": "ethiopian-airlines",
+            "title": "Ethiopian Airlines",
+            "file": "Ethiopian Airlines Logo.svg",
+            "license": "Public domain",
+            "edited": "Cropped to the symbol, so the name of the airline is not shown"
+        },
+        {
+            "key": "etihad",
+            "title": "Etihad",
+            "file": "Etihad-airways-logo.svg",
+            "license": "Public domain",
+            "edited": "Cropped to the symbol, so the name of the airline is not shown"
+        },
+        {
+            "key": "eurowings",
+            "title": "Eurowings",
+            "file": "Eurowings Logo 2026.svg",
+            "license": "Public domain",
+            "edited": "Only the symbol, drawn as a WebP inside the SVG, since the letters next to it reach into its area"
+        },
+        {
+            "key": "finnair",
+            "title": "Finnair",
+            "file": "Finnair F emblem.svg",
+            "license": "Public domain"
+        },
+        {
+            "key": "iberia",
+            "title": "Iberia",
+            "file": "Logotipo de Iberia.svg",
+            "license": "Public domain",
+            "edited": "Only the symbol, drawn as a WebP inside the SVG, since the letters next to it reach into its area"
+        },
+        {
+            "key": "icelandair",
+            "title": "Icelandair",
+            "file": "Icelandairlogo.svg",
+            "license": "Public domain",
+            "edited": "Only the symbol, drawn as a WebP inside the SVG, since the letters next to it reach into its area"
+        },
+        {
+            "key": "kenya-airways",
+            "title": "Kenya Airways",
+            "file": "Kenya Airways logo.svg",
+            "license": "Public domain",
+            "edited": "Cropped to the symbol, so the name of the airline is not shown"
+        },
+        {
+            "key": "klm",
+            "title": "KLM",
+            "file": "KLM logo.svg",
+            "license": "Public domain",
+            "edited": "Cropped to the symbol, so the name of the airline is not shown"
+        },
+        {
+            "key": "korean-air",
+            "title": "Korean Air",
+            "file": "Korean Air 2025 (Taegeuk).svg",
+            "license": "Public domain"
+        },
+        {
+            "key": "latam",
+            "title": "LATAM",
+            "file": "Latam-logo -v.svg",
+            "license": "Public domain",
+            "edited": "Cropped to the symbol, so the name of the airline is not shown"
+        },
+        {
+            "key": "lufthansa",
+            "title": "Lufthansa",
+            "file": "Lufthansa Logo 2018 crane.svg",
+            "license": "Public domain"
+        },
+        {
+            "key": "royal-air-maroc",
+            "title": "Royal Air Maroc",
+            "file": "Logo Royal Air Maroc.svg",
+            "license": "Public domain",
+            "edited": "Cropped to the symbol, so the name of the airline is not shown"
+        },
+        {
+            "key": "southwest-airlines",
+            "title": "Southwest Airlines",
+            "file": "Southwest Airlines logo 2014.svg",
+            "license": "Public domain",
+            "edited": "Cropped to the symbol, so the name of the airline is not shown"
+        },
+        {
+            "key": "swiss",
+            "title": "Swiss",
+            "file": "Swiss International Air Lines Logo 2011.svg",
+            "license": "Public domain",
+            "edited": "Cropped to the symbol, so the name of the airline is not shown"
+        },
+        {
+            "key": "thai-airways",
+            "title": "Thai Airways",
+            "file": "Thai Airways logo.svg",
+            "license": "Public domain",
+            "edited": "Cropped to the symbol, so the name of the airline is not shown"
+        },
+        {
+            "key": "turkish-airlines",
+            "title": "Turkish Airlines",
+            "file": "Turkish Airlines logo 2019 compact.svg",
+            "license": "Public domain",
+            "edited": "Cropped to the symbol, so the name of the airline is not shown"
+        }
+    ]
+}

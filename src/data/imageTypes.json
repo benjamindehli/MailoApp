@@ -10,5 +10,6 @@
     {"type":"delstatsflagg","title":"Delstatsflagg"},
     {"type":"riksvaapen","title":"Riksvåpen","darkLogos":true},
     {"type":"signalflagg","title":"Signalflagg"},
-    {"type":"fylkesomriss","title":"Fylkesomriss"}
+    {"type":"fylkesomriss","title":"Fylkesomriss"},
+    {"type":"flyselskap","title":"Flyselskap","darkLogos":true}
 ]
