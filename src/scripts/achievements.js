@@ -31,7 +31,8 @@ const CATEGORY_TIERS = [
     ["bilmerke", "bilmerkene", ["Passasjer", "Bilentusiast", "Bilekspert"]],
     ["trafikkskilt", "trafikkskiltene", ["Øvelseskjører", "Trafikkskolen", "Førerkort"]],
     ["merkevare", "merkevarene", ["Handlevant", "Merkekjenner", "Merkemester"]],
-    ["delstatsflagg", "delstatsflaggene", ["Roadtrip", "Kyst til kyst", "Delstatsmester"]]
+    ["delstatsflagg", "delstatsflaggene", ["Roadtrip", "Kyst til kyst", "Delstatsmester"]],
+    ["riksvaapen", "riksvåpnene", ["Diplomat", "Ambassadør", "Heraldiker"]]
 ];
 
 // The silver ones were there before the others, so they keep their ids ("all-fylke")

@@ -7,10 +7,11 @@
 //
 // Behind a proxy (as in the dev container), run it with NODE_USE_ENV_PROXY=1 so fetch uses HTTPS_PROXY.
 //
-// Only files that Commons marks as public domain, or as "Copyrighted free use" (free for anyone to use for any
-// purpose, e.g. the flag of Mississippi), are imported: the licence of every file is checked on Commons first, and
-// the import stops if one is something else. Logos already in src/data/images are kept, so a
-// run that is stopped by Commons' rate limit can be started again. Use --refresh to download them all again.
+// Only files that Commons marks as public domain, CC0 (given to the public domain by the author) or "Copyrighted
+// free use" (free for anyone to use for any purpose, e.g. the flag of Mississippi) are imported: the licence of
+// every file is checked on Commons first, and the import stops if one is something else. Logos already in
+// src/data/images are kept, so a run that is stopped by Commons' rate limit can be started again. Use --refresh
+// to download them all again.
 // Logos with an "edited" note in the manifest (e.g. the name under the emblem removed) were changed by hand after
 // the download, so they are kept even with --refresh. Delete such a file to download the original again.
 //
@@ -102,8 +103,9 @@ const problems = logos.flatMap(({ file }) => {
         return [`${file}: not found on Commons`];
     }
     // "pd" is Commons' code for all the public domain licences
-    const isFree = info.license.startsWith("pd") || info.licenseName === "Copyrighted free use";
-    return isFree ? [] : [`${file}: ${info.licenseName || "no licence"}, not public domain or free use`];
+    const isFree =
+        info.license.startsWith("pd") || info.license === "cc0" || info.licenseName === "Copyrighted free use";
+    return isFree ? [] : [`${file}: ${info.licenseName || "no licence"}, not public domain, CC0 or free use`];
 });
 if (problems.length > 0) {
     console.error(`Nothing was imported:\n  ${problems.join("\n  ")}`);
@@ -121,7 +123,8 @@ for (const { key, file, edited } of logos) {
     }
     console.log(`Downloading ${file}`);
     const svg = await (await fetchWithRetry(fileInfo.get(file).url)).text();
-    if (!/<svg[\s>]/.test(svg.slice(0, 2000))) {
+    // The root can have a prefix, e.g. <svg:svg> from Inkscape
+    if (!/<(svg:)?svg[\s>]/.test(svg.slice(0, 2000))) {
         throw new Error(`${file} is not an SVG file`);
     }
     writeSvg(target, svg);

@@ -1,0 +1,1058 @@
+{
+    "_comment": "Riksvåpen: the coats of arms and national emblems of countries and territories, from Wikimedia Commons. Only files that are public domain there (or CC0) are used, so some countries are missing. Japan has no official coat of arms, so the imperial seal is used. Imported with tools/import-commons-logos.mjs, which checks the licence again.",
+    "type": "riksvaapen",
+    "title": "Riksvåpen",
+    "darkLogos": true,
+    "logos": [
+        {
+            "key": "al",
+            "title": "Albania",
+            "file": "Coat of arms of Albania.svg",
+            "license": "Public domain"
+        },
+        {
+            "key": "dz",
+            "title": "Algerie",
+            "file": "Coat of arms of Algeria.svg",
+            "license": "Public domain",
+            "edited": "Drawn as an 800 px WebP image inside the SVG, since the file was over 60 KB"
+        },
+        {
+            "key": "as",
+            "title": "Amerikansk Samoa",
+            "file": "Seal of American Samoa.svg",
+            "license": "Public domain",
+            "edited": "Drawn as an 800 px WebP image inside the SVG, since the file was over 60 KB"
+        },
+        {
+            "key": "ad",
+            "title": "Andorra",
+            "file": "Coat of arms of Andorra.svg",
+            "license": "Public domain"
+        },
+        {
+            "key": "ao",
+            "title": "Angola",
+            "file": "Emblem of Angola.svg",
+            "license": "Public domain",
+            "edited": "Drawn as an 800 px WebP image inside the SVG, since the file was over 60 KB"
+        },
+        {
+            "key": "ag",
+            "title": "Antigua og Barbuda",
+            "file": "Coat of arms of Antigua and Barbuda.svg",
+            "license": "Public domain"
+        },
+        {
+            "key": "ar",
+            "title": "Argentina",
+            "file": "Coat of arms of Argentina.svg",
+            "license": "Public domain"
+        },
+        {
+            "key": "am",
+            "title": "Armenia",
+            "file": "Coat of arms of Armenia.svg",
+            "license": "Public domain"
+        },
+        {
+            "key": "aw",
+            "title": "Aruba",
+            "file": "Coat of arms of Aruba.svg",
+            "license": "Public domain"
+        },
+        {
+            "key": "az",
+            "title": "Aserbajdsjan",
+            "file": "Emblem of Azerbaijan.svg",
+            "license": "Public domain"
+        },
+        {
+            "key": "au",
+            "title": "Australia",
+            "file": "Coat of arms of Australia.svg",
+            "license": "Public domain",
+            "edited": "Drawn as an 800 px WebP image inside the SVG, since the file was over 60 KB"
+        },
+        {
+            "key": "bs",
+            "title": "Bahamas",
+            "file": "Coat of arms of the Bahamas.svg",
+            "license": "Public domain",
+            "edited": "Drawn as an 800 px WebP image inside the SVG, since the file was over 60 KB"
+        },
+        {
+            "key": "bh",
+            "title": "Bahrain",
+            "file": "Emblem of Bahrain.svg",
+            "license": "Public domain",
+            "edited": "Drawn as an 800 px WebP image inside the SVG, since the file was over 60 KB"
+        },
+        {
+            "key": "bd",
+            "title": "Bangladesh",
+            "file": "National emblem of Bangladesh.svg",
+            "license": "Public domain",
+            "edited": "Drawn as an 800 px WebP image inside the SVG, since the file was over 60 KB"
+        },
+        {
+            "key": "by",
+            "title": "Belarus",
+            "file": "Coat of arms of Belarus.svg",
+            "license": "Public domain"
+        },
+        {
+            "key": "bz",
+            "title": "Belize",
+            "file": "Coat of arms of Belize.svg",
+            "license": "Public domain"
+        },
+        {
+            "key": "bm",
+            "title": "Bermuda",
+            "file": "Coat of arms of Bermuda.svg",
+            "license": "Public domain"
+        },
+        {
+            "key": "bt",
+            "title": "Bhutan",
+            "file": "Emblem of Bhutan.svg",
+            "license": "Public domain",
+            "edited": "Drawn as an 800 px WebP image inside the SVG, since the file was over 60 KB"
+        },
+        {
+            "key": "bo",
+            "title": "Bolivia",
+            "file": "Coat of arms of Bolivia.svg",
+            "license": "Public domain",
+            "edited": "Drawn as an 800 px WebP image inside the SVG, since the file was over 60 KB"
+        },
+        {
+            "key": "ba",
+            "title": "Bosnia-Hercegovina",
+            "file": "Coat of arms of Bosnia and Herzegovina.svg",
+            "license": "Public domain"
+        },
+        {
+            "key": "bw",
+            "title": "Botswana",
+            "file": "Coat of arms of Botswana.svg",
+            "license": "Public domain",
+            "edited": "Drawn as an 800 px WebP image inside the SVG, since the file was over 60 KB"
+        },
+        {
+            "key": "br",
+            "title": "Brasil",
+            "file": "Coat of arms of Brazil.svg",
+            "license": "Public domain"
+        },
+        {
+            "key": "bn",
+            "title": "Brunei",
+            "file": "Emblem of Brunei.svg",
+            "license": "CC0"
+        },
+        {
+            "key": "bg",
+            "title": "Bulgaria",
+            "file": "Coat of arms of Bulgaria.svg",
+            "license": "Public domain"
+        },
+        {
+            "key": "bi",
+            "title": "Burundi",
+            "file": "Coat of arms of Burundi.svg",
+            "license": "Public domain"
+        },
+        {
+            "key": "cl",
+            "title": "Chile",
+            "file": "Coat of arms of Chile.svg",
+            "license": "Public domain"
+        },
+        {
+            "key": "co",
+            "title": "Colombia",
+            "file": "Coat of arms of Colombia.svg",
+            "license": "Public domain",
+            "edited": "Drawn as an 800 px WebP image inside the SVG, since the file was over 60 KB"
+        },
+        {
+            "key": "cr",
+            "title": "Costa Rica",
+            "file": "Coat of arms of Costa Rica.svg",
+            "license": "Public domain"
+        },
+        {
+            "key": "cu",
+            "title": "Cuba",
+            "file": "Coat of arms of Cuba.svg",
+            "license": "Public domain",
+            "edited": "Drawn as an 800 px WebP image inside the SVG, since the file was over 60 KB"
+        },
+        {
+            "key": "cw",
+            "title": "Curaçao",
+            "file": "Emblem of Curaçao (unofficial).svg",
+            "license": "Public domain"
+        },
+        {
+            "key": "dk",
+            "title": "Danmark",
+            "file": "Coat of Arms of Denmark.svg",
+            "license": "Public domain",
+            "edited": "Drawn as an 800 px WebP image inside the SVG, since the file was over 60 KB"
+        },
+        {
+            "key": "vi",
+            "title": "De amerikanske jomfruøyene",
+            "file": "Seal of the United States Virgin Islands.svg",
+            "license": "Public domain"
+        },
+        {
+            "key": "vg",
+            "title": "De britiske jomfruøyene",
+            "file": "Coat of arms of the British Virgin Islands.svg",
+            "license": "CC0"
+        },
+        {
+            "key": "ae",
+            "title": "De forente arabiske emirater",
+            "file": "Emblem of the United Arab Emirates.svg",
+            "license": "Public domain"
+        },
+        {
+            "key": "cd",
+            "title": "Den demokratiske republikken Kongo",
+            "file": "Coat of arms of the Democratic Republic of the Congo (grey spear).svg",
+            "license": "Public domain"
+        },
+        {
+            "key": "do",
+            "title": "Den dominikanske republikk",
+            "file": "Coat of arms of the Dominican Republic.svg",
+            "license": "Public domain",
+            "edited": "Drawn as an 800 px WebP image inside the SVG, since the file was over 60 KB"
+        },
+        {
+            "key": "cf",
+            "title": "Den sentralafrikanske republikk",
+            "file": "Coat of arms of the Central African Republic.svg",
+            "license": "Public domain"
+        },
+        {
+            "key": "dj",
+            "title": "Djibouti",
+            "file": "Emblem of Djibouti.svg",
+            "license": "Public domain"
+        },
+        {
+            "key": "ec",
+            "title": "Ecuador",
+            "file": "Coat of arms of Ecuador.svg",
+            "license": "CC0",
+            "edited": "Drawn as an 800 px WebP image inside the SVG, since the file was over 60 KB"
+        },
+        {
+            "key": "eg",
+            "title": "Egypt",
+            "file": "Coat of arms of Egypt.svg",
+            "license": "Public domain"
+        },
+        {
+            "key": "gq",
+            "title": "Ekvatorial-Guinea",
+            "file": "Coat of arms of Equatorial Guinea.svg",
+            "license": "Public domain"
+        },
+        {
+            "key": "sv",
+            "title": "El Salvador",
+            "file": "Coat of arms of El Salvador.svg",
+            "license": "Public domain",
+            "edited": "Drawn as an 800 px WebP image inside the SVG, since the file was over 60 KB"
+        },
+        {
+            "key": "ee",
+            "title": "Estland",
+            "file": "Coat of arms of Estonia.svg",
+            "license": "Public domain",
+            "edited": "Drawn as an 800 px WebP image inside the SVG, since the file was over 60 KB"
+        },
+        {
+            "key": "sz",
+            "title": "Eswatini",
+            "file": "Coat of arms of Eswatini.svg",
+            "license": "Public domain",
+            "edited": "Drawn as an 800 px WebP image inside the SVG, since the file was over 60 KB"
+        },
+        {
+            "key": "et",
+            "title": "Etiopia",
+            "file": "Emblem of Ethiopia.svg",
+            "license": "Public domain"
+        },
+        {
+            "key": "fk",
+            "title": "Falklandsøyene",
+            "file": "Coat of arms of the Falkland Islands.svg",
+            "license": "Public domain",
+            "edited": "Drawn as an 800 px WebP image inside the SVG, since the file was over 60 KB"
+        },
+        {
+            "key": "ph",
+            "title": "Filippinene",
+            "file": "Coat of arms of the Philippines.svg",
+            "license": "Public domain",
+            "edited": "Drawn as an 800 px WebP image inside the SVG, since the file was over 60 KB"
+        },
+        {
+            "key": "fi",
+            "title": "Finland",
+            "file": "Coat of arms of Finland.svg",
+            "license": "Public domain"
+        },
+        {
+            "key": "pf",
+            "title": "Fransk Polynesia",
+            "file": "Coat of arms of French Polynesia.svg",
+            "license": "Public domain"
+        },
+        {
+            "key": "fo",
+            "title": "Færøyene",
+            "file": "Coat of arms of the Faroe Islands.svg",
+            "license": "Public domain"
+        },
+        {
+            "key": "ga",
+            "title": "Gabon",
+            "file": "Coat of arms of Gabon.svg",
+            "license": "Public domain"
+        },
+        {
+            "key": "ge",
+            "title": "Georgia",
+            "file": "Greater coat of arms of Georgia.svg",
+            "license": "Public domain",
+            "edited": "Drawn as an 800 px WebP image inside the SVG, since the file was over 60 KB"
+        },
+        {
+            "key": "gh",
+            "title": "Ghana",
+            "file": "Coat of arms of Ghana.svg",
+            "license": "Public domain"
+        },
+        {
+            "key": "gi",
+            "title": "Gibraltar",
+            "file": "Coat of arms of Gibraltar1.svg",
+            "license": "Public domain"
+        },
+        {
+            "key": "gl",
+            "title": "Grønland",
+            "file": "Coat of arms of Greenland.svg",
+            "license": "Public domain"
+        },
+        {
+            "key": "gu",
+            "title": "Guam",
+            "file": "Seal of Guam.svg",
+            "license": "Public domain"
+        },
+        {
+            "key": "gt",
+            "title": "Guatemala",
+            "file": "Coat of arms of Guatemala.svg",
+            "license": "Public domain"
+        },
+        {
+            "key": "gg",
+            "title": "Guernsey",
+            "file": "Coat of arms of Guernsey.svg",
+            "license": "Public domain"
+        },
+        {
+            "key": "ht",
+            "title": "Haiti",
+            "file": "Coat of arms of Haiti.svg",
+            "license": "Public domain"
+        },
+        {
+            "key": "gr",
+            "title": "Hellas",
+            "file": "Coat of arms of Greece.svg",
+            "license": "Public domain"
+        },
+        {
+            "key": "hn",
+            "title": "Honduras",
+            "file": "Coat of arms of Honduras.svg",
+            "license": "Public domain",
+            "edited": "Drawn as an 800 px WebP image inside the SVG, since the file was over 60 KB"
+        },
+        {
+            "key": "hk",
+            "title": "Hongkong",
+            "file": "Regional Emblem of Hong Kong.svg",
+            "license": "Public domain"
+        },
+        {
+            "key": "in",
+            "title": "India",
+            "file": "Emblem of India.svg",
+            "license": "Public domain",
+            "edited": "Drawn as an 800 px WebP image inside the SVG, since the file was over 60 KB"
+        },
+        {
+            "key": "id",
+            "title": "Indonesia",
+            "file": "Coat of Arms of Indonesia.svg",
+            "license": "Public domain"
+        },
+        {
+            "key": "iq",
+            "title": "Irak",
+            "file": "Coat of arms of Iraq.svg",
+            "license": "Public domain"
+        },
+        {
+            "key": "ir",
+            "title": "Iran",
+            "file": "Emblem of Iran.svg",
+            "license": "Public domain"
+        },
+        {
+            "key": "ie",
+            "title": "Irland",
+            "file": "Coat of arms of Ireland.svg",
+            "license": "Public domain",
+            "edited": "Drawn as an 800 px WebP image inside the SVG, since the file was over 60 KB"
+        },
+        {
+            "key": "is",
+            "title": "Island",
+            "file": "Coat of arms of Iceland.svg",
+            "license": "Public domain",
+            "edited": "Drawn as an 800 px WebP image inside the SVG, since the file was over 60 KB"
+        },
+        {
+            "key": "il",
+            "title": "Israel",
+            "file": "Emblem of Israel.svg",
+            "license": "Public domain"
+        },
+        {
+            "key": "it",
+            "title": "Italia",
+            "file": "Emblem of Italy.svg",
+            "license": "Public domain",
+            "edited": "Drawn as an 800 px WebP image inside the SVG, since the file was over 60 KB"
+        },
+        {
+            "key": "jm",
+            "title": "Jamaica",
+            "file": "Coat of arms of Jamaica.svg",
+            "license": "Public domain",
+            "edited": "Drawn as an 800 px WebP image inside the SVG, since the file was over 60 KB"
+        },
+        {
+            "key": "jp",
+            "title": "Japan",
+            "file": "Imperial Seal of Japan.svg",
+            "license": "Public domain"
+        },
+        {
+            "key": "ye",
+            "title": "Jemen",
+            "file": "Emblem of Yemen.svg",
+            "license": "Public domain"
+        },
+        {
+            "key": "jo",
+            "title": "Jordan",
+            "file": "Coat of arms of Jordan.svg",
+            "license": "Public domain",
+            "edited": "Drawn as an 800 px WebP image inside the SVG, since the file was over 60 KB"
+        },
+        {
+            "key": "kh",
+            "title": "Kambodsja",
+            "file": "Royal arms of Cambodia.svg",
+            "license": "Public domain",
+            "edited": "Drawn as an 800 px WebP image inside the SVG, since the file was over 60 KB"
+        },
+        {
+            "key": "cm",
+            "title": "Kamerun",
+            "file": "Coat of arms of Cameroon.svg",
+            "license": "Public domain"
+        },
+        {
+            "key": "cv",
+            "title": "Kapp Verde",
+            "file": "Coat of arms of Cape Verde.svg",
+            "license": "Public domain"
+        },
+        {
+            "key": "cn",
+            "title": "Kina",
+            "file": "National Emblem of the People's Republic of China.svg",
+            "license": "Public domain"
+        },
+        {
+            "key": "kg",
+            "title": "Kirgisistan",
+            "file": "Emblem of Kyrgyzstan.svg",
+            "license": "Public domain"
+        },
+        {
+            "key": "ki",
+            "title": "Kiribati",
+            "file": "Coat of arms of Kiribati.svg",
+            "license": "Public domain"
+        },
+        {
+            "key": "km",
+            "title": "Komorene",
+            "file": "Seal of the Comoros.svg",
+            "license": "Public domain",
+            "edited": "Drawn as an 800 px WebP image inside the SVG, since the file was over 60 KB"
+        },
+        {
+            "key": "cg",
+            "title": "Kongo-Brazzaville",
+            "file": "Coat of arms of the Republic of the Congo.svg",
+            "license": "Public domain"
+        },
+        {
+            "key": "xk",
+            "title": "Kosovo",
+            "file": "Emblem of the Republic of Kosovo.svg",
+            "license": "Public domain"
+        },
+        {
+            "key": "hr",
+            "title": "Kroatia",
+            "file": "Coat of arms of Croatia.svg",
+            "license": "Public domain"
+        },
+        {
+            "key": "lv",
+            "title": "Latvia",
+            "file": "Coat of arms of Latvia.svg",
+            "license": "Public domain",
+            "edited": "Drawn as an 800 px WebP image inside the SVG, since the file was over 60 KB"
+        },
+        {
+            "key": "ls",
+            "title": "Lesotho",
+            "file": "Coat of arms of Lesotho.svg",
+            "license": "Public domain",
+            "edited": "Drawn as an 800 px WebP image inside the SVG, since the file was over 60 KB"
+        },
+        {
+            "key": "lr",
+            "title": "Liberia",
+            "file": "Coat of arms of Liberia.svg",
+            "license": "Public domain"
+        },
+        {
+            "key": "ly",
+            "title": "Libya",
+            "file": "Emblem of Libya.svg",
+            "license": "CC0"
+        },
+        {
+            "key": "li",
+            "title": "Liechtenstein",
+            "file": "Coat of arms of Liechtenstein.svg",
+            "license": "Public domain"
+        },
+        {
+            "key": "lt",
+            "title": "Litauen",
+            "file": "Coat of arms of Lithuania.svg",
+            "license": "Public domain"
+        },
+        {
+            "key": "mo",
+            "title": "Macao",
+            "file": "Regional Emblem of Macau.svg",
+            "license": "Public domain"
+        },
+        {
+            "key": "mg",
+            "title": "Madagaskar",
+            "file": "Seal of Madagascar.svg",
+            "license": "Public domain"
+        },
+        {
+            "key": "my",
+            "title": "Malaysia",
+            "file": "Coat of arms of Malaysia.svg",
+            "license": "Public domain",
+            "edited": "Drawn as an 800 px WebP image inside the SVG, since the file was over 60 KB"
+        },
+        {
+            "key": "mv",
+            "title": "Maldivene",
+            "file": "Emblem of Maldives.svg",
+            "license": "Public domain"
+        },
+        {
+            "key": "ml",
+            "title": "Mali",
+            "file": "Coat of arms of Mali.svg",
+            "license": "Public domain"
+        },
+        {
+            "key": "mt",
+            "title": "Malta",
+            "file": "Coat of arms of Malta.svg",
+            "license": "Public domain",
+            "edited": "Drawn as an 800 px WebP image inside the SVG, since the file was over 60 KB"
+        },
+        {
+            "key": "im",
+            "title": "Man",
+            "file": "Coat of arms of Isle of Man.svg",
+            "license": "Public domain"
+        },
+        {
+            "key": "ma",
+            "title": "Marokko",
+            "file": "Coat of arms of Morocco.svg",
+            "license": "Public domain"
+        },
+        {
+            "key": "mh",
+            "title": "Marshalløyene",
+            "file": "Seal of the Marshall Islands.svg",
+            "license": "Public domain"
+        },
+        {
+            "key": "mr",
+            "title": "Mauritania",
+            "file": "National Seal of Mauritania.svg",
+            "license": "Public domain"
+        },
+        {
+            "key": "mx",
+            "title": "Mexico",
+            "file": "Coat of arms of Mexico.svg",
+            "license": "Public domain",
+            "edited": "Drawn as an 800 px WebP image inside the SVG, since the file was over 60 KB"
+        },
+        {
+            "key": "fm",
+            "title": "Mikronesia",
+            "file": "Seal of the Federated States of Micronesia.svg",
+            "license": "Public domain"
+        },
+        {
+            "key": "md",
+            "title": "Moldova",
+            "file": "Coat of arms of Moldova.svg",
+            "license": "Public domain"
+        },
+        {
+            "key": "mn",
+            "title": "Mongolia",
+            "file": "State emblem of Mongolia.svg",
+            "license": "Public domain"
+        },
+        {
+            "key": "me",
+            "title": "Montenegro",
+            "file": "Coat of arms of Montenegro.svg",
+            "license": "Public domain",
+            "edited": "Drawn as an 800 px WebP image inside the SVG, since the file was over 60 KB"
+        },
+        {
+            "key": "ms",
+            "title": "Montserrat",
+            "file": "Coat of arms of Montserrat.svg",
+            "license": "Public domain"
+        },
+        {
+            "key": "mz",
+            "title": "Mosambik",
+            "file": "Emblem of Mozambique.svg",
+            "license": "CC0"
+        },
+        {
+            "key": "mm",
+            "title": "Myanmar",
+            "file": "State Seal of the Republic of the Union of Myanmar.svg",
+            "license": "Public domain",
+            "edited": "Drawn as an 800 px WebP image inside the SVG, since the file was over 60 KB"
+        },
+        {
+            "key": "na",
+            "title": "Namibia",
+            "file": "Coat of arms of Namibia.svg",
+            "license": "Public domain"
+        },
+        {
+            "key": "nr",
+            "title": "Nauru",
+            "file": "Coat of arms of Nauru.svg",
+            "license": "Public domain"
+        },
+        {
+            "key": "nu",
+            "title": "Niue",
+            "file": "Coat of arms of Niue.svg",
+            "license": "Public domain",
+            "edited": "Drawn as an 800 px WebP image inside the SVG, since the file was over 60 KB"
+        },
+        {
+            "key": "kp",
+            "title": "Nord-Korea",
+            "file": "Emblem of North Korea.svg",
+            "license": "Public domain",
+            "edited": "Drawn as an 800 px WebP image inside the SVG, since the file was over 60 KB"
+        },
+        {
+            "key": "mk",
+            "title": "Nord-Makedonia",
+            "file": "Coat of arms of North Macedonia.svg",
+            "license": "Public domain"
+        },
+        {
+            "key": "mp",
+            "title": "Nord-Marianene",
+            "file": "Seal of the Northern Mariana Islands.svg",
+            "license": "Public domain",
+            "edited": "Drawn as an 800 px WebP image inside the SVG, since the file was over 60 KB"
+        },
+        {
+            "key": "no",
+            "title": "Norge",
+            "file": "Coat of arms of Norway.svg",
+            "license": "Public domain"
+        },
+        {
+            "key": "pk",
+            "title": "Pakistan",
+            "file": "State emblem of Pakistan.svg",
+            "license": "Public domain"
+        },
+        {
+            "key": "pw",
+            "title": "Palau",
+            "file": "Seal of Palau.svg",
+            "license": "Public domain"
+        },
+        {
+            "key": "ps",
+            "title": "Palestina",
+            "file": "Coat of arms of Palestine.svg",
+            "license": "Public domain"
+        },
+        {
+            "key": "pa",
+            "title": "Panama",
+            "file": "Coat of arms of Panama.svg",
+            "license": "Public domain",
+            "edited": "Drawn as an 800 px WebP image inside the SVG, since the file was over 60 KB"
+        },
+        {
+            "key": "pg",
+            "title": "Papua Ny-Guinea",
+            "file": "Emblem of Papua New Guinea.svg",
+            "license": "Public domain"
+        },
+        {
+            "key": "py",
+            "title": "Paraguay",
+            "file": "Coat of arms of Paraguay.svg",
+            "license": "Public domain"
+        },
+        {
+            "key": "pe",
+            "title": "Peru",
+            "file": "Escudo nacional del Perú.svg",
+            "license": "Public domain"
+        },
+        {
+            "key": "pn",
+            "title": "Pitcairnøyene",
+            "file": "Coat of arms of the Pitcairn Islands.svg",
+            "license": "Public domain"
+        },
+        {
+            "key": "pl",
+            "title": "Polen",
+            "file": "Herb Polski.svg",
+            "license": "Public domain"
+        },
+        {
+            "key": "pt",
+            "title": "Portugal",
+            "file": "Coat of arms of Portugal.svg",
+            "license": "Public domain"
+        },
+        {
+            "key": "pr",
+            "title": "Puerto Rico",
+            "file": "Coat of arms of Puerto Rico.svg",
+            "license": "Public domain",
+            "edited": "Drawn as an 800 px WebP image inside the SVG, since the file was over 60 KB"
+        },
+        {
+            "key": "ro",
+            "title": "Romania",
+            "file": "Coat of arms of Romania.svg",
+            "license": "Public domain",
+            "edited": "Drawn as an 800 px WebP image inside the SVG, since the file was over 60 KB"
+        },
+        {
+            "key": "rw",
+            "title": "Rwanda",
+            "file": "Coat of arms of Rwanda.svg",
+            "license": "Public domain",
+            "edited": "Drawn as an 800 px WebP image inside the SVG, since the file was over 60 KB"
+        },
+        {
+            "key": "sm",
+            "title": "San Marino",
+            "file": "Coat of arms of San Marino.svg",
+            "license": "Public domain",
+            "edited": "Drawn as an 800 px WebP image inside the SVG, since the file was over 60 KB"
+        },
+        {
+            "key": "sa",
+            "title": "Saudi-Arabia",
+            "file": "Emblem of Saudi Arabia.svg",
+            "license": "Public domain"
+        },
+        {
+            "key": "rs",
+            "title": "Serbia",
+            "file": "Coat of arms of Serbia.svg",
+            "license": "Public domain",
+            "edited": "Drawn as an 800 px WebP image inside the SVG, since the file was over 60 KB"
+        },
+        {
+            "key": "sc",
+            "title": "Seychellene",
+            "file": "Coat of arms of Seychelles.svg",
+            "license": "Public domain",
+            "edited": "Drawn as an 800 px WebP image inside the SVG, since the file was over 60 KB"
+        },
+        {
+            "key": "sx",
+            "title": "Sint Maarten",
+            "file": "Coat of arms of Sint Maarten.svg",
+            "license": "Public domain"
+        },
+        {
+            "key": "sk",
+            "title": "Slovakia",
+            "file": "Coat of arms of Slovakia.svg",
+            "license": "Public domain"
+        },
+        {
+            "key": "si",
+            "title": "Slovenia",
+            "file": "Coat of arms of Slovenia.svg",
+            "license": "Public domain"
+        },
+        {
+            "key": "so",
+            "title": "Somalia",
+            "file": "Coat of arms of Somalia.svg",
+            "license": "Public domain",
+            "edited": "Drawn as an 800 px WebP image inside the SVG, since the file was over 60 KB"
+        },
+        {
+            "key": "lk",
+            "title": "Sri Lanka",
+            "file": "Emblem of Sri Lanka.svg",
+            "license": "Public domain"
+        },
+        {
+            "key": "sd",
+            "title": "Sudan",
+            "file": "Emblem of Sudan.svg",
+            "license": "Public domain"
+        },
+        {
+            "key": "sr",
+            "title": "Surinam",
+            "file": "Coat of arms of Suriname.svg",
+            "license": "Public domain",
+            "edited": "Drawn as an 800 px WebP image inside the SVG, since the file was over 60 KB"
+        },
+        {
+            "key": "ch",
+            "title": "Sveits",
+            "file": "Coat of arms of Switzerland.svg",
+            "license": "Public domain"
+        },
+        {
+            "key": "se",
+            "title": "Sverige",
+            "file": "Great coat of arms of Sweden.svg",
+            "license": "Public domain",
+            "edited": "Drawn as an 800 px WebP image inside the SVG, since the file was over 60 KB"
+        },
+        {
+            "key": "sy",
+            "title": "Syria",
+            "file": "Coat of arms of Syria.svg",
+            "license": "Public domain"
+        },
+        {
+            "key": "kr",
+            "title": "Sør-Korea",
+            "file": "Emblem of South Korea.svg",
+            "license": "Public domain"
+        },
+        {
+            "key": "ss",
+            "title": "Sør-Sudan",
+            "file": "Coat of arms of South Sudan.svg",
+            "license": "Public domain"
+        },
+        {
+            "key": "tj",
+            "title": "Tadsjikistan",
+            "file": "Emblem of Tajikistan.svg",
+            "license": "Public domain"
+        },
+        {
+            "key": "tw",
+            "title": "Taiwan",
+            "file": "National Emblem of the Republic of China.svg",
+            "license": "Public domain"
+        },
+        {
+            "key": "th",
+            "title": "Thailand",
+            "file": "Emblem of Thailand.svg",
+            "license": "Public domain",
+            "edited": "Drawn as an 800 px WebP image inside the SVG, since the file was over 60 KB"
+        },
+        {
+            "key": "to",
+            "title": "Tonga",
+            "file": "Coat of arms of Tonga.svg",
+            "license": "Public domain"
+        },
+        {
+            "key": "cz",
+            "title": "Tsjekkia",
+            "file": "Coat of arms of the Czech Republic.svg",
+            "license": "Public domain",
+            "edited": "Drawn as an 800 px WebP image inside the SVG, since the file was over 60 KB"
+        },
+        {
+            "key": "tm",
+            "title": "Turkmenistan",
+            "file": "Coat of arms of Turkmenistan.svg",
+            "license": "Public domain",
+            "edited": "Drawn as an 800 px WebP image inside the SVG, since the file was over 60 KB"
+        },
+        {
+            "key": "tr",
+            "title": "Tyrkia",
+            "file": "Emblem of Turkey.svg",
+            "license": "Public domain"
+        },
+        {
+            "key": "de",
+            "title": "Tyskland",
+            "file": "Coat of arms of Germany.svg",
+            "license": "Public domain"
+        },
+        {
+            "key": "ua",
+            "title": "Ukraina",
+            "file": "Lesser Coat of Arms of Ukraine.svg",
+            "license": "Public domain"
+        },
+        {
+            "key": "hu",
+            "title": "Ungarn",
+            "file": "Coat of arms of Hungary.svg",
+            "license": "Public domain",
+            "edited": "Drawn as an 800 px WebP image inside the SVG, since the file was over 60 KB"
+        },
+        {
+            "key": "uy",
+            "title": "Uruguay",
+            "file": "Coat of arms of Uruguay.svg",
+            "license": "Public domain",
+            "edited": "Drawn as an 800 px WebP image inside the SVG, since the file was over 60 KB"
+        },
+        {
+            "key": "us",
+            "title": "USA",
+            "file": "Coat of arms of the United States.svg",
+            "license": "Public domain"
+        },
+        {
+            "key": "uz",
+            "title": "Usbekistan",
+            "file": "Emblem of Uzbekistan.svg",
+            "license": "Public domain",
+            "edited": "Drawn as an 800 px WebP image inside the SVG, since the file was over 60 KB"
+        },
+        {
+            "key": "va",
+            "title": "Vatikanstaten",
+            "file": "Coat of arms of Vatican City (2023–present).svg",
+            "license": "Public domain"
+        },
+        {
+            "key": "ve",
+            "title": "Venezuela",
+            "file": "Coat of arms of Venezuela.svg",
+            "license": "Public domain",
+            "edited": "Drawn as an 800 px WebP image inside the SVG, since the file was over 60 KB"
+        },
+        {
+            "key": "vn",
+            "title": "Vietnam",
+            "file": "Emblem of Vietnam.svg",
+            "license": "Public domain"
+        },
+        {
+            "key": "zm",
+            "title": "Zambia",
+            "file": "Coat of arms of Zambia.svg",
+            "license": "Public domain",
+            "edited": "Drawn as an 800 px WebP image inside the SVG, since the file was over 60 KB"
+        },
+        {
+            "key": "zw",
+            "title": "Zimbabwe",
+            "file": "Coat of arms of Zimbabwe.svg",
+            "license": "Public domain",
+            "edited": "Drawn as an 800 px WebP image inside the SVG, since the file was over 60 KB"
+        },
+        {
+            "key": "tl",
+            "title": "Øst-Timor",
+            "file": "Coat of arms of East Timor.svg",
+            "license": "Public domain"
+        },
+        {
+            "key": "at",
+            "title": "Østerrike",
+            "file": "Coat of arms of Austria.svg",
+            "license": "Public domain",
+            "edited": "Drawn as an 800 px WebP image inside the SVG, since the file was over 60 KB"
+        },
+        {
+            "key": "ax",
+            "title": "Åland",
+            "file": "Coat of arms of Åland.svg",
+            "license": "Public domain"
+        }
+    ]
+}
