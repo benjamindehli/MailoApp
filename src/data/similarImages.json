@@ -1272,5 +1272,22 @@
         "x": ["a","n","m","s","c","j"],
         "y": ["o","r","z","e","f","h"],
         "z": ["d","e","g","k","l","o"]
+    },
+    "fylkesomriss": {
+        "agder": ["vestland","akershus","vestfold","moere-og-romsdal","buskerud","oslo"],
+        "akershus": ["vestfold","oestfold","oslo","vestland","nordland","buskerud"],
+        "buskerud": ["oslo","oestfold","innlandet","telemark","akershus","vestland"],
+        "finnmark": ["troms","moere-og-romsdal","vestland","troendelag","oestfold","nordland"],
+        "innlandet": ["oestfold","telemark","buskerud","vestland","oslo","akershus"],
+        "moere-og-romsdal": ["troms","nordland","troendelag","akershus","finnmark","vestfold"],
+        "nordland": ["vestfold","rogaland","vestland","troms","moere-og-romsdal","akershus"],
+        "oslo": ["oestfold","buskerud","akershus","vestfold","vestland","innlandet"],
+        "rogaland": ["vestland","troendelag","vestfold","nordland","oestfold","troms"],
+        "telemark": ["innlandet","oestfold","buskerud","vestland","oslo","akershus"],
+        "troms": ["moere-og-romsdal","finnmark","vestland","troendelag","vestfold","nordland"],
+        "troendelag": ["rogaland","troms","vestland","vestfold","moere-og-romsdal","nordland"],
+        "vestfold": ["vestland","akershus","nordland","oestfold","oslo","rogaland"],
+        "vestland": ["vestfold","rogaland","oestfold","akershus","oslo","troms"],
+        "oestfold": ["oslo","vestland","innlandet","akershus","buskerud","vestfold"]
     }
 }

@@ -1246,6 +1246,16 @@ button {
     /* "Installer appen", or how to add the app to the home screen on iPhone. Sikkerhetskopi: a heading, a text,
        the buttons, and what happened. */
     .settings-install,
+    /* Small print at the bottom, e.g. the credit for the map data */
+    .settings-credits {
+        margin: 0 0 20px;
+        font-size: 13px;
+        line-height: 1.4;
+        color: color-mix(in srgb, var(--text-white) 65%, transparent);
+        a {
+            color: inherit;
+        }
+    }
     .settings-backup {
         display: flex;
         flex-direction: column;

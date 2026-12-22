@@ -1250,5 +1250,20 @@
     {"key":"w","title":"W (Whiskey)","type":"signalflagg"},
     {"key":"x","title":"X (X-ray)","type":"signalflagg"},
     {"key":"y","title":"Y (Yankee)","type":"signalflagg"},
-    {"key":"z","title":"Z (Zulu)","type":"signalflagg"}
+    {"key":"z","title":"Z (Zulu)","type":"signalflagg"},
+    {"key":"agder","title":"Agder","type":"fylkesomriss"},
+    {"key":"akershus","title":"Akershus","type":"fylkesomriss"},
+    {"key":"buskerud","title":"Buskerud","type":"fylkesomriss"},
+    {"key":"finnmark","title":"Finnmark","type":"fylkesomriss"},
+    {"key":"innlandet","title":"Innlandet","type":"fylkesomriss"},
+    {"key":"moere-og-romsdal","title":"Møre og Romsdal","type":"fylkesomriss"},
+    {"key":"nordland","title":"Nordland","type":"fylkesomriss"},
+    {"key":"oslo","title":"Oslo","type":"fylkesomriss"},
+    {"key":"rogaland","title":"Rogaland","type":"fylkesomriss"},
+    {"key":"telemark","title":"Telemark","type":"fylkesomriss"},
+    {"key":"troms","title":"Troms","type":"fylkesomriss"},
+    {"key":"troendelag","title":"Trøndelag","type":"fylkesomriss"},
+    {"key":"vestfold","title":"Vestfold","type":"fylkesomriss"},
+    {"key":"vestland","title":"Vestland","type":"fylkesomriss"},
+    {"key":"oestfold","title":"Østfold","type":"fylkesomriss"}
 ]
