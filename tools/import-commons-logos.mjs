@@ -12,6 +12,12 @@
 // every file is checked on Commons first, and the import stops if one is something else. Logos already in
 // src/data/images are kept, so a run that is stopped by Commons' rate limit can be started again. Use --refresh
 // to download them all again.
+// A logo can also come from Simple Icons (https://simpleicons.org, CC0) instead of Commons, given by its slug:
+//
+//     { "key": "github", "title": "GitHub", "simpleIcon": "github", "license": "CC0" }
+//
+// Simple Icons are of one colour, so they are given the brand colour from its data. Some icons there have a
+// licence of their own instead of CC0; the import stops if one of those is used.
 // Logos with an "edited" note in the manifest (e.g. the name under the emblem removed) were changed by hand after
 // the download, so they are kept even with --refresh. Delete such a file to download the original again.
 //
@@ -27,6 +33,7 @@ import {
 } from "./import-helpers.mjs";
 
 const API = "https://commons.wikimedia.org/w/api.php";
+const SIMPLE_ICONS = "https://raw.githubusercontent.com/simple-icons/simple-icons/develop";
 // Commons asks scripts to say what they are
 const HEADERS = { "User-Agent": "MailoApp-logo-import/1.0 (tools/import-commons-logos.mjs)" };
 // Commons limits how fast files may be downloaded, so there is a pause between them
@@ -96,8 +103,35 @@ async function getFileInfo(fileNames) {
     return info;
 }
 
-const fileInfo = await getFileInfo(logos.map(({ file }) => file));
-const problems = logos.flatMap(({ file }) => {
+// The brand colour and licence of each Simple Icons icon, by slug. Icons without their own licence are CC0.
+async function getSimpleIcons() {
+    const icons = await (await fetchWithRetry(`${SIMPLE_ICONS}/data/simple-icons.json`)).json();
+    return new Map(icons.map((icon) => [icon.slug ?? getSimpleIconSlug(icon.title), icon]));
+}
+
+// The slug Simple Icons makes from a title when the data has none
+function getSimpleIconSlug(iconTitle) {
+    const replacements = {
+        "+": "plus", ".": "dot", "&": "and", đ: "d", ħ: "h", ı: "i", ĸ: "k", ŀ: "l", ł: "l", ß: "ss", ŧ: "t"
+    };
+    return iconTitle
+        .replace(/[+.&đħıĸŀłßŧ]/g, (character) => replacements[character])
+        .normalize("NFD")
+        .replace(/[^a-zA-Z\d]/g, "")
+        .toLowerCase();
+}
+
+const commonsLogos = logos.filter(({ file }) => file);
+const fileInfo = await getFileInfo(commonsLogos.map(({ file }) => file));
+const simpleIcons = logos.some(({ simpleIcon }) => simpleIcon) ? await getSimpleIcons() : new Map();
+const problems = logos.flatMap(({ file, simpleIcon }) => {
+    if (simpleIcon) {
+        const icon = simpleIcons.get(simpleIcon);
+        if (!icon) {
+            return [`${simpleIcon}: not found in Simple Icons`];
+        }
+        return icon.license ? [`${simpleIcon}: ${icon.license.type} in Simple Icons, not CC0`] : [];
+    }
     const info = fileInfo.get(file);
     if (!info) {
         return [`${file}: not found on Commons`];
@@ -112,20 +146,32 @@ if (problems.length > 0) {
     process.exit(1);
 }
 
+// Downloads a logo, from Simple Icons with the brand colour, or from Commons
+async function download({ file, simpleIcon }) {
+    if (simpleIcon) {
+        console.log(`Downloading ${simpleIcon} from Simple Icons`);
+        const svg = await (await fetchWithRetry(`${SIMPLE_ICONS}/icons/${simpleIcon}.svg`)).text();
+        return svg.replace("<svg ", `<svg fill="#${simpleIcons.get(simpleIcon).hex}" `);
+    }
+    console.log(`Downloading ${file}`);
+    return (await fetchWithRetry(fileInfo.get(file).url)).text();
+}
+
 let downloaded = 0;
-for (const { key, file, edited } of logos) {
+for (const logo of logos) {
+    const { key, file, simpleIcon, edited } = logo;
     const target = getImagePath(type, key);
     if (existsSync(target) && (!refresh || edited)) {
         continue;
     }
-    if (downloaded > 0) {
+    // Only Commons limits how fast files may be downloaded
+    if (downloaded > 0 && file) {
         await sleep(DOWNLOAD_PAUSE_MS);
     }
-    console.log(`Downloading ${file}`);
-    const svg = await (await fetchWithRetry(fileInfo.get(file).url)).text();
+    const svg = await download(logo);
     // The root can have a prefix, e.g. <svg:svg> from Inkscape
     if (!/<(svg:)?svg[\s>]/.test(svg.slice(0, 2000))) {
-        throw new Error(`${file} is not an SVG file`);
+        throw new Error(`${file ?? simpleIcon} is not an SVG file`);
     }
     writeSvg(target, svg);
     downloaded++;

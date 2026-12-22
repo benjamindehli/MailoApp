@@ -1,5 +1,5 @@
 {
-    "_comment": "Merkevarer: symbol logos (no brand name written out) from Wikimedia Commons, only files marked public domain there. Imported with tools/import-commons-logos.mjs, which checks the licence again. The logos are trademarks of their owners.",
+    "_comment": "Merkevarer: symbol logos (no brand name written out) from Wikimedia Commons, only files marked public domain there, and from Simple Icons (CC0), in the brand colour. Imported with tools/import-commons-logos.mjs, which checks the licence again. The logos are trademarks of their owners.",
     "type": "merkevare",
     "title": "Merkevarer",
     "darkLogos": true,
@@ -11,9 +11,21 @@
             "license": "Public domain"
         },
         {
+            "key": "airbnb",
+            "title": "Airbnb",
+            "simpleIcon": "airbnb",
+            "license": "CC0"
+        },
+        {
             "key": "android",
             "title": "Android",
             "file": "Android Robot Head 2023.svg",
+            "license": "Public domain"
+        },
+        {
+            "key": "android-auto",
+            "title": "Android Auto",
+            "file": "Android Auto icon.svg",
             "license": "Public domain"
         },
         {
@@ -29,10 +41,34 @@
             "license": "Public domain"
         },
         {
+            "key": "bitcoin",
+            "title": "Bitcoin",
+            "file": "Bitcoin.svg",
+            "license": "Public domain"
+        },
+        {
+            "key": "blender",
+            "title": "Blender",
+            "simpleIcon": "blender",
+            "license": "CC0"
+        },
+        {
+            "key": "bluesky",
+            "title": "Bluesky",
+            "file": "Bluesky butterfly-logo.svg",
+            "license": "Public domain"
+        },
+        {
             "key": "bluetooth",
             "title": "Bluetooth",
             "file": "Bluetooth figure mark (2016).svg",
             "license": "Public domain"
+        },
+        {
+            "key": "brave",
+            "title": "Brave",
+            "simpleIcon": "brave",
+            "license": "CC0"
         },
         {
             "key": "circle-k",
@@ -44,6 +80,12 @@
             "key": "de-olympiske-ringene",
             "title": "De olympiske ringene",
             "file": "Olympic rings without rims.svg",
+            "license": "Public domain"
+        },
+        {
+            "key": "deezer",
+            "title": "Deezer",
+            "file": "Deezer New Icon.svg",
             "license": "Public domain"
         },
         {
@@ -59,6 +101,31 @@
             "license": "Public domain"
         },
         {
+            "key": "duckduckgo",
+            "title": "DuckDuckGo",
+            "simpleIcon": "duckduckgo",
+            "license": "CC0"
+        },
+        {
+            "key": "duolingo",
+            "title": "Duolingo",
+            "simpleIcon": "duolingo",
+            "license": "CC0"
+        },
+        {
+            "key": "equinor",
+            "title": "Equinor",
+            "file": "Equinor.svg",
+            "license": "Public domain",
+            "edited": "Cropped to the symbol, without the name"
+        },
+        {
+            "key": "ethereum",
+            "title": "Ethereum",
+            "file": "Ethereum-icon-purple.svg",
+            "license": "Public domain"
+        },
+        {
             "key": "excel",
             "title": "Excel",
             "file": "Microsoft Office Excel (2025–present).svg",
@@ -69,6 +136,24 @@
             "title": "Facebook",
             "file": "2021 Facebook icon.svg",
             "license": "Public domain"
+        },
+        {
+            "key": "figma",
+            "title": "Figma",
+            "simpleIcon": "figma",
+            "license": "CC0"
+        },
+        {
+            "key": "firefox",
+            "title": "Firefox",
+            "simpleIcon": "firefoxbrowser",
+            "license": "CC0"
+        },
+        {
+            "key": "github",
+            "title": "GitHub",
+            "simpleIcon": "github",
+            "license": "CC0"
         },
         {
             "key": "gmail",
@@ -101,16 +186,58 @@
             "license": "Public domain"
         },
         {
+            "key": "google-maps",
+            "title": "Google Maps",
+            "file": "Google Maps icon (2020).svg",
+            "license": "Public domain"
+        },
+        {
+            "key": "google-play",
+            "title": "Google Play",
+            "file": "Google Play 2022 icon.svg",
+            "license": "Public domain"
+        },
+        {
             "key": "gucci",
             "title": "Gucci",
             "file": "1960s Gucci Logo.svg",
             "license": "Public domain"
         },
         {
+            "key": "huawei",
+            "title": "Huawei",
+            "simpleIcon": "huawei",
+            "license": "CC0"
+        },
+        {
             "key": "instagram",
             "title": "Instagram",
             "file": "Instagram logo 2016.svg",
             "license": "Public domain"
+        },
+        {
+            "key": "jordan",
+            "title": "Jordan",
+            "simpleIcon": "jordan",
+            "license": "CC0"
+        },
+        {
+            "key": "kahoot",
+            "title": "Kahoot!",
+            "simpleIcon": "kahoot",
+            "license": "CC0"
+        },
+        {
+            "key": "linkedin",
+            "title": "LinkedIn",
+            "file": "LinkedIn icon.svg",
+            "license": "Public domain"
+        },
+        {
+            "key": "linux",
+            "title": "Linux",
+            "simpleIcon": "linux",
+            "license": "CC0"
         },
         {
             "key": "louis-vuitton",
@@ -125,6 +252,12 @@
             "license": "Public domain"
         },
         {
+            "key": "mastodon",
+            "title": "Mastodon",
+            "simpleIcon": "mastodon",
+            "license": "CC0"
+        },
+        {
             "key": "mcdonald-s",
             "title": "McDonald's",
             "file": "McDonald's Golden Arches.svg",
@@ -134,6 +267,18 @@
             "key": "messenger",
             "title": "Messenger",
             "file": "Facebook Messenger logo 2020.svg",
+            "license": "Public domain"
+        },
+        {
+            "key": "microsoft",
+            "title": "Microsoft",
+            "file": "Microsoft icon.svg",
+            "license": "Public domain"
+        },
+        {
+            "key": "microsoft-teams",
+            "title": "Microsoft Teams",
+            "file": "Microsoft Office Teams (2025–present).svg",
             "license": "Public domain"
         },
         {
@@ -149,6 +294,12 @@
             "license": "Public domain"
         },
         {
+            "key": "new-balance",
+            "title": "New Balance",
+            "simpleIcon": "newbalance",
+            "license": "CC0"
+        },
+        {
             "key": "nike",
             "title": "Nike",
             "file": "Logo NIKE.svg",
@@ -158,6 +309,18 @@
             "key": "nintendo-switch",
             "title": "Nintendo Switch",
             "file": "Nintendo Switch Logo (without text).svg",
+            "license": "Public domain"
+        },
+        {
+            "key": "nvidia",
+            "title": "Nvidia",
+            "simpleIcon": "nvidia",
+            "license": "CC0"
+        },
+        {
+            "key": "onedrive",
+            "title": "OneDrive",
+            "file": "Microsoft OneDrive Icon (2025 - present).svg",
             "license": "Public domain"
         },
         {
@@ -185,10 +348,41 @@
             "license": "Public domain"
         },
         {
+            "key": "playstation",
+            "title": "PlayStation",
+            "simpleIcon": "playstation",
+            "license": "CC0"
+        },
+        {
+            "key": "pokemon",
+            "title": "Pokémon",
+            "file": "Poké Ball icon.svg",
+            "license": "Public domain"
+        },
+        {
+            "key": "posten",
+            "title": "Posten",
+            "file": "Posten-Norge-Logo.svg",
+            "license": "Public domain",
+            "edited": "Cropped to the symbol, without the name"
+        },
+        {
             "key": "powerpoint",
             "title": "PowerPoint",
             "file": "Microsoft Office PowerPoint (2025–present).svg",
             "license": "Public domain"
+        },
+        {
+            "key": "puma",
+            "title": "Puma",
+            "simpleIcon": "puma",
+            "license": "CC0"
+        },
+        {
+            "key": "raspberry-pi",
+            "title": "Raspberry Pi",
+            "simpleIcon": "raspberrypi",
+            "license": "CC0"
         },
         {
             "key": "reddit",
@@ -209,10 +403,40 @@
             "license": "Public domain"
         },
         {
+            "key": "rockstar-games",
+            "title": "Rockstar Games",
+            "simpleIcon": "rockstargames",
+            "license": "CC0"
+        },
+        {
+            "key": "safari",
+            "title": "Safari",
+            "simpleIcon": "safari",
+            "license": "CC0"
+        },
+        {
+            "key": "scratch",
+            "title": "Scratch",
+            "simpleIcon": "scratch",
+            "license": "CC0"
+        },
+        {
             "key": "shazam",
             "title": "Shazam",
             "file": "Shazam icon.svg",
             "license": "Public domain"
+        },
+        {
+            "key": "shell",
+            "title": "Shell",
+            "simpleIcon": "shell",
+            "license": "CC0"
+        },
+        {
+            "key": "shopify",
+            "title": "Shopify",
+            "simpleIcon": "shopify",
+            "license": "CC0"
         },
         {
             "key": "signal",
@@ -227,10 +451,28 @@
             "license": "Public domain"
         },
         {
+            "key": "snapchat",
+            "title": "Snapchat",
+            "simpleIcon": "snapchat",
+            "license": "CC0"
+        },
+        {
+            "key": "soundcloud",
+            "title": "SoundCloud",
+            "file": "Antu soundcloud.svg",
+            "license": "Public domain"
+        },
+        {
             "key": "spotify",
             "title": "Spotify",
             "file": "Spotify icon.svg",
             "license": "Public domain"
+        },
+        {
+            "key": "starbucks",
+            "title": "Starbucks",
+            "simpleIcon": "starbucks",
+            "license": "CC0"
         },
         {
             "key": "steam",
@@ -257,10 +499,41 @@
             "license": "Public domain"
         },
         {
+            "key": "tidal",
+            "title": "Tidal",
+            "file": "Tidal (service) logo.svg",
+            "license": "Public domain",
+            "edited": "Cropped to the symbol, without the name"
+        },
+        {
             "key": "tiktok",
             "title": "TikTok",
             "file": "TikTok Logo.svg",
             "license": "Public domain"
+        },
+        {
+            "key": "tinder",
+            "title": "Tinder",
+            "file": "Tinder icon (2026).svg",
+            "license": "Public domain"
+        },
+        {
+            "key": "trello",
+            "title": "Trello",
+            "simpleIcon": "trello",
+            "license": "CC0"
+        },
+        {
+            "key": "tripadvisor",
+            "title": "Tripadvisor",
+            "simpleIcon": "tripadvisor",
+            "license": "CC0"
+        },
+        {
+            "key": "tumblr",
+            "title": "Tumblr",
+            "simpleIcon": "tumblr",
+            "license": "CC0"
         },
         {
             "key": "twitch",
@@ -269,15 +542,64 @@
             "license": "Public domain"
         },
         {
+            "key": "ubuntu",
+            "title": "Ubuntu",
+            "file": "Ubuntu-logo-2022.svg",
+            "license": "Public domain",
+            "edited": "Cropped to the symbol, without the name"
+        },
+        {
+            "key": "under-armour",
+            "title": "Under Armour",
+            "simpleIcon": "underarmour",
+            "license": "CC0"
+        },
+        {
             "key": "usb",
             "title": "USB",
             "file": "USB icon.svg",
             "license": "Public domain"
         },
         {
+            "key": "viber",
+            "title": "Viber",
+            "simpleIcon": "viber",
+            "license": "CC0"
+        },
+        {
+            "key": "vimeo",
+            "title": "Vimeo",
+            "simpleIcon": "vimeo",
+            "license": "CC0"
+        },
+        {
+            "key": "vlc",
+            "title": "VLC",
+            "simpleIcon": "vlcmediaplayer",
+            "license": "CC0"
+        },
+        {
+            "key": "waze",
+            "title": "Waze",
+            "simpleIcon": "waze",
+            "license": "CC0"
+        },
+        {
+            "key": "wechat",
+            "title": "WeChat",
+            "simpleIcon": "wechat",
+            "license": "CC0"
+        },
+        {
             "key": "whatsapp",
             "title": "WhatsApp",
             "file": "WhatsApp Logo green.svg",
+            "license": "Public domain"
+        },
+        {
+            "key": "wikipedia",
+            "title": "Wikipedia",
+            "file": "Wikipedia's W.svg",
             "license": "Public domain"
         },
         {
