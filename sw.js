@@ -105,13 +105,17 @@ async function networkFirst(event) {
         return fromNetwork;
     }
     const waitMs = Date.now() < slowNetworkUntil ? 0 : NETWORK_TIMEOUT_MS;
+    let timeoutId = null;
     const timeout = new Promise((resolve) => {
-        setTimeout(() => {
+        timeoutId = setTimeout(() => {
             slowNetworkUntil = Date.now() + SLOW_NETWORK_MS;
             resolve(cachedResponse);
         }, waitMs);
     });
-    return Promise.race([fromNetwork.catch(() => cachedResponse), timeout]);
+    // Only a wait that ran out means the network is slow. Without this, the timer would still go off after a quick
+    // answer, and the next load would use stored copies for no reason.
+    const fromNetworkOrCache = fromNetwork.catch(() => cachedResponse).finally(() => clearTimeout(timeoutId));
+    return Promise.race([fromNetworkOrCache, timeout]);
 }
 
 self.addEventListener("fetch", (event) => {
