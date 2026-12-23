@@ -6,7 +6,7 @@ import { getAchievementStats, getNextAchievement } from "../achievements.js";
 import { getLevelProgress, getLevelTitle } from "../progression.js";
 import { navigateTo, PROFILE_ROUTE } from "../router.js";
 import { getStoredScores, getCollectionProgress, getStoredXp, getUnlockedAchievements } from "../storage.js";
-import { byId, setHidden, createElement, GAMES, createGameIcon } from "./dom.js";
+import { byId, setHidden, createElement, GAMES, createGameIcon, createMasteredIcon } from "./dom.js";
 import { openAchievement } from "./profile.js";
 
 export function showMenu(store) {
@@ -52,13 +52,24 @@ function createCategoryRow(imageType) {
     iconElement.setAttribute("src", getImageTypeUrl(imageType));
     iconElement.setAttribute("alt", "");
 
+    // How far the category is, with the mastered icon when it is complete (see .image-type.complete)
+    const percentElement = createElement("span", "image-type-percent");
+    // One label for the icon and the number together, set by renderCategoryProgress
+    percentElement.setAttribute("role", "img");
+    percentElement.append(createMasteredIcon(), createElement("span", "image-type-percent-value"));
+
     const headerElement = createElement("div", "image-type-header");
-    headerElement.append(iconElement, createElement("h2", "image-type-title", imageType.title));
+    headerElement.append(iconElement, createElement("h2", "image-type-title", imageType.title), percentElement);
+
+    // The same as the percentage, so only a picture for screen readers
+    const barElement = createElement("span", "image-type-bar");
+    barElement.setAttribute("aria-hidden", "true");
+    barElement.append(createElement("span", "image-type-bar-fill"));
 
     const actionsElement = createElement("div", "image-type-actions");
     actionsElement.append(...GAMES.map((game) => createActionButton(imageType, game)));
 
-    rowElement.append(headerElement, actionsElement);
+    rowElement.append(headerElement, barElement, actionsElement);
     return rowElement;
 }
 
@@ -113,6 +124,23 @@ function renderPlayerLevel() {
     );
 }
 
+const percentFormat = new Intl.NumberFormat("nb-NO", { style: "percent" });
+
+// The share of the category caught, counting each game, so a logo caught in both games counts twice. Rounded
+// down, so 100 % only shows when every logo is mastered.
+function renderCategoryProgress(rowElement, caughtByVariant, mastered, total) {
+    const caught = Object.values(caughtByVariant).reduce((sum, count) => sum + count, 0);
+    const share = total > 0 ? caught / (total * GAMES.length) : 0;
+    const isComplete = total > 0 && mastered === total;
+    rowElement.classList.toggle("complete", isComplete);
+    rowElement.querySelector(".image-type-bar-fill").style.width = `${share * 100}%`;
+    const percent = percentFormat.format(Math.floor(share * 100) / 100);
+    const percentElement = rowElement.querySelector(".image-type-percent");
+    percentElement.querySelector(".image-type-percent-value").textContent = percent;
+    // Screen readers hear it after the title, e.g. "Fylke, 42 % fullført" or "Fylke, alle mestret"
+    percentElement.setAttribute("aria-label", isComplete ? "alle mestret" : `${percent} fullført`);
+}
+
 export function renderMenu(state) {
     const isVisible = state.screen === "menu";
     setHidden(byId("image-types-menu-screen"), !isVisible);
@@ -126,7 +154,8 @@ export function renderMenu(state) {
         .querySelectorAll(".image-type")
         .forEach((rowElement) => {
             const type = rowElement.dataset.type;
-            const { caught: caughtByVariant, total } = getCollectionProgress(type);
+            const { caught: caughtByVariant, mastered, total } = getCollectionProgress(type);
+            renderCategoryProgress(rowElement, caughtByVariant, mastered, total);
             rowElement.querySelectorAll(".image-type-action").forEach((buttonElement) => {
                 const { variant } = buttonElement.dataset;
                 const { highScore } = getStoredScores(type, variant);

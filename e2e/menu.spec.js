@@ -43,3 +43,28 @@ test("an unknown address shows the menu", async ({ page }) => {
     await page.goto("./#/spill/finnes-ikke/gjett-navn");
     await expect(page.locator("#image-types-menu-screen")).toBeVisible();
 });
+
+test("each category shows how far it is, and a complete one is gold", async ({ page }) => {
+    const caught = "2026-12-01T10:00:00.000Z";
+    await page.goto("./");
+    const fylker = await page.evaluate(async () => {
+        const images = await (await fetch("src/data/images.json")).json();
+        return images.filter(({ type }) => type === "fylke").map(({ key }) => key);
+    });
+    const collection = Object.fromEntries(
+        fylker.map((key) => [`fylke_${key}`, { "guess-name": caught, "guess-logo": caught }])
+    );
+    // 1 of 15 in one game and 1 in both: 3 of 30 catches
+    collection.fylkesomriss_agder = { "guess-name": caught };
+    collection.fylkesomriss_oslo = { "guess-name": caught, "guess-logo": caught };
+    await openWithProgress(page, { collection });
+
+    const fylke = page.locator('.image-type[data-type="fylke"]');
+    await expect(fylke).toHaveClass(/complete/);
+    await expect(fylke.locator(".image-type-percent")).toHaveAccessibleName("alle mestret");
+
+    const omriss = page.locator('.image-type[data-type="fylkesomriss"]');
+    await expect(omriss).not.toHaveClass(/complete/);
+    await expect(omriss.locator(".image-type-percent-value")).toHaveText("10 %");
+    await expect(omriss.locator(".image-type-percent")).toHaveAccessibleName("10 % fullført");
+});
