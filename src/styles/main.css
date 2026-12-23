@@ -584,8 +584,9 @@ button {
             flex: none;
             width: 28px;
             height: 28px;
-            filter: grayscale(1);
-            opacity: 0.35;
+            /* Not unlocked yet: a dark, faint silhouette, so it is not mistaken for the silver trophy */
+            filter: grayscale(1) brightness(0.45);
+            opacity: 0.4;
         }
         .profile-achievement-text {
             flex: 1;
@@ -593,13 +594,15 @@ button {
             display: flex;
             flex-direction: column;
         }
+        /* Dimmed until unlocked, so the white of the silver titles stands out */
         .profile-achievement-title {
             font-size: 17px;
             font-weight: 700;
+            opacity: 0.55;
         }
         .profile-achievement-description {
             font-size: 13px;
-            opacity: 0.75;
+            opacity: 0.5;
         }
         .profile-achievement-status {
             flex: none;
@@ -634,6 +637,12 @@ button {
             .profile-achievement-title,
             .profile-achievement-progress {
                 color: var(--tier-color, var(--gold));
+            }
+            .profile-achievement-title {
+                opacity: 1;
+            }
+            .profile-achievement-description {
+                opacity: 0.75;
             }
         }
         /* The lower tiers of the category achievements: the gold trophy turned silver or bronze */
