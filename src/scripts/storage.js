@@ -146,7 +146,23 @@ function getStoredData() {
     return storedData;
 }
 
+// The whole object is written each time, so the changes are saved together once the current work is done:
+// one right answer changes the collection, the XP, the records and maybe achievements, and is saved once.
+let isSavePending = false;
+
 function saveStoredData() {
+    if (!isSavePending) {
+        isSavePending = true;
+        queueMicrotask(flushStoredData);
+    }
+}
+
+// Saves the changes now, if there are any. Called by itself after the changes; tests call it to read localStorage.
+export function flushStoredData() {
+    if (!isSavePending) {
+        return;
+    }
+    isSavePending = false;
     try {
         localStorage.setItem(STORAGE_KEY, JSON.stringify(getStoredData()));
     } catch {

@@ -4,6 +4,7 @@ import { createFakeStorage, loadTestData } from "./helpers.js";
 import {
     loadStoredData,
     normalizeStoredData,
+    flushStoredData,
     getStoredSettings,
     saveStoredSettings,
     getStoredScores,
@@ -107,7 +108,10 @@ describe("saving with localStorage", () => {
         globalThis.localStorage = createFakeStorage();
     });
 
-    const saved = () => JSON.parse(globalThis.localStorage.getItem("mailoapp"));
+    const saved = () => {
+        flushStoredData();
+        return JSON.parse(globalThis.localStorage.getItem("mailoapp"));
+    };
 
     test("settings, records and the collection are saved in the one object", () => {
         saveStoredSettings({ sound: false });
@@ -257,6 +261,32 @@ describe("saving with localStorage", () => {
         assert.deepEqual(saved(), before);
         assert.equal(isCollected({ type: "fylke", key: "agder" }), true);
         assert.equal(getRestoreCount(), restoreCountBefore + 1, "so Samling draws its grid again");
+    });
+
+    // Last, since the logo and the score it saves would change the counts in the tests above
+    test("changes made together are saved once, by themselves", async () => {
+        flushStoredData();
+        const storage = globalThis.localStorage;
+        let writes = 0;
+        const setItem = storage.setItem;
+        storage.setItem = function (...args) {
+            writes++;
+            return setItem.apply(this, args);
+        };
+        try {
+            addToCollection({ type: "fylke", key: "vestland" }, "guess-name");
+            addStoredXp(10);
+            saveFlawlessScoreIfImproved(1000);
+            assert.equal(writes, 0, "not saved in the middle of the changes");
+
+            await Promise.resolve();
+            assert.equal(writes, 1);
+            const stored = JSON.parse(storage.getItem("mailoapp"));
+            assert.ok(stored.collection.fylke_vestland);
+            assert.equal(stored.stats.bestFlawlessScore, 1000);
+        } finally {
+            storage.setItem = setItem;
+        }
     });
 });
 
