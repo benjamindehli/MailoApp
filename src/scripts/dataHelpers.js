@@ -22,12 +22,6 @@ export async function loadData() {
     ]);
 }
 
-function filterByPropertyValue(array, property, value) {
-    return array.filter((arrayItem) => {
-        return arrayItem[property] === value;
-    });
-}
-
 // The lists by type, made once for each list, since the game and the achievements ask for them on every answer.
 // Frozen, so they can be shared: use a copy to change one.
 const listsByType = new WeakMap();
@@ -38,7 +32,7 @@ export function filterByType(array, type) {
     }
     const byType = listsByType.get(array);
     if (!byType.has(type)) {
-        byType.set(type, Object.freeze(filterByPropertyValue(array, "type", type)));
+        byType.set(type, Object.freeze(array.filter((item) => item.type === type)));
     }
     return byType.get(type);
 }
@@ -47,12 +41,8 @@ export function filterByType(array, type) {
 const collator = new Intl.Collator("nb-NO");
 
 // Returns a sorted copy, the array itself is not changed
-function sortByPropertyValue(array, property) {
-    return [...array].sort((a, b) => collator.compare(a[property], b[property]));
-}
-
 export function sortByTitle(array) {
-    return sortByPropertyValue(array, "title");
+    return [...array].sort((a, b) => collator.compare(a.title, b.title));
 }
 
 export function getImageType(type) {
@@ -65,32 +55,14 @@ export function hasDarkLogos(type) {
     return getImageType(type)?.darkLogos === true;
 }
 
-function getImagePath() {
-    return "src/data/images/";
-}
-
-function getImageTypePath() {
-    return "src/data/imageTypes/";
-}
-
-function getImageFileName(image) {
-    return `${image.type}_${image.key}.${image.fileExtension || "svg"}`;
-}
-
-function getImageTypeFileName(imageType) {
-    return `type_${imageType.type}.svg`;
-}
-
+// E.g. "src/data/images/fylke_agder.svg"
 export function getImageUrl(image) {
-    const imagePath = getImagePath();
-    const imageFileName = getImageFileName(image);
-    return `${imagePath}${imageFileName}`;
+    return `src/data/images/${image.type}_${image.key}.${image.fileExtension || "svg"}`;
 }
 
+// E.g. "src/data/imageTypes/type_fylke.svg"
 export function getImageTypeUrl(imageType) {
-    const imageTypePath = getImageTypePath();
-    const imageTypeFileName = getImageTypeFileName(imageType);
-    return `${imageTypePath}${imageTypeFileName}`;
+    return `src/data/imageTypes/type_${imageType.type}.svg`;
 }
 
 export function shuffle(array) {
