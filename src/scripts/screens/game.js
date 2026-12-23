@@ -29,7 +29,7 @@ import {
     saveFlawlessScoreIfImproved,
     requestPersistentStorage
 } from "../storage.js";
-import { byId, setHidden, setImageSource, setDialogOpen, createMasteredIcon } from "./dom.js";
+import { byId, setHidden, setImageSource, setDialogOpen, createElement, createMasteredIcon } from "./dom.js";
 import { renderLevelBar } from "./progressBars.js";
 
 // The wait before the next question, the same after a right and a wrong answer
@@ -222,8 +222,7 @@ export function initGame(store) {
 }
 
 function createAnswerButton(image, index, isGuessLogo) {
-    const buttonElement = document.createElement("button");
-    buttonElement.classList.add("game-answer-button");
+    const buttonElement = createElement("button", "game-answer-button");
     buttonElement.dataset.title = image.title;
     if (isGuessLogo) {
         const imageElement = document.createElement("img");
@@ -252,8 +251,7 @@ function popCaughtStat(isMastered) {
         });
     }
     statElement.classList.add("pop");
-    const floatElement = document.createElement("span");
-    floatElement.classList.add("game-caught-float");
+    const floatElement = createElement("span", "game-caught-float");
     floatElement.classList.toggle("mastered", isMastered);
     floatElement.setAttribute("aria-hidden", "true");
     floatElement.append(isMastered ? createMasteredIcon() : "+1");
@@ -275,9 +273,7 @@ function renderStats(game) {
     byId("game-streak").textContent = game.streak;
     renderCaughtStat(game);
     const hearts = Array.from({ length: GAME_LIVES }, (_, index) => {
-        const heartElement = document.createElement("span");
-        heartElement.textContent = "♥";
-        heartElement.classList.add("game-heart");
+        const heartElement = createElement("span", "game-heart", "♥");
         heartElement.classList.toggle("lost", index >= game.lives);
         return heartElement;
     });
@@ -343,11 +339,8 @@ function renderLevelUp(answer) {
         levelUpElement.replaceChildren();
         return;
     }
-    const levelElement = document.createElement("span");
-    levelElement.classList.add("game-level-up-level");
-    levelElement.textContent = `Nivå ${answer.newLevel}!`;
-    const titleElement = document.createElement("span");
-    titleElement.classList.add("game-level-up-title");
+    const levelElement = createElement("span", "game-level-up-level", `Nivå ${answer.newLevel}!`);
+    const titleElement = createElement("span", "game-level-up-title");
     titleElement.classList.toggle("new", Boolean(answer.newLevelTitle));
     titleElement.textContent = answer.newLevelTitle
         ? `Ny tittel: ${answer.newLevelTitle}`
@@ -363,10 +356,7 @@ function renderAchievementBanner(achievements) {
         return;
     }
     const lines = achievements.map((achievement) => {
-        const lineElement = document.createElement("div");
-        lineElement.classList.add("game-achievement");
-        lineElement.textContent = `🏆 ${achievement.title} +${achievement.xp} XP`;
-        return lineElement;
+        return createElement("div", "game-achievement", `🏆 ${achievement.title} +${achievement.xp} XP`);
     });
     byId("game-achievements").replaceChildren(...lines);
     renderedAchievements = achievements;
@@ -374,8 +364,7 @@ function renderAchievementBanner(achievements) {
 
 // E.g. "+37 ★ Ny!": the XP for the answer, and what it did for the collection
 function createXpBadge(answer) {
-    const badgeElement = document.createElement("span");
-    badgeElement.classList.add("xp-badge");
+    const badgeElement = createElement("span", "xp-badge");
     let text = `+${sumXp(answer.rewards)}`;
     if (answer.isMastered) {
         text += " ★★ Mestret!";
@@ -421,8 +410,7 @@ function renderGameOverXp(game) {
 
 // A gold chip for each achievement unlocked in the game
 function createAchievementChip(achievement) {
-    const chipElement = document.createElement("li");
-    chipElement.classList.add("game-over-achievement");
+    const chipElement = createElement("li", "game-over-achievement");
     const iconElement = document.createElement("img");
     iconElement.setAttribute("src", "src/assets/icons/trophy.svg");
     iconElement.setAttribute("alt", "");
@@ -435,16 +423,12 @@ const GAME_OVER_MAX_CARDS = 5;
 
 // A small card that flips over from "?" to the logo. delayIndex: its place in the row, so they flip one by one.
 function createRevealCard({ image, isMastered }, delayIndex) {
-    const cardElement = document.createElement("li");
-    cardElement.classList.add("game-over-card");
+    const cardElement = createElement("li", "game-over-card");
     cardElement.classList.toggle("mastered", isMastered);
     cardElement.style.setProperty("--delay-index", delayIndex);
-    const backElement = document.createElement("span");
-    backElement.classList.add("game-over-card-back");
+    const backElement = createElement("span", "game-over-card-back", "?");
     backElement.setAttribute("aria-hidden", "true");
-    backElement.textContent = "?";
-    const frontElement = document.createElement("span");
-    frontElement.classList.add("game-over-card-front");
+    const frontElement = createElement("span", "game-over-card-front");
     const imageElement = document.createElement("img");
     imageElement.setAttribute("src", getImageUrl(image));
     imageElement.setAttribute("alt", isMastered ? `${image.title}, mestret` : image.title);
@@ -483,10 +467,9 @@ function renderGameOverCards(game) {
     const shownCount = sorted.length > GAME_OVER_MAX_CARDS ? GAME_OVER_MAX_CARDS - 1 : sorted.length;
     const cards = sorted.slice(0, shownCount).map(createRevealCard);
     if (sorted.length > shownCount) {
-        const moreElement = document.createElement("li");
-        moreElement.classList.add("game-over-card", "more");
+        const moreElement = createElement("li", "game-over-card", `+${sorted.length - shownCount}`);
+        moreElement.classList.add("more");
         moreElement.style.setProperty("--delay-index", shownCount);
-        moreElement.textContent = `+${sorted.length - shownCount}`;
         moreElement.setAttribute("aria-label", `og ${sorted.length - shownCount} til`);
         cards.push(moreElement);
     }

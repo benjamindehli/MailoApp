@@ -30,6 +30,7 @@ import {
     setHidden,
     setDialogOpen,
     setPressed,
+    createElement,
     formatDate,
     GAMES,
     getGame,
@@ -115,11 +116,9 @@ function getFilterGame(filter) {
 
 // Each filter button has a label on top, with the game's icon for the missing ones, and a count under it
 function createFilterButton(filter) {
-    const buttonElement = document.createElement("button");
-    buttonElement.classList.add("collection-filter");
+    const buttonElement = createElement("button", "collection-filter");
     buttonElement.dataset.filter = filter;
-    const labelElement = document.createElement("span");
-    labelElement.classList.add("collection-filter-label");
+    const labelElement = createElement("span", "collection-filter-label");
     const game = getFilterGame(filter);
     if (game) {
         labelElement.append(createGameIcon(game), "mangler");
@@ -128,9 +127,7 @@ function createFilterButton(filter) {
     } else {
         labelElement.textContent = "Alle";
     }
-    const countElement = document.createElement("span");
-    countElement.classList.add("collection-filter-count");
-    buttonElement.append(labelElement, countElement);
+    buttonElement.append(labelElement, createElement("span", "collection-filter-count"));
     return buttonElement;
 }
 
@@ -205,11 +202,9 @@ export function initCollection(store) {
 // One badge per game, with the game's icon: in the game's color when the logo was caught in that game, dim when
 // not yet
 function createCaughtBadges(caughtVariants) {
-    const badgesElement = document.createElement("span");
-    badgesElement.classList.add("collection-item-badges");
+    const badgesElement = createElement("span", "collection-item-badges");
     GAMES.forEach((game) => {
-        const badgeElement = document.createElement("span");
-        badgeElement.classList.add("collection-item-badge");
+        const badgeElement = createElement("span", "collection-item-badge");
         badgeElement.classList.toggle("caught", caughtVariants.includes(game.variant));
         badgeElement.append(createGameIcon(game));
         badgesElement.appendChild(badgeElement);
@@ -234,21 +229,10 @@ function createItemImage(image, alt) {
     return imageElement;
 }
 
-function createItemName(text) {
-    const nameElement = document.createElement("span");
-    nameElement.classList.add("collection-item-name");
-    nameElement.textContent = text;
-    return nameElement;
-}
-
 // The top row of a card: its number in the category, and the badges for the games it was caught in
 function createCardTop(number, caughtVariants) {
-    const topElement = document.createElement("span");
-    topElement.classList.add("collection-item-top");
-    const numberElement = document.createElement("span");
-    numberElement.classList.add("collection-item-number");
-    numberElement.textContent = `Nr. ${number}`;
-    topElement.append(numberElement);
+    const topElement = createElement("span", "collection-item-top");
+    topElement.append(createElement("span", "collection-item-number", `Nr. ${number}`));
     if (caughtVariants.length > 0) {
         topElement.append(createCaughtBadges(caughtVariants));
     }
@@ -260,21 +244,24 @@ function createCardTop(number, caughtVariants) {
 // dialog, and the rest are dark cards with the silhouette and "???".
 function createCollectionItem(image, number, collection) {
     if (!isCollected(image, collection)) {
-        const itemElement = document.createElement("div");
-        itemElement.classList.add("collection-item");
-        const nameElement = createItemName("???");
+        const itemElement = createElement("div", "collection-item");
+        const nameElement = createElement("span", "collection-item-name", "???");
         nameElement.setAttribute("aria-hidden", "true");
         itemElement.append(createCardTop(number, []), createItemImage(image, `Nr. ${number}, ikke samlet ennå`));
         itemElement.append(nameElement);
         return itemElement;
     }
     const caughtVariants = getCaughtVariants(image, collection);
-    const itemElement = document.createElement("button");
-    itemElement.classList.add("collection-item", "collected");
+    const itemElement = createElement("button", "collection-item");
+    itemElement.classList.add("collected");
     itemElement.classList.toggle("mastered", isMastered(image, collection));
     itemElement.dataset.key = image.key;
     itemElement.setAttribute("aria-label", getCollectionItemLabel(image, number, caughtVariants));
-    itemElement.append(createCardTop(number, caughtVariants), createItemImage(image, ""), createItemName(image.title));
+    itemElement.append(
+        createCardTop(number, caughtVariants),
+        createItemImage(image, ""),
+        createElement("span", "collection-item-name", image.title)
+    );
     return itemElement;
 }
 
