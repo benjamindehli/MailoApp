@@ -21,7 +21,6 @@ import {
     isMastered,
     resetCategoryProgress,
     getCollectionProgress,
-    getCaughtCount,
     COLLECTION_FILTERS,
     matchesCollectionFilter,
     getRestoreCount
@@ -317,8 +316,7 @@ function renderDetail(collectionState) {
 }
 
 // The counts on the filter buttons, and what screen readers hear for each, e.g. "Mangler i Gjett navn, 7"
-function renderFilters(type, selectedFilter) {
-    const { collected, mastered, total } = getCollectionProgress(type);
+function renderFilters({ collected, mastered, total, caught }, selectedFilter) {
     byId("collection-filters")
         .querySelectorAll(".collection-filter")
         .forEach((buttonElement) => {
@@ -327,7 +325,7 @@ function renderFilters(type, selectedFilter) {
             let count = `${collected}/${total}`;
             let label = `Alle, ${collected} av ${total} samlet`;
             if (game) {
-                count = total - getCaughtCount(type, game.variant);
+                count = total - caught[game.variant];
                 label = `Mangler i ${game.name}, ${count}`;
             } else if (filter === "mastered") {
                 count = mastered;
@@ -370,9 +368,10 @@ export function renderCollection(state) {
     byId("collection-title").textContent = imageType.title;
     byId("collection-reset-label").textContent = `Nullstill ${imageType.title}`;
     byId("reset-dialog-title").textContent = `Nullstille ${imageType.title}?`;
-    renderFilters(type, filter);
+    const progress = getCollectionProgress(type);
+    renderFilters(progress, filter);
 
-    const { collected, mastered } = getCollectionProgress(type);
+    const { collected, mastered } = progress;
     const gridKey = `${type}:${filter}:${collected}:${mastered}:${getRestoreCount()}`;
     if (renderedGridKey !== gridKey) {
         const collection = getCollection();

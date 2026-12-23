@@ -1,15 +1,9 @@
 // Profil: the player's level and stats, and tabs for the collection in each category and for the achievements
 
 import { getAchievements, getAchievementProgress, getAchievementStats } from "../achievements.js";
-import { images, imageTypes, filterByType, getImageTypeUrl } from "../dataHelpers.js";
+import { imageTypes, getImageTypeUrl } from "../dataHelpers.js";
 import { navigateTo, goBackToMenu, PROFILE_ROUTE } from "../router.js";
-import {
-    getPlayerStats,
-    getStoredXp,
-    getUnlockedAchievements,
-    getCaughtCount,
-    getCollectionProgress
-} from "../storage.js";
+import { getPlayerStats, getStoredXp, getUnlockedAchievements, getCollectionProgress } from "../storage.js";
 import {
     byId,
     setHidden,
@@ -202,15 +196,14 @@ function renderCollections() {
         .querySelectorAll(".profile-collection")
         .forEach((buttonElement) => {
             const { type } = buttonElement.dataset;
-            const total = filterByType(images, type).length;
+            const { caught: caughtByVariant, mastered, total } = getCollectionProgress(type);
             const labels = [];
             buttonElement.querySelectorAll(".profile-collection-count").forEach((countElement) => {
                 const { variant } = countElement.dataset;
-                const caught = getCaughtCount(type, variant);
+                const caught = caughtByVariant[variant];
                 countElement.querySelector(".profile-collection-count-text").textContent = `${caught}/${total}`;
                 labels.push(`${caught} av ${total} i ${getGame(variant).name}`);
             });
-            const { mastered } = getCollectionProgress(type);
             const masteredElement = buttonElement.querySelector(".profile-collection-count-mastered");
             masteredElement.querySelector(".profile-collection-count-text").textContent = mastered;
             const title = buttonElement.querySelector(".profile-collection-title").textContent;

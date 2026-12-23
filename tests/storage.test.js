@@ -20,7 +20,6 @@ import {
     addStoredXp,
     matchesCollectionFilter,
     getPlayerStats,
-    getCaughtCount,
     addPlayedGame,
     saveFlawlessScoreIfImproved,
     requestPersistentStorage,
@@ -165,13 +164,23 @@ describe("saving with localStorage", () => {
         addToCollection({ type: "fylke", key: "oslo" }, "guess-name");
         addToCollection({ type: "fylke", key: "oslo" }, "guess-logo");
         addToCollection({ type: "kommune", key: "bergen" }, "guess-name");
-        assert.deepEqual(getCollectionProgress("fylke"), { collected: 3, mastered: 2, total: 15 });
+        assert.deepEqual(getCollectionProgress("fylke"), {
+            collected: 3,
+            mastered: 2,
+            total: 15,
+            caught: { "guess-name": 3, "guess-logo": 2 }
+        });
         const xp = getStoredXp();
 
         resetCategoryProgress("fylke");
 
         assert.deepEqual(getStoredScores("fylke", "guess-name"), { highScore: 0, longestStreak: 0 });
-        assert.deepEqual(getCollectionProgress("fylke"), { collected: 0, mastered: 0, total: 15 });
+        assert.deepEqual(getCollectionProgress("fylke"), {
+            collected: 0,
+            mastered: 0,
+            total: 15,
+            caught: { "guess-name": 0, "guess-logo": 0 }
+        });
         assert.deepEqual(getStoredScores("kommune", "guess-name"), { highScore: 9, longestStreak: 9 });
         assert.equal(getCollectionProgress("kommune").collected, 1);
         assert.deepEqual(Object.keys(saved().collection), ["kommune_bergen"]);
@@ -198,9 +207,8 @@ describe("saving with localStorage", () => {
         addToCollection({ type: "fylke", key: "oslo" }, "guess-name");
         addToCollection({ type: "fylke", key: "oslo" }, "guess-logo");
         addToCollection({ type: "fylke", key: "agder" }, "guess-name");
-        assert.equal(getCaughtCount("fylke", "guess-name"), 2);
-        assert.equal(getCaughtCount("fylke", "guess-logo"), 1);
-        assert.equal(getCaughtCount("kommune", "guess-logo"), 0);
+        assert.deepEqual(getCollectionProgress("fylke").caught, { "guess-name": 2, "guess-logo": 1 });
+        assert.equal(getCollectionProgress("kommune").caught["guess-logo"], 0);
     });
 
     test("the player's stats add up all categories", () => {

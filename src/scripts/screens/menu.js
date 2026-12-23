@@ -1,11 +1,11 @@
 // The menu: the player's avatar and level in the top bar, which leads to Profil, and one row per category with
 // buttons for the two games
 
-import { images, imageTypes, filterByType, getImageTypeUrl } from "../dataHelpers.js";
+import { imageTypes, getImageTypeUrl } from "../dataHelpers.js";
 import { getAchievementStats, getNextAchievement } from "../achievements.js";
 import { getLevelProgress, getLevelTitle } from "../progression.js";
 import { navigateTo, PROFILE_ROUTE } from "../router.js";
-import { getStoredScores, getCaughtCount, getStoredXp, getUnlockedAchievements } from "../storage.js";
+import { getStoredScores, getCollectionProgress, getStoredXp, getUnlockedAchievements } from "../storage.js";
 import { byId, setHidden, createElement, GAMES, createGameIcon } from "./dom.js";
 import { openAchievement } from "./profile.js";
 
@@ -126,11 +126,11 @@ export function renderMenu(state) {
         .querySelectorAll(".image-type")
         .forEach((rowElement) => {
             const type = rowElement.dataset.type;
-            const total = filterByType(images, type).length;
+            const { caught: caughtByVariant, total } = getCollectionProgress(type);
             rowElement.querySelectorAll(".image-type-action").forEach((buttonElement) => {
                 const { variant } = buttonElement.dataset;
                 const { highScore } = getStoredScores(type, variant);
-                const caught = getCaughtCount(type, variant);
+                const caught = caughtByVariant[variant];
                 const setValue = (selector, value) => {
                     buttonElement.querySelector(`${selector} .image-type-action-value`).textContent = value;
                 };

@@ -299,12 +299,6 @@ export function resetCategoryProgress(type) {
     saveStoredData();
 }
 
-// How many logos in the category have been caught in the given game
-export function getCaughtCount(type, variant) {
-    const collection = getCollection();
-    return filterByType(images, type).filter((image) => getCaughtVariants(image, collection).includes(variant)).length;
-}
-
 // The filters in Samling: "all", "missing-guess-name" and "missing-guess-logo" (not caught in that game yet,
 // including the logos not caught at all), and "mastered"
 export const COLLECTION_FILTERS = ["all", ...GAME_VARIANTS.map((variant) => `missing-${variant}`), "mastered"];
@@ -319,14 +313,29 @@ export function matchesCollectionFilter(image, filter, collection = getCollectio
     return true;
 }
 
+// The logos in the category that are collected (caught in at least one game), mastered (caught in both), and caught
+// in each game: { collected, mastered, total, caught: { "guess-name": 8, "guess-logo": 3 } }. Counted in one pass,
+// since the screens ask for it for every category on every render.
 export function getCollectionProgress(type) {
     const collection = getCollection();
     const imagesOfType = filterByType(images, type);
-    return {
-        collected: imagesOfType.filter((image) => isCollected(image, collection)).length,
-        mastered: imagesOfType.filter((image) => isMastered(image, collection)).length,
-        total: imagesOfType.length
+    const progress = {
+        collected: 0,
+        mastered: 0,
+        total: imagesOfType.length,
+        caught: Object.fromEntries(GAME_VARIANTS.map((variant) => [variant, 0]))
     };
+    imagesOfType.forEach((image) => {
+        const caughtVariants = getCaughtVariants(image, collection);
+        if (caughtVariants.length > 0) {
+            progress.collected++;
+        }
+        if (caughtVariants.length === GAME_VARIANTS.length) {
+            progress.mastered++;
+        }
+        caughtVariants.forEach((variant) => progress.caught[variant]++);
+    });
+    return progress;
 }
 
 /* Stats and XP */
