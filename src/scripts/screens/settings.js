@@ -1,5 +1,5 @@
-// Innstillinger: a dialog with the sound, confetti and vibration switches, installing the app, and backups of the
-// progress. Opened with the gear in the top bar of the menu and Profil.
+// Innstillinger: a dialog with the sound, confetti and vibration switches, installing the app, backups of the
+// progress, and deleting all of it. Opened with the gear in the top bar of the menu and Profil.
 
 import {
     isEffectEnabled,
@@ -10,7 +10,7 @@ import {
     vibrate,
     VIBRATION
 } from "../effects.js";
-import { createBackup, readBackup, restoreBackup, requestPersistentStorage } from "../storage.js";
+import { createBackup, readBackup, restoreBackup, resetAllProgress, requestPersistentStorage } from "../storage.js";
 import { getLevelProgress } from "../progression.js";
 import { byId, formatDate, setDialogOpen, setHidden, setPressed } from "./dom.js";
 
@@ -154,11 +154,54 @@ function renderBackup({ backup }) {
     setHidden(byId("settings-backup-message"), !message);
 }
 
+/* Deleting all progress */
+
+// Has to be written before the progress can be deleted, so it is never done by mistake
+const RESET_PHRASE = "Jeg vil nullstille alle data";
+
+// Big or small letters and spaces at the ends do not matter, since phones often start with a capital letter
+function isResetPhrase(text) {
+    return text.trim().toLowerCase() === RESET_PHRASE.toLowerCase();
+}
+
+function setReset(store, reset) {
+    store.update((state) => {
+        state.reset = { status: null, text: "", ...reset };
+    });
+}
+
+function resetProgress(store) {
+    if (!isResetPhrase(store.state.reset.text)) {
+        return;
+    }
+    store.update((state) => {
+        resetAllProgress();
+        state.reset = { status: "done", text: "" };
+    });
+    byId("settings-reset-button").focus();
+}
+
+function renderReset({ reset }) {
+    const isConfirming = reset.status === "confirm";
+    setHidden(byId("settings-reset-start"), isConfirming);
+    setHidden(byId("settings-reset-confirm"), !isConfirming);
+    const inputElement = byId("settings-reset-input");
+    // Only emptied here, since setting the value while writing would move the cursor
+    if (!isConfirming) {
+        inputElement.value = "";
+    }
+    byId("settings-reset-confirm-button").disabled = !isResetPhrase(reset.text);
+    const message = reset.status === "done" ? "All fremgang er nullstilt." : "";
+    byId("settings-reset-message").textContent = message;
+    setHidden(byId("settings-reset-message"), !message);
+}
+
 function setSettingsOpen(store, isOpen) {
     store.update((state) => {
         state.isSettingsOpen = isOpen;
         // Starts afresh the next time
         state.backup = { status: null, data: null, savedAt: null };
+        state.reset = { status: null, text: "" };
     });
 }
 
@@ -187,6 +230,26 @@ export function initSettings(store) {
         byId("settings-backup-open-button").focus();
     });
     byId("settings-backup-restore-button").addEventListener("click", () => restoreChosenBackup(store));
+    byId("settings-reset-phrase").textContent = RESET_PHRASE;
+    byId("settings-reset-button").addEventListener("click", () => {
+        setReset(store, { status: "confirm" });
+        byId("settings-reset-input").focus();
+    });
+    byId("settings-reset-input").addEventListener("input", (event) => {
+        setReset(store, { status: "confirm", text: event.target.value });
+    });
+    // Enter in the field does the same as the button, once the phrase is right
+    byId("settings-reset-input").addEventListener("keydown", (event) => {
+        if (event.key === "Enter") {
+            event.preventDefault();
+            resetProgress(store);
+        }
+    });
+    byId("settings-reset-cancel-button").addEventListener("click", () => {
+        setReset(store, {});
+        byId("settings-reset-button").focus();
+    });
+    byId("settings-reset-confirm-button").addEventListener("click", () => resetProgress(store));
     // Draw the dialog again, e.g. when the browser says the app can be installed while it is open
     onInstallChange = () => store.update(() => {});
     // A click on the dialog element itself, and not on anything inside it, is a click on the backdrop
@@ -235,6 +298,7 @@ export function renderSettings(state) {
     }
     renderInstall();
     renderBackup(state);
+    renderReset(state);
     byId("settings-dialog")
         .querySelectorAll(".settings-toggle")
         .forEach((buttonElement) => {

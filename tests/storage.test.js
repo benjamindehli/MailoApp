@@ -15,7 +15,7 @@ import {
     isCollected,
     isMastered,
     getCollectionProgress,
-    resetCategoryProgress,
+    resetAllProgress,
     getStoredXp,
     addStoredXp,
     matchesCollectionFilter,
@@ -158,37 +158,24 @@ describe("saving with localStorage", () => {
         assert.equal(getStoredSettings().confetti, null);
     });
 
-    test("resetting a category removes its records and collected logos, and nothing else", () => {
+    test("resetting deletes all progress, and keeps the settings", () => {
+        saveStoredSettings({ sound: false, confetti: true, vibration: false });
         saveStoredScores("fylke", "guess-name", { highScore: 5, longestStreak: 3 });
-        saveStoredScores("kommune", "guess-name", { highScore: 9, longestStreak: 9 });
         addToCollection({ type: "fylke", key: "oslo" }, "guess-name");
-        addToCollection({ type: "fylke", key: "oslo" }, "guess-logo");
-        addToCollection({ type: "kommune", key: "bergen" }, "guess-name");
-        assert.deepEqual(getCollectionProgress("fylke"), {
-            collected: 3,
-            mastered: 2,
-            total: 15,
-            caught: { "guess-name": 3, "guess-logo": 2 }
-        });
-        const xp = getStoredXp();
+        addStoredXp(100);
+        addPlayedGame();
+        saveFlawlessScoreIfImproved(8);
+        const restoreCountBefore = getRestoreCount();
 
-        resetCategoryProgress("fylke");
+        resetAllProgress();
 
-        assert.deepEqual(getStoredScores("fylke", "guess-name"), { highScore: 0, longestStreak: 0 });
-        assert.deepEqual(getCollectionProgress("fylke"), {
-            collected: 0,
-            mastered: 0,
-            total: 15,
-            caught: { "guess-name": 0, "guess-logo": 0 }
-        });
-        assert.deepEqual(getStoredScores("kommune", "guess-name"), { highScore: 9, longestStreak: 9 });
-        assert.equal(getCollectionProgress("kommune").collected, 1);
-        assert.deepEqual(Object.keys(saved().collection), ["kommune_bergen"]);
-        assert.equal(getStoredXp(), xp, "XP belongs to the player, not the category");
+        assert.deepEqual(saved(), { ...DEFAULT_DATA, settings: { sound: false, confetti: true, vibration: false } });
+        assert.equal(getRestoreCount(), restoreCountBefore + 1, "so Samling draws its grid again");
+        saveStoredSettings({ sound: true, confetti: null, vibration: true });
     });
 
     test("the filters in Samling pick the missing and mastered logos", () => {
-        resetCategoryProgress("fylke");
+        resetAllProgress();
         const [both, nameOnly, none] = filterByType(images, "fylke");
         addToCollection(both, "guess-name");
         addToCollection(both, "guess-logo");
@@ -203,7 +190,7 @@ describe("saving with localStorage", () => {
     });
 
     test("counts the logos caught in each game", () => {
-        resetCategoryProgress("fylke");
+        resetAllProgress();
         addToCollection({ type: "fylke", key: "oslo" }, "guess-name");
         addToCollection({ type: "fylke", key: "oslo" }, "guess-logo");
         addToCollection({ type: "fylke", key: "agder" }, "guess-name");
@@ -212,9 +199,8 @@ describe("saving with localStorage", () => {
     });
 
     test("the player's stats add up all categories", () => {
-        resetCategoryProgress("fylke");
-        resetCategoryProgress("kommune");
-        saveStoredScores("fylke", "guess-name", { highScore: 4, longestStreak: 7 });
+        resetAllProgress();
+                saveStoredScores("fylke", "guess-name", { highScore: 4, longestStreak: 7 });
         saveStoredScores("kommune", "guess-logo", { highScore: 9, longestStreak: 12 });
         addToCollection({ type: "fylke", key: "oslo" }, "guess-name");
         addToCollection({ type: "fylke", key: "oslo" }, "guess-logo");
@@ -239,7 +225,7 @@ describe("saving with localStorage", () => {
     });
 
     test("remembers when a logo was first caught in each game", () => {
-        resetCategoryProgress("fylke");
+        resetAllProgress();
         const image = { type: "fylke", key: "rogaland" };
         assert.deepEqual(getCaughtDates(image), {});
 
@@ -259,7 +245,7 @@ describe("saving with localStorage", () => {
         const backupText = createBackup(new Date("2026-12-21T09:00:00.000Z"));
         const before = saved();
 
-        resetCategoryProgress("fylke");
+        resetAllProgress();
         addStoredXp(100);
         const restoreCountBefore = getRestoreCount();
 

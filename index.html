@@ -165,12 +165,6 @@
                 <div id="collection-filters" class="collection-filters" role="group" aria-label="Vis"></div>
                 <div id="collection-grid" class="collection-grid"></div>
                 <p id="collection-empty" class="collection-empty hidden"></p>
-                <div class="collection-reset">
-                    <button id="collection-reset-button" class="collection-reset-button">
-                        <span class="collection-reset-icon" aria-hidden="true"></span>
-                        <span id="collection-reset-label"></span>
-                    </button>
-                </div>
             </div>
             <dialog id="collection-detail" class="dialog collection-detail" aria-labelledby="collection-detail-title">
                 <p id="collection-detail-number" class="collection-detail-number"></p>
@@ -188,17 +182,6 @@
                 <dl id="collection-detail-games" class="collection-detail-games"></dl>
                 <div class="dialog-buttons">
                     <button id="collection-detail-close-button" class="dialog-button primary" autofocus>Lukk</button>
-                </div>
-            </dialog>
-            <dialog id="reset-dialog" class="dialog" aria-labelledby="reset-dialog-title">
-                <h2 id="reset-dialog-title" class="dialog-title"></h2>
-                <p class="dialog-text">
-                    Rekorder og samlede logoer for denne kategorien blir slettet. Dette kan ikke angres.
-                </p>
-                <div class="dialog-buttons">
-                    <!-- autofocus: the safe choice is focused when the dialog opens -->
-                    <button id="reset-dialog-cancel-button" class="dialog-button primary" autofocus>Avbryt</button>
-                    <button id="reset-dialog-confirm-button" class="dialog-button danger">Nullstill</button>
                 </div>
             </dialog>
         </main>
@@ -245,6 +228,33 @@
                     <button id="settings-backup-restore-button" class="dialog-button danger">Erstatt fremgangen</button>
                 </div>
                 <p id="settings-backup-message" class="settings-text" role="status"></p>
+            </section>
+            <!-- Deleting all progress. Made hard on purpose: the phrase has to be written first, see settings.js -->
+            <section class="settings-backup" aria-labelledby="settings-reset-title">
+                <h3 id="settings-reset-title" class="settings-backup-title">Nullstill</h3>
+                <div id="settings-reset-start" class="settings-backup-buttons">
+                    <button id="settings-reset-button" class="dialog-button danger">Nullstill all fremgang</button>
+                </div>
+                <div id="settings-reset-confirm" class="settings-backup-buttons hidden">
+                    <p class="settings-text">
+                        Hele samlingen, rekordene, XP, nivået og prestasjonene blir slettet, og kan ikke hentes
+                        tilbake. Innstillingene beholdes. Lagre en sikkerhetskopi først hvis du vil kunne hente
+                        fremgangen inn igjen.
+                    </p>
+                    <label class="settings-text" for="settings-reset-input">
+                        Skriv «<span id="settings-reset-phrase"></span>» for å bekrefte:
+                    </label>
+                    <input
+                        id="settings-reset-input"
+                        class="settings-reset-input"
+                        type="text"
+                        autocomplete="off"
+                        spellcheck="false"
+                    />
+                    <button id="settings-reset-cancel-button" class="dialog-button primary">Avbryt</button>
+                    <button id="settings-reset-confirm-button" class="dialog-button danger" disabled>Nullstill</button>
+                </div>
+                <p id="settings-reset-message" class="settings-text" role="status"></p>
             </section>
             <!-- Credit that the licence of the map data asks for (tools/import-fylke-shapes.mjs) -->
             <p class="settings-credits">

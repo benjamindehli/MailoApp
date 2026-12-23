@@ -990,6 +990,11 @@ button {
             border-color: var(--red);
             color: var(--red);
         }
+        /* E.g. Nullstill before the phrase is written */
+        &:disabled {
+            opacity: 0.4;
+            cursor: not-allowed;
+        }
     }
 }
 
@@ -1065,7 +1070,8 @@ button {
         /* As wide as the filter bar above it, with the 8px padding on each side */
         max-width: calc(var(--content-width) + 16px);
         margin: 0 auto;
-        padding: 12px 8px;
+        /* More room at the bottom, so the last row does not end at the edge of the screen */
+        padding: 12px 8px 32px;
         .collection-item {
             display: flex;
             flex-direction: column;
@@ -1172,36 +1178,11 @@ button {
             }
         }
     }
-    /* Under the grid: shown when no logos match the filter, and the button for resetting the category */
+    /* Shown instead of the grid when no logos match the filter */
     .collection-empty {
         margin: 24px 16px;
         font-size: 18px;
         text-align: center;
-    }
-    .collection-reset {
-        display: flex;
-        justify-content: center;
-        padding: 16px 16px 32px;
-    }
-    .collection-reset-button {
-        display: flex;
-        align-items: center;
-        gap: 8px;
-        padding: 10px 16px;
-        font: inherit;
-        font-size: 16px;
-        color: var(--red);
-        border: 1px solid var(--red);
-        border-radius: 8px;
-        background: transparent;
-        cursor: pointer;
-        /* The reset icon in the red of the text */
-        .collection-reset-icon {
-            width: 20px;
-            height: 20px;
-            background-color: currentColor;
-            mask: url("../assets/icons/reset.svg") center / contain no-repeat;
-        }
     }
 }
 
@@ -1342,6 +1323,20 @@ button {
         display: flex;
         flex-direction: column;
         gap: 8px;
+    }
+    /* Where the phrase for deleting all progress is written, red around it to match the button */
+    .settings-reset-input {
+        padding: 12px 14px;
+        font: inherit;
+        font-size: 18px;
+        color: var(--text-white);
+        border: 2px solid rgba(255, 255, 255, 0.3);
+        border-radius: 8px;
+        background-color: rgba(0, 0, 0, 0.3);
+        &:focus {
+            outline: none;
+            border-color: var(--red);
+        }
     }
     .settings-toggles {
         display: flex;

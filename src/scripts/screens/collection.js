@@ -19,7 +19,6 @@ import {
     getCaughtDates,
     isCollected,
     isMastered,
-    resetCategoryProgress,
     getCollectionProgress,
     COLLECTION_FILTERS,
     matchesCollectionFilter,
@@ -41,18 +40,11 @@ import {
 export function openCollection(store, type) {
     store.update((state) => {
         state.collection.type = type;
-        state.collection.isResetDialogOpen = false;
         state.collection.detailImageKey = null;
         state.collection.filter = "all";
         state.screen = "collection";
     });
     byId("collection-scroll").scrollTop = 0;
-}
-
-function setResetDialogOpen(store, isOpen) {
-    store.update(({ collection }) => {
-        collection.isResetDialogOpen = isOpen;
-    });
 }
 
 // imageKey: the logo to show in the detail dialog, or null to close it
@@ -141,19 +133,6 @@ export function initCollection(store) {
             setFilter(store, buttonElement.dataset.filter);
         }
     });
-    byId("collection-reset-button").addEventListener("click", () => setResetDialogOpen(store, true));
-    byId("reset-dialog-cancel-button").addEventListener("click", () => setResetDialogOpen(store, false));
-    byId("reset-dialog-confirm-button").addEventListener("click", () => {
-        store.update(({ collection }) => resetCategoryProgress(collection.type));
-        setResetDialogOpen(store, false);
-    });
-    // Also when the browser closes the dialog itself, e.g. with the Escape key
-    byId("reset-dialog").addEventListener("close", () => {
-        if (store.state.collection.isResetDialogOpen) {
-            setResetDialogOpen(store, false);
-        }
-    });
-
     byId("collection-grid").addEventListener("click", (event) => {
         const itemElement = event.target.closest("button.collection-item");
         if (itemElement) {
@@ -341,8 +320,6 @@ let renderedGridKey = null;
 export function renderCollection(state) {
     const isVisible = state.screen === "collection";
     setHidden(byId("collection-screen"), !isVisible);
-    // Closed together with the screen, since an open modal dialog would block the rest of the app
-    setDialogOpen(byId("reset-dialog"), isVisible && state.collection.isResetDialogOpen);
     if (!isVisible) {
         setDialogOpen(byId("collection-detail"), false);
         return;
@@ -353,8 +330,6 @@ export function renderCollection(state) {
 
     const { filter } = state.collection;
     byId("collection-title").textContent = imageType.title;
-    byId("collection-reset-label").textContent = `Nullstill ${imageType.title}`;
-    byId("reset-dialog-title").textContent = `Nullstille ${imageType.title}?`;
     const progress = getCollectionProgress(type);
     renderFilters(progress, filter);
 

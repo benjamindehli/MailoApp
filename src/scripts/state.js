@@ -15,11 +15,13 @@ export function createInitialState() {
         // Getting progress back from a backup file in the settings dialog. status is null, "confirm" (a file has
         // been chosen, see readBackup in storage.js), "restored", "invalid" or "newer".
         backup: { status: null, data: null, savedAt: null },
+        // Deleting all progress in the settings dialog. status is null, "confirm" (asking for the phrase, with what
+        // has been written so far in text) or "done".
+        reset: { status: null, text: "" },
         // See createGame in gameLogic.js. null when no game is running.
         game: null,
         collection: {
             type: null,
-            isResetDialogOpen: false,
             // Which logos to show, one of COLLECTION_FILTERS in storage.js
             filter: "all",
             // The key of the logo shown in the detail dialog, or null when it is closed

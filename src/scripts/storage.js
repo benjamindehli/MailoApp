@@ -175,7 +175,8 @@ export function flushStoredData() {
 // Marks a file as a backup from this app, so other JSON files are not taken for one
 const BACKUP_APP = "mailoapp";
 
-// Goes up each time saved data is replaced with a backup, so screens that keep what they drew can tell
+// Goes up each time all saved progress is replaced, by a backup or a reset, so screens that keep what they drew can
+// tell
 let restoreCount = 0;
 export function getRestoreCount() {
     return restoreCount;
@@ -207,6 +208,14 @@ export function readBackup(text) {
 // Replaces all saved data with data from readBackup
 export function restoreBackup(data) {
     storedData = normalizeStoredData(data);
+    saveStoredData();
+    restoreCount++;
+}
+
+// Deletes all progress: the collection, records, XP, achievements and stats. The settings are kept, since they
+// are about the device and not the progress.
+export function resetAllProgress() {
+    storedData = normalizeStoredData({ settings: getStoredData().settings });
     saveStoredData();
     restoreCount++;
 }
@@ -289,14 +298,6 @@ export function addToCollection(image, variant, date = new Date()) {
     saveStoredData();
     const caughtCount = Object.keys(caughtAt).length;
     return { isNew: caughtCount === 1, isMastered: caughtCount === GAME_VARIANTS.length };
-}
-
-// Deletes records (for all game variants) and collected logos for one category. XP and achievements are kept.
-export function resetCategoryProgress(type) {
-    const data = getStoredData();
-    delete data.scores[type];
-    filterByType(images, type).forEach((image) => delete data.collection[getCollectionId(image)]);
-    saveStoredData();
 }
 
 // The filters in Samling: "all", "missing-guess-name" and "missing-guess-logo" (not caught in that game yet,
